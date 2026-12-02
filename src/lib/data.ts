@@ -2635,6 +2635,9 @@ export const productImages: Record<string, string> = {
     "https://res.cloudinary.com/didtfhfme/image/upload/v1791784123/img-20190112-110525-330x409_jgw71g.jpg",
   "turn-table-for-ip-testing-for-laboratory":
     "https://res.cloudinary.com/didtfhfme/image/upload/v1791784342/unnamed_hgydhd.jpg",
+  "flow-meter-iec-60529": "/flow-meter-iec-60529.jpg",
+  "ip-x3-x4-spray-nozzle-iec-60529":
+    "/ip-x3-x4-spray-nozzle-iec-60529.jpg",
   "spring-hammer-test-apparatus-as-per-iec-60068-2-75":
     "https://res.cloudinary.com/didtfhfme/image/upload/v1791784480/0-2-j-1-j-spring-hammer-test-apparatus-500x500-330x409_yi7olu.jpg",
   "universal-spring-hammer-0-14-1-joule-as-per-iec-60068-2-75":

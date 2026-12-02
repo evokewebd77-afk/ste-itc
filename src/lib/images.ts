@@ -49,6 +49,7 @@ const productCardFits: Record<string, string> = {
   "4mm-long-test-pin-probe-as-per-iec-61010": "object-contain",
   "ip1x-test-probe-a-50-mm-sphere-as-per-iec-60529-and-61032":
     "object-contain",
+  "flow-meter-iec-60529": "object-contain",
 };
 
 export function productCardImageClass(slug: string): string {
@@ -138,6 +139,10 @@ const imageAltOverrides: Record<string, string> = {
     "3 mm long test pin probe with a steel pin, round stop baffle and pale insulated handle",
   "4mm-long-test-pin-probe-as-per-iec-61010":
     "4 mm long test pin probe with a stainless steel pin, round brown stop baffle and insulated handle",
+  "flow-meter-iec-60529":
+    "Flow meter for IEC 60529 jet and spray tests mounted in its inline test rig",
+  "ip-x3-x4-spray-nozzle-iec-60529":
+    "Electronic turbine flow meter used with the IP X3/X4 spray nozzle for IEC 60529 testing",
   "ball-pressure-test-apparatus":
     "Ball pressure test apparatus with steel ball, loading weight and specimen holder",
   "spring-hammer-test-apparatus-as-per-iec-60068-2-75":
