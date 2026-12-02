@@ -188,7 +188,7 @@ const baseProducts: Product[] = [
       { label: "Standard", value: "IEC 61010-1 cl. 6.2.4" },
       { label: "Pin diameter", value: "3 mm" },
       { label: "Pin material", value: "Stainless steel" },
-      { label: "Handle material", value: "Plastic" },
+      { label: "Handle material", value: "Insulated" },
     ],
     keyFeatures: [
       {
@@ -227,7 +227,7 @@ const baseProducts: Product[] = [
       { label: "Pin diameter", value: "4 mm" },
       { label: "Pin length", value: "100 mm" },
       { label: "Pin material", value: "Stainless steel" },
-      { label: "Handle material", value: "Plastic" },
+      { label: "Handle material", value: "Insulated" },
     ],
     keyFeatures: [
       {
@@ -425,7 +425,7 @@ const baseProducts: Product[] = [
       { label: "Baffle Thickness", value: "4 mm" },
       { label: "Handle Size", value: "10 mm diameter × 20 mm length (non-critical)" },
       { label: "Pin Material", value: "Steel / hardened steel" },
-      { label: "Handle Material", value: "Insulating nylon or engineering plastic" },
+      { label: "Handle Material", value: "Insulated" },
     ],
     featured: true,
     keyFeatures: [

@@ -4,7 +4,15 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 
-export function ProductImageViewer({ src, alt }: { src: string; alt: string }) {
+export function ProductImageViewer({
+  src,
+  fullSrc,
+  alt,
+}: {
+  src: string;
+  fullSrc?: string;
+  alt: string;
+}) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -76,10 +84,10 @@ export function ProductImageViewer({ src, alt }: { src: string; alt: string }) {
                 onClick={(event) => event.stopPropagation()}
               >
                 <Image
-                  src={src}
+                  src={fullSrc ?? src}
                   alt={alt}
                   fill
-                  sizes="100vw"
+                  sizes="(max-width: 1200px) 100vw, 1152px"
                   className="object-contain"
                 />
               </div>

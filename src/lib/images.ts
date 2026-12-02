@@ -2,7 +2,7 @@ const CLOUDINARY_UPLOAD = "/image/upload/";
 
 const productImageTransforms: Record<string, string> = {
   "test-probe-13-short-test-pin-as-per-iec-61032":
-    "c_crop,w_800,h_800,x_1270,y_400/w_1200,h_1200,c_fill,q_auto:good,f_webp",
+    "c_crop,w_620,h_470,x_1510,y_680/w_1200,h_1200,c_fit,q_auto:good,f_webp",
   "water-jet-nozzle-ipx5-x6-fig-6":
     "w_1200,h_1200,c_fit,q_auto:good,f_webp",
   "3mm-long-test-pin-probe-as-per-iec-61010":
@@ -33,11 +33,22 @@ const productImageTransforms: Record<string, string> = {
     "w_1200,h_1200,c_fit,q_auto:good,f_webp",
   "test-probe-1-sphere-50mm-fig-5":
     "c_crop,w_4010,h_500,x_150,y_1200/w_1200,h_1200,c_fit,q_auto:good,f_webp",
+  "ip1x-test-probe-a-50-mm-sphere-as-per-iec-60529-and-61032":
+    "c_crop,w_330,h_170,x_0,y_140/w_1200,h_1200,c_fit,q_auto:good,f_webp",
+};
+
+const productLightboxTransforms: Record<string, string> = {
+  "test-probe-13-short-test-pin-as-per-iec-61032":
+    "c_crop,w_620,h_470,x_1510,y_680/q_auto:best,f_webp",
+  "ip1x-test-probe-a-50-mm-sphere-as-per-iec-60529-and-61032":
+    "c_crop,w_330,h_170,x_0,y_140/w_1200,h_1200,c_fit,q_auto:best,f_webp",
 };
 
 const productCardFits: Record<string, string> = {
   "3mm-long-test-pin-probe-as-per-iec-61010": "object-contain",
   "4mm-long-test-pin-probe-as-per-iec-61010": "object-contain",
+  "ip1x-test-probe-a-50-mm-sphere-as-per-iec-60529-and-61032":
+    "object-contain",
 };
 
 export function productCardImageClass(slug: string): string {
@@ -49,6 +60,14 @@ export function optimizedImageUrl(src: string, slug?: string): string {
   const transformations =
     (slug ? productImageTransforms[slug] : undefined) ??
     "w_1200,h_1200,c_fill,g_center,q_auto:good,f_webp";
+  return src.replace(CLOUDINARY_UPLOAD, `${CLOUDINARY_UPLOAD}${transformations}/`);
+}
+
+export function lightboxImageUrl(src: string, slug?: string): string {
+  if (!src.startsWith("http") || !src.includes(CLOUDINARY_UPLOAD)) return src;
+  const transformations =
+    (slug ? productLightboxTransforms[slug] : undefined) ??
+    "w_1800,c_fit,q_auto:good,f_webp";
   return src.replace(CLOUDINARY_UPLOAD, `${CLOUDINARY_UPLOAD}${transformations}/`);
 }
 

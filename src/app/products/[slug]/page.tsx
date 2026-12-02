@@ -19,7 +19,7 @@ import { ProductEnquiryForm } from "@/components/ProductEnquiryForm";
 import { InfoCard } from "@/components/InfoCard";
 import { JsonLd } from "@/components/JsonLd";
 import { PhotoPending } from "@/components/PhotoPending";
-import { optimizedImageUrl, productImageAlt } from "@/lib/images";
+import { lightboxImageUrl, optimizedImageUrl, productImageAlt } from "@/lib/images";
 import { sharedProbeNote } from "@/lib/probeSpecs";
 import { absoluteImageUrl, pageMetadata, SITE_URL } from "@/lib/seo";
 
@@ -219,6 +219,7 @@ export default async function ProductPage({
                 {image ? (
                   <ProductImageViewer
                     src={optimizedImageUrl(image, product.slug)}
+                    fullSrc={lightboxImageUrl(image, product.slug)}
                     alt={productImageAlt(product.slug, product.name, product.categorySlug)}
                   />
                 ) : (
