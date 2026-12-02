@@ -63,8 +63,8 @@ export default function TermsPage() {
 
           <div className="mt-8 rounded-2xl border border-slate-200 bg-slate-50 p-6 text-sm text-slate-700">
             For further legal inquiries or terms clarification, please contact{" "}
-            <a href="mailto:sales@standardtestequipment.net" className="font-bold text-brand-700 underline">
-              sales@standardtestequipment.net
+            <a href="mailto:steindiamkt@gmail.com" className="font-bold text-brand-700 underline">
+              steindiamkt@gmail.com
             </a>.
           </div>
         </article>

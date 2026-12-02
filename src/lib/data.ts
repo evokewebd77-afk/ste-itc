@@ -78,7 +78,7 @@ export const siteInfo = {
   phone: "+91 95017-95146",
   phoneHref: "+919501795146",
   whatsappHref: "919501795146",
-  email: "sales@standardtestequipment.net",
+  email: "steindiamkt@gmail.com",
   address: {
     line1: "Plot No. 146, Ground Floor, Sector 82,",
     line2: "JLPL Industrial Area, Sahibzada Ajit Singh Nagar (Mohali),",
@@ -221,7 +221,7 @@ const baseProducts: Product[] = [
     price: 10000,
     categorySlug: "test-probes-and-test-pins",
     description:
-      "The 4 mm Long Test Pin Probe is manufactured to IEC 61010 as a rigid 4 mm diameter stainless steel pin, 100 mm long, fitted with a plastic head, insulated handle and limiting stop for controlled insertion into openings. It is used by test houses and manufacturers to confirm that openings in laboratory equipment, control panels and power supplies do not allow access to hazardous live parts, and is supplied in protective boxed packaging for laboratory use.",
+      "The 4 mm Long Test Pin Probe is manufactured to IEC 61010 as a rigid 4 mm diameter stainless steel pin, 100 mm long, fitted with a plastic head, insulated material and limiting stop for controlled insertion into openings. It is used by test houses and manufacturers to confirm that openings in laboratory equipment, control panels and power supplies do not allow access to hazardous live parts, and is supplied in protective boxed packaging for laboratory use.",
     specs: [
       { label: "Standard", value: "IEC 61010-1 cl. 6.2.3" },
       { label: "Pin diameter", value: "4 mm" },
@@ -260,7 +260,7 @@ const baseProducts: Product[] = [
     price: 7000,
     categorySlug: "test-probes-and-test-pins",
     description:
-      "Test Probe 13 is the short conical test pin of Figure 9 of IEC 61032: the hardened steel pin tapers from 4 mm at the guard to 3 mm at the tip over a 15 mm length. It verifies that hazardous live or moving parts cannot be reached through an enclosure opening, and is supplied with an insulated handle and a 25 mm stop guard.",
+      "Test Probe 13 is the short conical test pin of Figure 9 of IEC 61032: the hardened steel pin tapers from 4 mm at the guard to 3 mm at the tip over a 15 mm length. It verifies that hazardous live or moving parts cannot be reached through an enclosure opening, and is supplied with an insulated material and a 25 mm stop guard.",
     specs: [
       { label: "Standard", value: "IEC 61032 (Fig. 9)" },
       { label: "Type", value: "Short conical test pin" },
@@ -274,7 +274,7 @@ const baseProducts: Product[] = [
       },
       {
         title: "Construction",
-        text: "Steel pin with an insulated handle and circular stop baffle that controls insertion depth, finished in brown for easy identification in the test lab.",
+        text: "Steel pin with an insulated material and circular stop baffle that controls insertion depth, finished in brown for easy identification in the test lab.",
       },
       {
         title: "Application Range",
@@ -298,7 +298,7 @@ const baseProducts: Product[] = [
     price: 12000,
     categorySlug: "test-probes-and-test-pins",
     description:
-      "The IP1X Test Probe A is the 50 mm diameter rigid sphere specified for the first digit of the IP code in IEC 60529 and IEC 61032, built from precision-machined stainless steel on an insulated handle and supplied boxed for laboratory use. It is pressed against enclosure openings to confirm that the back of a hand cannot reach live or moving parts, making it an essential instrument for ingress-protection and access-safety testing laboratories.",
+      "The IP1X Test Probe A is the 50 mm diameter rigid sphere specified for the first digit of the IP code in IEC 60529 and IEC 61032, built from precision-machined stainless steel on an insulated material and supplied boxed for laboratory use. It is pressed against enclosure openings to confirm that the back of a hand cannot reach live or moving parts, making it an essential instrument for ingress-protection and access-safety testing laboratories.",
     specs: [
       { label: "Standard", value: "IEC 60529 and IEC 61032" },
       { label: "Probe Number", value: "Test Probe A (IP1X)" },
@@ -312,7 +312,7 @@ const baseProducts: Product[] = [
       },
       {
         title: "Construction",
-        text: "Precision-machined stainless steel sphere on an insulated handle, supplied boxed for laboratory use and repeatable dimensional checks.",
+        text: "Precision-machined stainless steel sphere on an insulated material, supplied boxed for laboratory use and repeatable dimensional checks.",
       },
       {
         title: "Force Control",
@@ -414,7 +414,7 @@ const baseProducts: Product[] = [
     price: 8000,
     categorySlug: "test-probes-and-test-pins",
     description:
-      "Test Probe 12 is the long test pin of IEC 61032 Figure 8 — a 4 mm diameter cylindrical pin, 50 mm long, with a 25 mm stop baffle. It is intended for appliances, verifying that hazardous live or mechanical parts cannot be touched accidentally by a tool such as a screwdriver or similar pointed object in normal use. The precision steel pin with an insulated handle is manufactured to the standard dimensions so results match those of accredited test houses.",
+      "Test Probe 12 is the long test pin of IEC 61032 Figure 8 — a 4 mm diameter cylindrical pin, 50 mm long, with a 25 mm stop baffle. It is intended for appliances, verifying that hazardous live or mechanical parts cannot be touched accidentally by a tool such as a screwdriver or similar pointed object in normal use. The precision steel pin with an insulated material is manufactured to the standard dimensions so results match those of accredited test houses.",
     specs: [
       { label: "Standard", value: "IEC 61032 (Fig. 8)" },
       { label: "Probe Number", value: "12" },
@@ -459,7 +459,7 @@ const baseProducts: Product[] = [
     price: 6000,
     categorySlug: "test-probes-and-test-pins",
     description:
-      "Test Probe 14 is the test bar of IEC 61032 Figure 10, 3 mm wide, 1 mm thick and 80 mm long, applied with a 20 N force. It is intended to verify protection against access to hazardous live parts of socket-outlets through shutters, and is manufactured from hardened steel with an insulated handle and depth stop.",
+      "Test Probe 14 is the test bar of IEC 61032 Figure 10, 3 mm wide, 1 mm thick and 80 mm long, applied with a 20 N force. It is intended to verify protection against access to hazardous live parts of socket-outlets through shutters, and is manufactured from hardened steel with an insulated material and depth stop.",
     specs: [
       { label: "Standard", value: "IEC 61032 (Fig. 10)" },
       { label: "Probe Number", value: "14" },
@@ -478,7 +478,7 @@ const baseProducts: Product[] = [
       },
       {
         title: "Construction",
-        text: "Hardened steel bar with an insulated handle and depth stop for controlled, repeatable insertion.",
+        text: "Hardened steel bar with an insulated material and depth stop for controlled, repeatable insertion.",
       },
     ],
     whatItDoes: [
@@ -498,7 +498,7 @@ const baseProducts: Product[] = [
     price: 15000,
     categorySlug: "test-probes-and-test-pins",
     description:
-      "Test Probe 17 is the single 0.5 mm diameter test wire of IEC 61032 Figure 11, mounted in an insulated handle. It is intended to verify protection against access to hazardous live parts of electrical toys, where a fine wire rather than a rigid finger is the access hazard. Supplied by Standard Test Equipment, Mohali.",
+      "Test Probe 17 is the single 0.5 mm diameter test wire of IEC 61032 Figure 11, mounted in an insulated material. It is intended to verify protection against access to hazardous live parts of electrical toys, where a fine wire rather than a rigid finger is the access hazard. Supplied by Standard Test Equipment, Mohali.",
     specs: [
       { label: "Standard", value: "IEC 61032 (Fig. 11)" },
       { label: "Probe Number", value: "17" },
@@ -515,8 +515,8 @@ const baseProducts: Product[] = [
         text: "Intended to verify protection against access to hazardous live parts of electrical toys, where a fine wire is the specified access hazard.",
       },
       {
-        title: "Insulated Handle",
-        text: "The test wire is mounted in an insulated handle for safe, controlled application during access testing.",
+        title: "Insulated Material",
+        text: "The test wire is mounted in an insulated material for safe, controlled application during access testing.",
       },
     ],
     whatItDoes: [
@@ -551,7 +551,7 @@ const baseProducts: Product[] = [
       },
       {
         title: "Construction",
-        text: "Rigid probe with an insulated handle, 150 mm overall including the baffles, supplied boxed for laboratory use.",
+        text: "Rigid probe with an insulated material, 150 mm overall including the baffles, supplied boxed for laboratory use.",
       },
       {
         title: "Food Waste Disposal Testing",
@@ -575,7 +575,7 @@ const baseProducts: Product[] = [
     price: 11000,
     categorySlug: "test-probes-and-test-pins",
     description:
-      "Test Probe 32 is the 25 mm diameter, 80 mm long test rod (test thorn) of Figure 15 of IEC 61032, fitted with an insulated handle. It verifies that fan guards prevent access to hazardous moving parts such as fan blades, and is made by Standard Test Equipment in Mohali to the dimensions of the standard.",
+      "Test Probe 32 is the 25 mm diameter, 80 mm long test rod (test thorn) of Figure 15 of IEC 61032, fitted with an insulated material. It verifies that fan guards prevent access to hazardous moving parts such as fan blades, and is made by Standard Test Equipment in Mohali to the dimensions of the standard.",
     specs: [
       { label: "Standard", value: "IEC 61032 (Fig. 15)" },
       { label: "Probe Number", value: "32" },
@@ -614,7 +614,7 @@ const baseProducts: Product[] = [
     price: 13000,
     categorySlug: "test-probes-and-test-pins",
     description:
-      "Test Probe 41 is the test cone of Figure 16 of IEC 61032: a 30 mm diameter rod with a 21.5 mm cone and an 80 mm long probe, fitted to a 50 mm diameter, 80 mm long insulated handle. Household appliance standards such as IEC 60335-1 use it, applied without appreciable force, to check access to live parts of visibly glowing heating elements.",
+      "Test Probe 41 is the test cone of Figure 16 of IEC 61032: a 30 mm diameter rod with a 21.5 mm cone and an 80 mm long probe, fitted to a 50 mm diameter, 80 mm long insulated material. Household appliance standards such as IEC 60335-1 use it, applied without appreciable force, to check access to live parts of visibly glowing heating elements.",
     specs: [
       { label: "Standard", value: "IEC 61032 (Fig. 16)" },
       { label: "Probe Number", value: "41" },
@@ -629,7 +629,7 @@ const baseProducts: Product[] = [
       },
       {
         title: "Construction",
-        text: "Steel probe with a 50 mm diameter, 80 mm long insulated handle for safe, controlled application during access testing.",
+        text: "Steel probe with a 50 mm diameter, 80 mm long insulated material for safe, controlled application during access testing.",
       },
       {
         title: "Glowing Heating Elements",
@@ -653,7 +653,7 @@ const baseProducts: Product[] = [
     price: 13000,
     categorySlug: "test-probes-and-test-pins",
     description:
-      "Test Probe 43 is the test bar shown in Figure 17 of IEC 61032, made by Standard Test Equipment in Mohali to the dimensions of the standard, with an insulated handle, and supplied boxed for safe storage. It is used where a product safety standard calls for Test Probe 43 to verify protection against access to hazardous parts. A dimensional drawing is available on request.",
+      "Test Probe 43 is the test bar shown in Figure 17 of IEC 61032, made by Standard Test Equipment in Mohali to the dimensions of the standard, with an insulated material, and supplied boxed for safe storage. It is used where a product safety standard calls for Test Probe 43 to verify protection against access to hazardous parts. A dimensional drawing is available on request.",
     specs: [
       { label: "Standard", value: "IEC 61032 (Fig. 17)" },
       { label: "Probe Number", value: "43" },
@@ -667,7 +667,7 @@ const baseProducts: Product[] = [
       },
       {
         title: "Construction",
-        text: "Steel probe with an insulated handle for safe, repeatable application during access testing.",
+        text: "Steel probe with an insulated material for safe, repeatable application during access testing.",
       },
       {
         title: "Applied as the Product Standard Specifies",
@@ -691,7 +691,7 @@ const baseProducts: Product[] = [
     price: 18000,
     categorySlug: "test-probes-and-test-pins",
     description:
-      "The IP 2X-Test Finger Test Probe B is the articulated test finger specified in IEC 60529 and IEC 61032 for the second IP digit, built from stainless steel with two joints that mirror a human finger, an insulated handle and a contact indicator, finished in white as per catalogue specification. Applied with the contact force specified by the standard, it is worked into openings, gaps and around guards to prove that no finger can reach live parts, making it a key instrument for IP and access-safety certification.",
+      "The IP 2X-Test Finger Test Probe B is the articulated test finger specified in IEC 60529 and IEC 61032 for the second IP digit, built from stainless steel with two joints that mirror a human finger, an insulated material and a contact indicator, finished in white as per catalogue specification. Applied with the contact force specified by the standard, it is worked into openings, gaps and around guards to prove that no finger can reach live parts, making it a key instrument for IP and access-safety certification.",
     specs: [
       { label: "Standard", value: "IEC 60529 and IEC 61032" },
       { label: "Probe Number", value: "Test Finger Probe B (IP2X)" },
@@ -703,7 +703,7 @@ const baseProducts: Product[] = [
       },
       {
         title: "Construction",
-        text: "Articulated stainless steel finger with two joints (mirroring a human finger), insulated handle and contact indicator, finished in white as per catalogue specification.",
+        text: "Articulated stainless steel finger with two joints (mirroring a human finger), insulated material and contact indicator, finished in white as per catalogue specification.",
       },
       {
         title: "Force Control",
@@ -2568,10 +2568,8 @@ export const getProductCode = (product: Product): string =>
 
 export const productImages: Record<string, string> = {
   "ball-pressure-test-apparatus": "/ball-pressure-test-apparatus.png",
-  "3mm-long-test-pin-probe-as-per-iec-61010":
-    "https://res.cloudinary.com/didtfhfme/image/upload/v1795666978/unnamed_ltxayw.jpg",
-  "4mm-long-test-pin-probe-as-per-iec-61010":
-    "https://res.cloudinary.com/didtfhfme/image/upload/v1795667111/unnamed_xprtzc.jpg",
+  "3mm-long-test-pin-probe-as-per-iec-61010": "/mm3.jpeg",
+  "4mm-long-test-pin-probe-as-per-iec-61010": "/4mm.jpeg",
   "test-hook-fig-7-as-per-iec-60601":
     "https://res.cloudinary.com/didtfhfme/image/upload/v1795667232/unnamed_tzaeeu.jpg",
   "test-probe-14-as-per-iec-61032":

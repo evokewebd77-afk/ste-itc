@@ -7,7 +7,11 @@ import {
   type Product,
 } from "@/lib/data";
 import { PhotoPending } from "@/components/PhotoPending";
-import { optimizedImageUrl, productImageAlt } from "@/lib/images";
+import {
+  optimizedImageUrl,
+  productCardImageClass,
+  productImageAlt,
+} from "@/lib/images";
 
 export function ProductCard({ product }: { product: Product }) {
   const category = getCategory(product.categorySlug);
@@ -30,7 +34,7 @@ export function ProductCard({ product }: { product: Product }) {
               alt={productImageAlt(product.slug, product.name, product.categorySlug)}
               fill
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-              className="object-cover"
+              className={productCardImageClass(product.slug)}
             />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950/20 via-transparent to-transparent" />
           </>

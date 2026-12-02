@@ -35,6 +35,15 @@ const productImageTransforms: Record<string, string> = {
     "c_crop,w_4010,h_500,x_150,y_1200/w_1200,h_1200,c_fit,q_auto:good,f_webp",
 };
 
+const productCardFits: Record<string, string> = {
+  "3mm-long-test-pin-probe-as-per-iec-61010": "object-contain",
+  "4mm-long-test-pin-probe-as-per-iec-61010": "object-contain",
+};
+
+export function productCardImageClass(slug: string): string {
+  return productCardFits[slug] ?? "object-cover";
+}
+
 export function optimizedImageUrl(src: string, slug?: string): string {
   if (!src.startsWith("http") || !src.includes(CLOUDINARY_UPLOAD)) return src;
   const transformations =
@@ -55,7 +64,7 @@ export function optimizedBannerUrl(src: string): string {
 export const categoryImages: Record<string, { src: string; alt: string }> = {
   "test-probes-and-test-pins": {
     src: "https://res.cloudinary.com/didtfhfme/image/upload/v1791786934/iec-60529-and-61032-ip-2x-test-finger-test-probe-500x500-330x409_qnykvj.jpg",
-    alt: "Stainless steel IP2X articulated test finger with insulated handle",
+    alt: "Stainless steel IP2X articulated test finger with insulated material",
   },
   "emi-shielding-material": {
     src: "https://res.cloudinary.com/didtfhfme/image/upload/v1791782545/aluminium-tape-330x409_yzi5xx.jpg",
@@ -85,7 +94,7 @@ const imageAltOverrides: Record<string, string> = {
   "white-ip-2x-test-finger-test-probe-b-as-per-iec-60529-and-61032":
     "IP2X Test Probe B: white jointed test finger with two 90 degree joints and a round stop face",
   "white-stainless-steel-ip3x-test-probe-c-as-per-iec-60529-and-61032":
-    "IP3X Test Probe C: stainless steel 2.5 mm rod with a 35 mm stop sphere and insulated handle",
+    "IP3X Test Probe C: stainless steel 2.5 mm rod with a 35 mm stop sphere and insulated material",
   "ip4x-test-probe-d-as-per-iec-60529-and-61032":
     "IP4X Test Probe D: 1 mm stainless steel test wire with a 35 mm stop sphere",
   "test-probe-11-as-per-iec-61032":
@@ -95,7 +104,7 @@ const imageAltOverrides: Record<string, string> = {
   "test-probe-13-short-test-pin-as-per-iec-61032":
     "Test Probe 13: short conical steel pin on a brown insulating handle with a 25 mm guard",
   "test-probe-14-as-per-iec-61032":
-    "Test Probe 14: flat 3 mm by 1 mm steel test bar with an insulated handle",
+    "Test Probe 14: flat 3 mm by 1 mm steel test bar with an insulated material",
   "test-probe-17-as-per-iec-61032":
     "Test Probe 17: 0.5 mm test wire mounted in an insulating handle",
   "test-probe-31-as-per-iec-61032":
@@ -105,7 +114,11 @@ const imageAltOverrides: Record<string, string> = {
   "test-probe-41-as-per-iec-61032":
     "Test Probe 41: white cylindrical body with a steel conical tip for hot part testing",
   "test-probe-43-as-per-iec-61032":
-    "Test Probe 43: flat steel test bar with a white insulated handle",
+    "Test Probe 43: flat steel test bar with a white insulated material",
+  "3mm-long-test-pin-probe-as-per-iec-61010":
+    "3 mm long test pin probe with a steel pin, round stop baffle and pale insulated handle",
+  "4mm-long-test-pin-probe-as-per-iec-61010":
+    "4 mm long test pin probe with a stainless steel pin, round brown stop baffle and insulated handle",
   "ball-pressure-test-apparatus":
     "Ball pressure test apparatus with steel ball, loading weight and specimen holder",
   "spring-hammer-test-apparatus-as-per-iec-60068-2-75":

@@ -132,6 +132,8 @@ export default async function ProductPage({
   // GL Spectis / GL OPTI SPHERE items are made by GL Optic, not by STE, and
   // products without a named standard (e.g. EMI tapes) must not claim IEC.
   const isGlOptic = product.subcategorySlug?.startsWith("gl-") ?? false;
+  const isIp3xProbeC =
+    product.slug === "white-stainless-steel-ip3x-test-probe-c-as-per-iec-60529-and-61032";
   const hasStandard =
     Boolean(product.standard) ||
     /IEC|IS \d/.test(product.name) ||
@@ -207,7 +209,11 @@ export default async function ProductPage({
         <div className="grid gap-8 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-10">
           <div className="lg:sticky lg:top-24 lg:self-start">
             <div className="relative rounded-3xl bg-gradient-to-br from-brand-200 via-cyan-100 to-slate-200 p-1 shadow-lg shadow-brand-500/10">
-              <div className="relative flex aspect-square items-center justify-center overflow-hidden rounded-[1.35rem] border border-white bg-white">
+              <div
+                className={`relative flex items-center justify-center overflow-hidden rounded-[1.35rem] border border-white bg-white ${
+                  isIp3xProbeC ? "aspect-[1200/554]" : "aspect-square"
+                }`}
+              >
                 <div className="absolute inset-0 bg-radial-glow opacity-50" />
                 <div className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-cyan-200/40 blur-3xl" />
                 {image ? (

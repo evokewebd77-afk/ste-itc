@@ -1,5 +1,5 @@
 export const APPS_SCRIPT_URL =
-  "PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE";
+  "https://script.google.com/macros/s/AKfycbza8-L5rRRrS6k1tL4YInwpbllfCDCZKL7ZZ5XJXqDCNHgBoSvV-D5h3VvJOSQc0-ne/exec";
 
 export type FormPayload = Record<string, string>;
 
@@ -23,7 +23,7 @@ export async function submitToAppsScript(payload: FormPayload): Promise<void> {
     result?: string;
     message?: string;
   } | null;
-  if (data && data.result === "error") {
-    throw new Error(data.message || "Submission failed");
+  if (!data || data.result !== "success") {
+    throw new Error(data?.message || "Submission failed");
   }
 }

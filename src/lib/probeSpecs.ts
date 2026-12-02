@@ -48,7 +48,7 @@ export const probeSpecs: Record<string, ProbeSpecFields> = {
     ],
     materials: [
       { part: "Sphere and guard", material: "Stainless steel" },
-      { part: "Handle", material: "Insulating plastic" },
+      { part: "Handle", material: "Insulating Material" },
     ],
     testForce: "50 N",
     usedIn: [
@@ -76,7 +76,7 @@ export const probeSpecs: Record<string, ProbeSpecFields> = {
     ],
     materials: [
       { part: "Finger", material: "Hardened stainless steel" },
-      { part: "Handle", material: "Insulating plastic" },
+      { part: "Handle", material: "Insulating Material" },
     ],
     testForce: "10 N",
     usedIn: [
@@ -101,7 +101,7 @@ export const probeSpecs: Record<string, ProbeSpecFields> = {
     ],
     materials: [
       { part: "Finger", material: "Hardened stainless steel" },
-      { part: "Handle", material: "Insulating plastic" },
+      { part: "Handle", material: "Insulating Material" },
     ],
     testForce: "10 N",
     usedIn: [
@@ -126,7 +126,7 @@ export const probeSpecs: Record<string, ProbeSpecFields> = {
     ],
     materials: [
       { part: "Rod and stop sphere", material: "Stainless steel" },
-      { part: "Handle", material: "Insulating plastic" },
+      { part: "Handle", material: "Insulating Material" },
     ],
     testForce: "3 N",
     usedIn: [
@@ -150,7 +150,7 @@ export const probeSpecs: Record<string, ProbeSpecFields> = {
     ],
     materials: [
       { part: "Wire and stop sphere", material: "Stainless steel" },
-      { part: "Handle", material: "Insulating plastic" },
+      { part: "Handle", material: "Insulating Material" },
     ],
     testForce: "1 N",
     usedIn: [
@@ -203,7 +203,7 @@ export const probeSpecs: Record<string, ProbeSpecFields> = {
     ],
     materials: [
       { part: "Finger", material: "Hardened stainless steel" },
-      { part: "Handle", material: "Insulating plastic" },
+      { part: "Handle", material: "Insulating Material" },
     ],
     testForce: "50 N",
     usedIn: [iec61032Use("Fig. 7", "Test Probe 11, rigid test finger")],
@@ -225,7 +225,7 @@ export const probeSpecs: Record<string, ProbeSpecFields> = {
     ],
     materials: [
       { part: "Pin", material: "Hardened stainless steel" },
-      { part: "Handle and guard", material: "Insulating plastic" },
+      { part: "Handle and guard", material: "Insulating Material" },
     ],
     testForce: "Without appreciable force",
     usedIn: [iec61032Use("Fig. 8", "Test Probe 12, long test pin")],
@@ -248,7 +248,7 @@ export const probeSpecs: Record<string, ProbeSpecFields> = {
     ],
     materials: [
       { part: "Pin", material: "Hardened stainless steel" },
-      { part: "Handle and guard", material: "Insulating plastic" },
+      { part: "Handle and guard", material: "Insulating Material" },
     ],
     testForce: "Without appreciable force",
     usedIn: [iec61032Use("Fig. 9", "Test Probe 13, short conical test pin")],
@@ -268,7 +268,7 @@ export const probeSpecs: Record<string, ProbeSpecFields> = {
     ],
     materials: [
       { part: "Bar", material: "Hardened stainless steel" },
-      { part: "Handle", material: "Insulating plastic" },
+      { part: "Handle", material: "Insulating Material" },
     ],
     testForce: "20 N",
     usedIn: [iec61032Use("Fig. 10", "Test Probe 14, socket-outlet shutter test")],
@@ -285,7 +285,7 @@ export const probeSpecs: Record<string, ProbeSpecFields> = {
     ],
     materials: [
       { part: "Wire", material: "Hardened stainless steel" },
-      { part: "Handle", material: "Insulating plastic" },
+      { part: "Handle", material: "Insulating Material" },
     ],
     testForce: "Without appreciable force",
     usedIn: [iec61032Use("Fig. 11", "Test Probe 17, fine-wire access test")],
@@ -307,7 +307,7 @@ export const probeSpecs: Record<string, ProbeSpecFields> = {
     ],
     materials: [
       { part: "Finger", material: "Hardened stainless steel" },
-      { part: "Handle", material: "Insulating plastic" },
+      { part: "Handle", material: "Insulating Material" },
     ],
     testForce: "10 N",
     usedIn: [iec61032Use("Fig. 12", "Test Probe 18, small finger access test")],
@@ -330,7 +330,7 @@ export const probeSpecs: Record<string, ProbeSpecFields> = {
     ],
     materials: [
       { part: "Finger", material: "Hardened stainless steel" },
-      { part: "Handle", material: "Insulating plastic" },
+      { part: "Handle", material: "Insulating Material" },
     ],
     testForce: "10 N",
     usedIn: [iec61032Use("Fig. 13", "Test Probe 19, small finger access test")],
@@ -405,7 +405,7 @@ export const probeSpecs: Record<string, ProbeSpecFields> = {
     ],
     materials: [
       { part: "Bar", material: "Stainless steel" },
-      { part: "Handle", material: "Insulating plastic" },
+      { part: "Handle", material: "Insulating Material" },
     ],
     testForce: "Without appreciable force",
     usedIn: [iec61032Use("Fig. 17", "Test Probe 43, radiant heater access test")],
@@ -424,7 +424,7 @@ export const probeSpecs: Record<string, ProbeSpecFields> = {
     ],
     materials: [
       { part: "Pin", material: "Stainless steel" },
-      { part: "Handle", material: "Insulating plastic" },
+      { part: "Handle", material: "Insulating Material" },
     ],
     testForce: "Hung freely, no applied force",
     usedIn: [
@@ -449,7 +449,7 @@ export const probeSpecs: Record<string, ProbeSpecFields> = {
     ],
     materials: [
       { part: "Pin", material: "Stainless steel" },
-      { part: "Handle", material: "Insulating plastic" },
+      { part: "Handle", material: "Insulating Material" },
     ],
     testForce: "Applied by hand; clause 6.2.4 states no numerical force",
     usedIn: [

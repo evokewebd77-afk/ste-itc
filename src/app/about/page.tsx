@@ -9,6 +9,12 @@ export const metadata = pageMetadata({
   path: "/about",
 });
 
+const highlights = [
+  { value: "2009", label: "Established" },
+  { value: "Mohali", label: "Punjab, India" },
+  { value: "Pan India", label: "Supply Network" },
+];
+
 const reasons = [
   {
     title: "15+ Years of Experience",
@@ -33,84 +39,153 @@ export default function AboutPage() {
     <PageShell title="About Standard Test Equipment" crumb="About Us">
       <article className="space-y-12">
         {/* Main Introduction Card */}
-        <div className="rounded-3xl border border-slate-200/90 bg-white p-8 sm:p-10 shadow-xs">
-          <div className="inline-block rounded-md bg-brand-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand-700 ring-1 ring-brand-200/60 mb-4">
-            Established 2009 • Mohali, Punjab, India
+        <div className="relative overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-8 shadow-sm sm:p-10">
+          <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brand-600 via-cyan-500 to-brand-200" />
+          <div className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-cyan-100/70 blur-3xl" />
+          <div className="relative">
+            <div className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-brand-50 to-cyan-50 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-brand-700 shadow-xs ring-1 ring-brand-200/60">
+              <span className="h-1.5 w-1.5 rounded-full bg-cyan-500" />
+              Established 2009 • Mohali, Punjab, India
+            </div>
+            <h2 className="mt-5 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl lg:text-4xl lg:leading-tight">
+              Engineering Precision For{" "}
+              <span className="bg-gradient-to-r from-brand-700 via-brand-600 to-cyan-600 bg-clip-text text-transparent">
+                Critical Industrial Testing
+              </span>
+            </h2>
+            <p className="mt-4 max-w-3xl leading-relaxed text-slate-700 text-[15px] sm:text-base">
+              Standard Test Equipment has established itself as a premier supplier of high-quality testing instruments and measuring equipment, serving diverse industries across India. Since our inception in 2009, we have been committed to providing products that meet the highest standards of performance, durability, and accuracy. Based in Mohali, Punjab, we are proud to be a trusted name in the industry, known for delivering precision-engineered instruments.
+            </p>
+
+            <div className="mt-7 grid gap-3 sm:grid-cols-3">
+              {highlights.map((item) => (
+                <div
+                  key={item.label}
+                  className="rounded-2xl border border-slate-200/80 bg-gradient-to-br from-slate-50 to-white px-4 py-3 shadow-xs"
+                >
+                  <p className="text-lg font-extrabold tracking-tight text-brand-700">{item.value}</p>
+                  <p className="mt-0.5 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                    {item.label}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            Engineering Precision For Critical Industrial Testing
-          </h2>
-          <p className="mt-4 leading-relaxed text-slate-700 text-[15px] sm:text-base">
-            Standard Test Equipment has established itself as a premier supplier of high-quality testing instruments and measuring equipment, serving diverse industries across India. Since our inception in 2009, we have been committed to providing products that meet the highest standards of performance, durability, and accuracy. Based in Mohali, Punjab, we are proud to be a trusted name in the industry, known for delivering precision-engineered instruments.
-          </p>
         </div>
 
         {/* Mission & Vision Grid */}
         <div className="grid gap-6 sm:grid-cols-2">
-          <div className="relative overflow-hidden rounded-3xl border border-brand-200/70 bg-gradient-to-br from-brand-50 to-white p-8 shadow-xs">
-            <span className="text-xs font-bold uppercase tracking-wider text-brand-700">
-              Our Mission
-            </span>
-            <h3 className="mt-2 text-xl font-bold text-slate-900">
-              Reliable Accuracy for Every Quality Laboratory
-            </h3>
-            <p className="mt-3 text-[13px] sm:text-sm leading-relaxed text-slate-700">
-              At Standard Test Equipment, our mission is to equip industries with cutting-edge tools that ensure the accuracy, reliability, and safety of their processes. We believe in building lasting relationships with our clients by delivering only the best quality equipment and providing exceptional after-sales support.
-            </p>
+          <div className="group relative overflow-hidden rounded-3xl border border-brand-200/70 bg-gradient-to-br from-brand-50 via-white to-cyan-50/50 p-8 shadow-xs transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-500/10">
+            <div className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-cyan-200/60 blur-2xl transition-transform duration-300 group-hover:scale-125" />
+            <div className="relative">
+              <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-600 to-cyan-600 text-white shadow-md shadow-brand-500/20">
+                <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <circle cx="12" cy="12" r="5" />
+                  <circle cx="12" cy="12" r="1.5" />
+                </svg>
+              </span>
+              <span className="mt-4 block text-xs font-bold uppercase tracking-wider text-brand-700">
+                Our Mission
+              </span>
+              <h3 className="mt-2 text-xl font-bold text-slate-900">
+                Reliable Accuracy for Every Quality Laboratory
+              </h3>
+              <p className="mt-3 text-[13px] sm:text-sm leading-relaxed text-slate-700">
+                At Standard Test Equipment, our mission is to equip industries with cutting-edge tools that ensure the accuracy, reliability, and safety of their processes. We believe in building lasting relationships with our clients by delivering only the best quality equipment and providing exceptional after-sales support.
+              </p>
+            </div>
           </div>
 
-          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-ink-950 via-brand-950 to-ink-900 p-8 text-white shadow-md">
-            <span className="text-xs font-bold uppercase tracking-wider text-cyan-400">
-              Our Vision
-            </span>
-            <h3 className="mt-2 text-xl font-bold text-white">
-              India&apos;s Foremost Precision Testing Partner
-            </h3>
-            <p className="mt-3 text-[13px] sm:text-sm leading-relaxed text-slate-200">
-              As we move forward, we aim to expand our reach and continue offering innovative testing solutions to new markets and industries. Our focus remains on maintaining the highest level of customer satisfaction by offering advanced technology and reliable service.
-            </p>
+          <div className="group relative overflow-hidden rounded-3xl bg-gradient-to-br from-ink-950 via-brand-950 to-ink-900 p-8 text-white shadow-md">
+            <div className="pointer-events-none absolute inset-0 bg-grid-pattern opacity-15" />
+            <div className="pointer-events-none absolute -bottom-16 -right-16 h-48 w-48 rounded-full bg-cyan-500/20 blur-3xl transition-transform duration-300 group-hover:scale-125" />
+            <div className="relative">
+              <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-white/10 text-cyan-300 ring-1 ring-white/15 backdrop-blur">
+                <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <path d="M12 3 4 6v6c0 4.5 3.2 8.3 8 9 4.8-.7 8-4.5 8-9V6l-8-3Z" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+              </span>
+              <span className="mt-4 block text-xs font-bold uppercase tracking-wider text-cyan-400">
+                Our Vision
+              </span>
+              <h3 className="mt-2 text-xl font-bold text-white">
+                India&apos;s Foremost Precision Testing Partner
+              </h3>
+              <p className="mt-3 text-[13px] sm:text-sm leading-relaxed text-slate-200">
+                As we move forward, we aim to expand our reach and continue offering innovative testing solutions to new markets and industries. Our focus remains on maintaining the highest level of customer satisfaction by offering advanced technology and reliable service.
+              </p>
+            </div>
           </div>
         </div>
 
         {/* Why Choose Us */}
         <div>
-          <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
-            Why Choose Standard Test Equipment?
-          </h2>
+          <div className="flex items-center gap-3">
+            <span className="h-5 w-1 rounded-full bg-gradient-to-b from-brand-600 to-cyan-500" />
+            <h2 className="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">
+              Why Choose Standard Test Equipment?
+            </h2>
+          </div>
+          <p className="mt-2 text-[13px] leading-relaxed text-slate-600 sm:text-sm">
+            Four reasons laboratories, manufacturers and quality teams across India rely on our instruments.
+          </p>
           <div className="mt-6 grid gap-6 sm:grid-cols-2">
             {reasons.map((item, i) => (
               <div
                 key={item.title}
-                className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs transition hover:border-brand-400 hover:shadow-md"
+                className="group relative overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-brand-300 hover:shadow-xl hover:shadow-brand-500/10"
               >
-                <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-brand-600 text-xs font-bold text-white shadow-xs">
-                  0{i + 1}
-                </span>
-                <h3 className="mt-4 font-bold text-slate-900 text-base">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-[13px] sm:text-sm leading-relaxed text-slate-700">
-                  {item.body}
-                </p>
+                <div className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-cyan-100/70 blur-2xl opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                <div className="relative">
+                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-600 to-cyan-600 text-sm font-extrabold text-white shadow-md shadow-brand-500/20 transition-transform duration-300 group-hover:scale-105">
+                    0{i + 1}
+                  </span>
+                  <h3 className="mt-4 font-bold text-slate-900 text-base">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-[13px] sm:text-sm leading-relaxed text-slate-700">
+                    {item.body}
+                  </p>
+                </div>
               </div>
             ))}
           </div>
         </div>
 
         {/* CTAs */}
-        <div className="flex flex-wrap items-center gap-4 pt-4">
-          <Link
-            href="/products"
-            className="rounded-full bg-brand-600 px-7 py-3.5 text-sm font-bold text-white shadow-md shadow-brand-600/20 transition hover:bg-brand-500"
-          >
-            Explore Product Catalogue
-          </Link>
-          <Link
-            href="/contact"
-            className="rounded-full border border-slate-300 bg-white px-7 py-3.5 text-sm font-bold text-slate-700 shadow-2xs transition hover:border-brand-400 hover:text-brand-700"
-          >
-            Request Quotation
-          </Link>
+        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-brand-700 via-brand-600 to-cyan-600 p-8 text-white shadow-xl sm:p-10">
+          <div className="pointer-events-none absolute inset-0 bg-grid-pattern opacity-15" />
+          <div className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-white/15 blur-3xl" />
+          <div className="relative flex flex-col items-start justify-between gap-8 sm:flex-row sm:items-center">
+            <div className="max-w-xl">
+              <span className="inline-flex rounded-full bg-white/20 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-cyan-100 ring-1 ring-white/25">
+                Let&apos;s Work Together
+              </span>
+              <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+                Need the right test apparatus for your laboratory?
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-cyan-100">
+                Talk to our engineering team for the correct standard, configuration and quotation.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href="/products"
+                className="group inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-bold text-brand-800 shadow-md transition hover:-translate-y-0.5 hover:bg-cyan-50"
+              >
+                Explore Product Catalogue
+                <span className="transition-transform group-hover:translate-x-0.5">→</span>
+              </Link>
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/10 px-7 py-3.5 text-sm font-bold text-white backdrop-blur-sm transition hover:-translate-y-0.5 hover:bg-white/20"
+              >
+                Request Quotation
+              </Link>
+            </div>
+          </div>
         </div>
       </article>
     </PageShell>
