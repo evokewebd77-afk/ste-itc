@@ -2567,13 +2567,12 @@ export const getProductCode = (product: Product): string =>
   product.code ?? productCodeFor(product, products);
 
 export const productImages: Record<string, string> = {
-  "ball-pressure-test-apparatus": "/ball-pressure-test-apparatus.png",
+  "ball-pressure-test-apparatus": "/ball-pressure-test-apparatus.jpg",
   "3mm-long-test-pin-probe-as-per-iec-61010": "/mm3.jpeg",
   "4mm-long-test-pin-probe-as-per-iec-61010": "/4mm.jpeg",
   "test-hook-fig-7-as-per-iec-60601":
     "https://res.cloudinary.com/didtfhfme/image/upload/v1795667232/unnamed_tzaeeu.jpg",
-  "test-probe-14-as-per-iec-61032":
-    "https://res.cloudinary.com/didtfhfme/image/upload/v1795667296/unnamed_bqkxts.jpg",
+  "test-probe-14-as-per-iec-61032": "/test-probe-14.jpg",
   "b22-not-go-gauge-finished-lamps-iec-60061-3":
     "https://res.cloudinary.com/didtfhfme/image/upload/v1795667394/unnamed_czeuvj.jpg",
   "wedge-probe-fig-ee-1-as-per-iec-60950-1":
@@ -2592,27 +2591,18 @@ export const productImages: Record<string, string> = {
     "https://res.cloudinary.com/didtfhfme/image/upload/v1795668603/mail.google_eiz3ip.jpg",
   "test-probe-1-sphere-50mm-fig-5":
     "https://res.cloudinary.com/didtfhfme/image/upload/v1795668822/unnamed_i7kwte.jpg",
-  "test-probe-13-short-test-pin-as-per-iec-61032":
-    "https://res.cloudinary.com/didtfhfme/image/upload/v1791613912/7._Test_Probe_-13_Fig-9_as_per_IEC_61032_q2jxgn.jpg",
+  "test-probe-13-short-test-pin-as-per-iec-61032": "/test-probe-13.jpg",
   "ip1x-test-probe-a-50-mm-sphere-as-per-iec-60529-and-61032":
-    "https://res.cloudinary.com/didtfhfme/image/upload/v1791614244/iec-60529-and-61032-ip-1x-test-probe-500x500-330x409_kix3wa.jpg",
-  "ip4x-test-probe-d-as-per-iec-60529-and-61032":
-    "https://res.cloudinary.com/didtfhfme/image/upload/v1791778109/unnamed_fkptu2.jpg",
-  "test-probe-11-as-per-iec-61032":
-    "https://res.cloudinary.com/didtfhfme/image/upload/v1791778335/unnamed_pblpf0.jpg",
-  "test-probe-12-as-per-iec-61032":
-    "https://res.cloudinary.com/didtfhfme/image/upload/v1791778404/unnamed_gi6nda.jpg",
-  "test-probe-17-as-per-iec-61032":
-    "https://res.cloudinary.com/didtfhfme/image/upload/v1791780066/unnamed_tnofyz.jpg",
-  "test-probe-31-as-per-iec-61032":
-    "https://res.cloudinary.com/didtfhfme/image/upload/v1791780210/11._Test_Probe_31_Fig-14_as_per_IEC_61032_rqfqwy.jpg",
-  "test-probe-32-as-per-iec-61032":
-    "https://res.cloudinary.com/didtfhfme/image/upload/v1791780249/12._Test_Probe_32_as_per_IEC_61032_gb1u2h.jpg",
-  "test-probe-43-as-per-iec-61032":
-    "https://res.cloudinary.com/didtfhfme/image/upload/v1791780316/14._Test_Probe_43_as_per_IEC_61032_jskzgx.jpg",
+    "/ip1x-test-probe-a.jpg",
+  "ip4x-test-probe-d-as-per-iec-60529-and-61032": "/ip4x-test-probe-d.jpg",
+  "test-probe-11-as-per-iec-61032": "/test-probe-11.jpg",
+  "test-probe-12-as-per-iec-61032": "/probe12.jpg",
+  "test-probe-17-as-per-iec-61032": "/test-probe-17.jpg",
+  "test-probe-31-as-per-iec-61032": "/test-probe-31.jpg",
+  "test-probe-32-as-per-iec-61032": "/test-probe-32.jpg",
+  "test-probe-43-as-per-iec-61032": "/test-probe-43.jpg",
 
-  "test-probe-41-as-per-iec-61032":
-    "https://res.cloudinary.com/didtfhfme/image/upload/v1791780540/16._Test_prob-41_Fig-16_as_per_IEC_61032_w2dw2k.jpg",
+  "test-probe-41-as-per-iec-61032": "/test-probe-41.jpg",
   "aluminium-tape":
     "https://res.cloudinary.com/didtfhfme/image/upload/v1791782545/aluminium-tape-330x409_yzi5xx.jpg",
   "amucor-foil-and-tape":
@@ -2625,8 +2615,7 @@ export const productImages: Record<string, string> = {
     "https://res.cloudinary.com/didtfhfme/image/upload/v1791783350/contact-surface-tape-330x409_aactuk.png",
   "electrically-conductive-foam-tape":
     "https://res.cloudinary.com/didtfhfme/image/upload/v1791783403/electrically-conductive-foam-tape-330x409_f4h7ad.jpg",
-  "mu-copper-tape":
-    "https://res.cloudinary.com/didtfhfme/image/upload/v1791783438/mu-copper-tape-330x409_rtcxes.jpg",
+  "mu-copper-tape": "/mu-copper-tape-330x409_rtcxes.jpg",
   "non-woven-semi-conductive-tape":
     "https://res.cloudinary.com/didtfhfme/image/upload/v1791783474/semiconductive-non-woven-330x409_le6m8x.jpg",
   "sand-and-dust-chamber-as-per-iec-60529":
@@ -2659,9 +2648,9 @@ export const productImages: Record<string, string> = {
   "gl-optic-sphere-2000":
     "https://res.cloudinary.com/didtfhfme/image/upload/v1791786807/gl-opti-sphere-2000-330x409_ee1wog.jpg",
   "white-ip-2x-test-finger-test-probe-b-as-per-iec-60529-and-61032":
-    "https://res.cloudinary.com/didtfhfme/image/upload/v1791786934/iec-60529-and-61032-ip-2x-test-finger-test-probe-500x500-330x409_qnykvj.jpg",
+    "/ip2x-test-probe-b.jpg",
   "white-stainless-steel-ip3x-test-probe-c-as-per-iec-60529-and-61032":
-    "https://res.cloudinary.com/didtfhfme/image/upload/v1795668483/unnamed_o98pe4.jpg",
+    "/ip3x-test-probe-c.jpg",
   "water-jet-nozzle-ipx5-x6-fig-6":
     "https://res.cloudinary.com/didtfhfme/image/upload/v1795666170/unnamed_cavhmr.jpg",
 };
