@@ -353,7 +353,7 @@ export const probeSpecs: Record<string, ProbeSpecFields> = {
       { part: "Cone", material: "Material not specified by IEC 61032 Fig. 14" },
       { part: "Shaft", material: "Metal" },
     ],
-    testForce: "50 N",
+    testForce: "Not specified in IEC 61032; follow the applicable product standard.",
     usedIn: [iec61032Use("Fig. 14", "Test Probe 31, food waste disposal grinder access test")],
     supplied: inspectionReport,
   },

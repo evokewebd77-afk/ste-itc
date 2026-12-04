@@ -183,25 +183,27 @@ const baseProducts: Product[] = [
     price: 12000,
     categorySlug: "test-probes-and-test-pins",
     description:
-      "The 3 mm Long Test Pin Probe is a rigid, insulated-handle test pin manufactured in-house to IEC 61010 for verifying that pre-set controls and small openings in laboratory and industrial equipment cannot be reached by a thin tool. A 3 mm stainless steel pin with a plastic head and circular stop baffle is supplied in a protective storage box, allowing safe, repeatable access-protection testing in accredited test laboratories.",
+      "This 3 mm metal test pin is used for the IEC 61010-1 clause 6.2.4 check of openings intended to provide access to pre-set controls that require a tool. The pin is applied in every possible direction, with penetration limited to three times the distance from the enclosure surface to the control shaft or 100 mm, whichever is less.",
     specs: [
-      { label: "Standard", value: "IEC 61010-1 cl. 6.2.4" },
+      { label: "Standard", value: "IEC 61010-1:2010+A1:2016 cl. 6.2.4" },
       { label: "Pin diameter", value: "3 mm" },
       { label: "Pin material", value: "Stainless steel" },
       { label: "Handle material", value: "Insulated" },
+      { label: "Application", value: "In every possible direction through pre-set-control openings" },
+      { label: "Maximum penetration", value: "3 times enclosure-to-shaft distance or 100 mm, whichever is less" },
     ],
     keyFeatures: [
       {
-        title: "Shape and Size",
-        text: "Rigid stainless steel pin 3 mm in diameter, manufactured to the dimensions specified in IEC 61010 for testing pre-set controls under Clause 6.2.4, supplied in a protective storage box.",
+        title: "IEC 61010-1 Clause 6.2.4",
+        text: "Uses a 3 mm metal test pin through openings for pre-set controls that require a screwdriver or other tool. The clause does not prescribe the pin's overall length.",
       },
       {
         title: "Handle and Stop",
-        text: "Fitted with an insulated plastic handle and a circular stop (baffle) that prevents the tester from pushing the pin in too far, keeping hands away from live internals.",
+        text: "This product has an insulated handle and stop baffle; IEC 61010-1 clause 6.2.4 does not specify their dimensions.",
       },
       {
         title: "Testing Force",
-        text: "Applied by hand in openings for pre-set controls; clause 6.2.4 does not state a numerical force.",
+        text: "Clause 6.2.4 specifies the application direction and penetration limit, but no numerical force.",
       },
     ],
     whatItDoes: [
@@ -221,32 +223,33 @@ const baseProducts: Product[] = [
     price: 10000,
     categorySlug: "test-probes-and-test-pins",
     description:
-      "The 4 mm Long Test Pin Probe is manufactured to IEC 61010 as a rigid 4 mm diameter stainless steel pin, 100 mm long, fitted with a plastic head, insulated material and limiting stop for controlled insertion into openings. It is used by test houses and manufacturers to confirm that openings in laboratory equipment, control panels and power supplies do not allow access to hazardous live parts, and is supplied in protective boxed packaging for laboratory use.",
+      "IEC 61010-1 clause 6.2.3 uses a metal test pin 4 mm in diameter and 100 mm long. The pin is suspended freely in openings above hazardous-live parts and allowed to penetrate up to 100 mm; it is not pushed into the opening by the operator.",
     specs: [
-      { label: "Standard", value: "IEC 61010-1 cl. 6.2.3" },
+      { label: "Standard", value: "IEC 61010-1:2010+A1:2016 cl. 6.2.3" },
       { label: "Pin diameter", value: "4 mm" },
       { label: "Pin length", value: "100 mm" },
       { label: "Pin material", value: "Stainless steel" },
-      { label: "Handle material", value: "Insulated" },
+      { label: "Application", value: "Suspended freely in openings above hazardous-live parts" },
+      { label: "Maximum penetration", value: "100 mm" },
     ],
     keyFeatures: [
       {
         title: "Shape and Size",
-        text: "Rigid stainless steel pin, 4 mm in diameter and 100 mm long as described in the IEC 61010 product standard for testing access to hazardous parts through equipment openings.",
+        text: "A 4 mm diameter, 100 mm long metal test pin, as specified for the IEC 61010-1 clause 6.2.3 test.",
       },
       {
-        title: "Handle and Stop",
-        text: "Insulated plastic head with a circular protective guard (baffle) so the pin cannot be inserted past its intended depth and the tester is shielded from shock.",
+        title: "Test Method",
+        text: "Suspend the pin freely in openings above hazardous-live parts and allow it to penetrate up to 100 mm.",
       },
       {
         title: "Testing Force",
-        text: "Hung freely in openings above live parts as described in IEC 61010-1 cl. 6.2.3; no force is applied by the operator.",
+        text: "The pin is suspended freely; do not push it into the opening.",
       },
     ],
     whatItDoes: [
       {
         title: "Safety Check",
-        text: "Testers push this pin into any top or side openings of lab equipment, power supplies or control panels to confirm the enclosure stops access to internal live parts.",
+        text: "The pin is suspended freely in openings above hazardous-live parts to check whether those parts are accessible.",
       },
       {
         title: "Pass / Fail",
@@ -445,7 +448,7 @@ const baseProducts: Product[] = [
     whatItDoes: [
       {
         title: "Safety Check",
-        text: "The 4 mm long pin is pushed into openings of appliances to verify that a tool of that size cannot reach hazardous live parts or moving mechanisms inside the enclosure.",
+        text: "The 4 mm pin is inserted into openings without appreciable force to check whether a tool of that size can reach hazardous parts.",
       },
       {
         title: "Pass / Fail",
