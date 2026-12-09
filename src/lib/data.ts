@@ -376,14 +376,14 @@ const baseProducts: Product[] = [
     price: 7000,
     categorySlug: "test-probes-and-test-pins",
     description:
-      "Test Probe 11 is the rigid unjointed test finger of IEC 61032 Figure 7, 12 mm in diameter and 80 mm long with a 50 mm baffle, applied with a 50 N test force. It verifies protection of persons against access to hazardous live or mechanical parts, and is also used to check the mechanical strength of openings in enclosures and internal barriers. Supplied by Standard Test Equipment, Mohali, and referenced by product safety standards such as IEC 60335 and IEC 61010.",
+      "Test Probe 11 is the rigid unjointed test finger of IEC 61032 Figure 7, 12 mm in diameter and 80 mm long with a 50 mm baffle, applied with the 50 N force listed for it in Table 1. It verifies protection of persons against access to hazardous live or mechanical parts, and is also used to check the mechanical strength of openings in enclosures and internal barriers. Supplied by Standard Test Equipment, Mohali, and referenced by product safety standards such as IEC 60335 and IEC 61010.",
     specs: [
       { label: "Standard", value: "IEC 61032 (Fig. 7)" },
       { label: "Probe Number", value: "11" },
       { label: "Type", value: "Unjointed test finger" },
       { label: "Finger Diameter", value: "12 mm" },
       { label: "Finger Length", value: "80 mm" },
-      { label: "Test Force", value: "50 N" },
+      { label: "Test Force", value: "50 N (IEC 61032 Table 1)" },
     ],
     featured: true,
     keyFeatures: [
@@ -393,7 +393,7 @@ const baseProducts: Product[] = [
       },
       {
         title: "50 N Test Force",
-        text: "Applied with the 50 N force specified in the standard so the finger cannot be forced past openings or barriers in a way that would give a false pass.",
+        text: "IEC 61032 Table 1 lists 50 N for Test Probe 11; follow the applicable product standard for any additional test conditions.",
       },
       {
         title: "Access and Strength Checks",
@@ -468,7 +468,7 @@ const baseProducts: Product[] = [
       { label: "Probe Number", value: "14" },
       { label: "Type", value: "Test bar" },
       { label: "Dimensions", value: "3 mm × 1 mm × 80 mm" },
-      { label: "Test Force", value: "20 N" },
+      { label: "Test Force", value: "20 N (IEC 61032 Table 1)" },
     ],
     keyFeatures: [
       {
@@ -1922,6 +1922,7 @@ const baseProducts: Product[] = [
       { label: "IPX5 flow", value: "12.5 L/min through 6.3 mm nozzle" },
       { label: "IPX6 flow", value: "100 L/min through 12.5 mm nozzle" },
       { label: "Nozzle-to-sample distance", value: "2.5 to 3 m" },
+      { label: "Flow meter", value: "Optional accessory; available separately" },
     ],
     keyFeatures: [
       {
@@ -1932,40 +1933,49 @@ const baseProducts: Product[] = [
         title: "IPX5 and IPX6 Testing",
         text: "Suitable for the 6.3 mm IPX5 jet and the 12.5 mm IPX6 jet when fitted with the matching nozzle tip.",
       },
+      {
+        title: "Optional Flow Meter",
+        text: "An electronic flow meter can be supplied with the nozzle set when required, or ordered separately.",
+      },
     ],
   },
   {
     slug: "flow-meter-iec-60529",
-    name: "Flow Meter for IEC 60529 Jet and Spray Tests",
+    name: "Electronic Turbine Flow Meter for Water Jet Nozzle IPX5/IPX6",
     price: 14000,
     categorySlug: "ip-test-apparatus",
     description:
-      "Flow meter for measuring water flow during IEC 60529 jet and spray tests, allowing the nozzle delivery rate to be set and verified against the standard.",
+      "Electronic turbine flow meter for measuring water delivery during IEC 60529 IPX5/IPX6 water-jet tests. It is an optional accessory for the Water Jet Nozzle IPX5/IPX6 set and can also be quoted and sold individually when required.",
     specs: [
       { label: "HSN", value: "9026" },
-      { label: "Standard", value: "IEC 60529 jet and spray tests" },
-      { label: "Required range", value: "10 to 100 L/min" },
-      { label: "Connection size", value: "stated on quotation" },
-      { label: "Accuracy", value: "stated on quotation" },
+      { label: "Standard", value: "IEC 60529 IPX5/IPX6 water-jet tests" },
+      { label: "Meter type", value: "Electronic turbine, digital display" },
+      { label: "IPX5 test flow reference", value: "12.5 L/min" },
+      { label: "IPX6 test flow reference", value: "100 L/min" },
+      { label: "Supply", value: "Optional with nozzle set or available individually" },
     ],
     keyFeatures: [
       {
         title: "Flow Measurement",
-        text: "Measures the water flow delivered to the nozzle or spray device during IEC 60529 water tests.",
+        text: "Monitors water flow supplied to the IPX5/IPX6 water-jet nozzle during a test.",
       },
       {
         title: "Inline Fitting",
         text: "Fitted in the supply line ahead of the nozzle so the flow can be read while the test runs.",
       },
+      {
+        title: "Available Separately",
+        text: "Can be ordered as an optional nozzle accessory or supplied individually when a separate meter is needed.",
+      },
     ],
     whatItDoes: [
       {
         title: "Setting the Flow Rate",
-        text: "IEC 60529 water tests are defined by flow rate, so the flow is set and checked on the meter before and during each test.",
+        text: "Displays the measured flow so the water delivery can be checked against the IPX5 or IPX6 test condition.",
       },
       {
-        title: "Repeatable Results",
-        text: "Recording the measured flow with each test shows that the specified test condition was met.",
+        title: "Use with the Water Jet Nozzle",
+        text: "Install the meter inline with the water supply to the nozzle; order it with the nozzle set or separately as required.",
       },
     ],
   },
@@ -2151,25 +2161,25 @@ const baseProducts: Product[] = [
       { label: "Standard", value: "IEC 61032 (Fig. 6)" },
       { label: "Probe Number", value: "Test Probe 2" },
       { label: "Sphere Diameter", value: "12.5 mm (+0.2/0)" },
-      { label: "Test Force", value: "30 N" },
+      { label: "Test Force", value: "30 N (IEC 61032 Table 1)" },
     ],
   },
   {
     slug: "test-hook-fig-7-as-per-iec-60601",
-    name: "Test Hook Fig. 7 as per IEC 60601-1 (clause to be confirmed)",
+    name: "Test Hook, IEC 60601-1 Figure 7, 8 mm Width and 1 mm Thickness",
     price: 4000,
     categorySlug: "test-probes-and-test-pins",
     description:
-      "Test hook of Figure 7 as per IEC 60601, 180 x 5 x 1 mm, used to check that hazardous parts cannot be reached by a hook-shaped object.",
+      "Test hook of Figure 7 as per IEC 60601-1, 180 x 8 x 1 mm, used to check that hazardous parts cannot be reached by a hook-shaped object.",
     specs: [
       { label: "HSN", value: "9030" },
-      { label: "Standard", value: "IEC 60601-1 (clause to be confirmed), Fig. 7" },
-      { label: "Length × width × thickness", value: "180 × 5 × 1 mm" },
+      { label: "Standard", value: "IEC 60601-1, Fig. 7" },
+      { label: "Length × width × thickness", value: "180 × 8 × 1 mm" },
     ],
     keyFeatures: [
       {
         title: "Hook-Shaped Probe",
-        text: "Test hook of 180 × 5 × 1 mm as shown in Figure 7 of the referenced standard.",
+        text: "Test hook of 180 × 8 × 1 mm as shown in Figure 7 of IEC 60601-1.",
       },
       {
         title: "Simple, Rigid Design",
@@ -2627,9 +2637,9 @@ export const productImages: Record<string, string> = {
     "https://res.cloudinary.com/didtfhfme/image/upload/v1791784123/img-20190112-110525-330x409_jgw71g.jpg",
   "turn-table-for-ip-testing-for-laboratory":
     "https://res.cloudinary.com/didtfhfme/image/upload/v1791784342/unnamed_hgydhd.jpg",
-  "flow-meter-iec-60529": "/flow-meter-iec-60529.jpg",
+  "flow-meter-iec-60529": "/flow-meter-iec-60529-2026.jpg",
   "ip-x3-x4-spray-nozzle-iec-60529":
-    "/ip-x3-x4-spray-nozzle-iec-60529.jpg",
+    "/ip-x3-x4-spray-nozzle-iec-60529-2026.jpg",
   "spring-hammer-test-apparatus-as-per-iec-60068-2-75":
     "https://res.cloudinary.com/didtfhfme/image/upload/v1791784480/0-2-j-1-j-spring-hammer-test-apparatus-500x500-330x409_yi7olu.jpg",
   "universal-spring-hammer-0-14-1-joule-as-per-iec-60068-2-75":
