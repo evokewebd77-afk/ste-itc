@@ -2657,7 +2657,7 @@ export const productImages: Record<string, string> = {
     "https://res.cloudinary.com/didtfhfme/image/upload/v1795667232/unnamed_tzaeeu.jpg",
   "test-probe-14-as-per-iec-61032": "/test-probe-14.jpg",
   "b22-not-go-gauge-finished-lamps-iec-60061-3":
-    "https://res.cloudinary.com/didtfhfme/image/upload/v1795667394/unnamed_czeuvj.jpg",
+    "/B22 Not-Go Gauge for Finished Lamps as per IEC 60061-3.webp",
   "wedge-probe-fig-ee-1-as-per-iec-60950-1":
     "https://res.cloudinary.com/didtfhfme/image/upload/v1795667543/unnamed_qthttp.jpg",
   "dust-powder-per-kg-iec-60068-2-68":
@@ -2670,8 +2670,6 @@ export const productImages: Record<string, string> = {
     "https://res.cloudinary.com/didtfhfme/image/upload/v1795668352/unnamed_e9rsv6.jpg",
   "dielectric-strength-tester-as-per-iec-62368":
     "https://res.cloudinary.com/didtfhfme/image/upload/v1795668603/mail.google_eiz3ip.jpg",
-  "test-probe-1-sphere-50mm-fig-5":
-    "https://res.cloudinary.com/didtfhfme/image/upload/v1795668822/unnamed_i7kwte.jpg",
   "test-probe-13-short-test-pin-as-per-iec-61032": "/test-probe-13.jpg",
   "ip1x-test-probe-a-50-mm-sphere-as-per-iec-60529-and-61032":
     "/ip1x-test-probe-a.jpg",

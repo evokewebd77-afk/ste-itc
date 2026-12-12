@@ -31,8 +31,6 @@ const productImageTransforms: Record<string, string> = {
     "w_1200,h_1200,c_fit,q_auto:good,f_webp",
   "dielectric-strength-tester-as-per-iec-62368":
     "w_1200,h_1200,c_fit,q_auto:good,f_webp",
-  "test-probe-1-sphere-50mm-fig-5":
-    "c_crop,w_4010,h_500,x_150,y_1200/w_1200,h_1200,c_fit,q_auto:good,f_webp",
   "ip1x-test-probe-a-50-mm-sphere-as-per-iec-60529-and-61032":
     "c_crop,w_330,h_170,x_0,y_140/w_1200,h_1200,c_fit,q_auto:good,f_webp",
 };
