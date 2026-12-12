@@ -9,8 +9,6 @@ const productImageTransforms: Record<string, string> = {
     "c_crop,w_2950,h_850,x_200,y_250/w_1200,h_1200,c_fit,q_auto:good,f_webp",
   "4mm-long-test-pin-probe-as-per-iec-61010":
     "c_crop,w_2950,h_650,x_200,y_600/w_1200,h_1200,c_fit,q_auto:good,f_webp",
-  "test-hook-fig-7-as-per-iec-60601":
-    "c_crop,w_4010,h_500,x_150,y_1200/w_1200,h_1200,c_fit,q_auto:good,f_webp",
   "test-probe-14-as-per-iec-61032":
     "w_1200,h_1200,c_fit,q_auto:good,f_webp",
   "b22-not-go-gauge-finished-lamps-iec-60061-3":

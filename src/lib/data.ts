@@ -2653,8 +2653,6 @@ export const productImages: Record<string, string> = {
   "ball-pressure-test-apparatus": "/ball-pressure-test-apparatus.jpg",
   "3mm-long-test-pin-probe-as-per-iec-61010": "/mm3.jpeg",
   "4mm-long-test-pin-probe-as-per-iec-61010": "/4mm.jpeg",
-  "test-hook-fig-7-as-per-iec-60601":
-    "https://res.cloudinary.com/didtfhfme/image/upload/v1795667232/unnamed_tzaeeu.jpg",
   "test-probe-14-as-per-iec-61032": "/test-probe-14.jpg",
   "b22-not-go-gauge-finished-lamps-iec-60061-3":
     "/gauge.webp.jpg",
@@ -2757,6 +2755,38 @@ function iec61032FigureOrder(product: Product): number {
   if (!product.standard?.includes("IEC 61032")) return Number.MAX_SAFE_INTEGER;
   const match = product.figure?.match(/^Fig\. (\d+)$/);
   return match ? Number(match[1]) : Number.MAX_SAFE_INTEGER;
+}
+
+const medicalBedToolSlugs = new Set([
+  "cone-tool-iec-60601-2-52",
+  "cylinder-tool-iec-60601-2-52",
+  "wedge-tool-iec-60601-2-52",
+]);
+
+export function getProductsInCatalogueOrder(): Product[] {
+  return products
+    .map((product, index) => ({ product, index }))
+    .sort((a, b) => {
+      const aFigure = iec61032FigureOrder(a.product);
+      const bFigure = iec61032FigureOrder(b.product);
+      const aGroup = aFigure !== Number.MAX_SAFE_INTEGER
+        ? 0
+        : medicalBedToolSlugs.has(a.product.slug)
+          ? 1
+          : 2;
+      const bGroup = bFigure !== Number.MAX_SAFE_INTEGER
+        ? 0
+        : medicalBedToolSlugs.has(b.product.slug)
+          ? 1
+          : 2;
+
+      return (
+        aGroup - bGroup ||
+        (aGroup === 0 ? aFigure - bFigure : 0) ||
+        a.index - b.index
+      );
+    })
+    .map(({ product }) => product);
 }
 
 export function getProductsByCategory(slug: string): Product[] {
