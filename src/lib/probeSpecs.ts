@@ -33,6 +33,53 @@ const iec61032Use = (figure: string, test: string): ProbeUse => ({
 });
 
 export const probeSpecs: Record<string, ProbeSpecFields> = {
+  "b22-not-go-gauge-finished-lamps-iec-60061-3": {
+    standard: "IEC 60061-3",
+    figure: "Applicable gauge sheet",
+    probeCode: "B22d Not-Go Gauge",
+    definition:
+      "Not-go gauge used to check the maximum permitted dimensions of B22d caps on finished lamps.",
+    dimensions: [
+      { parameter: "Lamp cap designation", value: "B22d", tolerance: "not applicable" },
+      { parameter: "Gauge dimensions", value: "as specified by the applicable IEC 60061-3 gauge sheet", tolerance: "per gauge sheet" },
+    ],
+    materials: [
+      { part: "Gauge", material: "Hardened, corrosion-resistant gauge material" },
+    ],
+    testForce: "Hand applied without force unless otherwise stated by the applicable gauge sheet.",
+    usedIn: [
+      {
+        standard: "IEC 60061-3",
+        clause: "B22d finished lamp cap gauges",
+        test: "Maximum dimension not-go check",
+      },
+    ],
+    supplied: inspectionReport,
+  },
+  "test-hook-fig-7-as-per-iec-60601": {
+    standard: "IEC 60601-1",
+    figure: "Fig. 7",
+    probeCode: "Test Hook",
+    definition:
+      "Rigid hook-shaped test object used to verify that openings and guards do not allow hazardous parts to be reached.",
+    dimensions: [
+      { parameter: "Overall length", value: "180 mm", tolerance: "as shown in Fig. 7" },
+      { parameter: "Width", value: "8 mm", tolerance: "as shown in Fig. 7" },
+      { parameter: "Thickness", value: "1 mm", tolerance: "as shown in Fig. 7" },
+    ],
+    materials: [
+      { part: "Hook", material: "Rigid steel" },
+    ],
+    testForce: "Apply and test according to the applicable IEC 60601-1 clause.",
+    usedIn: [
+      {
+        standard: "IEC 60601-1",
+        clause: "Fig. 7",
+        test: "Hook-shaped probe access test",
+      },
+    ],
+    supplied: inspectionReport,
+  },
   "ip1x-test-probe-a-50-mm-sphere-as-per-iec-60529-and-61032": {
     standard: "IEC 61032 / IEC 60529",
     figure: "Fig. 1",
@@ -353,7 +400,7 @@ export const probeSpecs: Record<string, ProbeSpecFields> = {
       { part: "Cone", material: "Material not specified by IEC 61032 Fig. 14" },
       { part: "Shaft", material: "Metal" },
     ],
-    testForce: "Not specified in IEC 61032; follow the applicable product standard.",
+    testForce: "50 N (IEC 61032 Table 1)",
     usedIn: [iec61032Use("Fig. 14", "Test Probe 31, food waste disposal grinder access test")],
     supplied: inspectionReport,
   },

@@ -539,18 +539,23 @@ const baseProducts: Product[] = [
     price: 13000,
     categorySlug: "test-probes-and-test-pins",
     description:
-      "Test Probe 31 is the access probe of Figure 14 of IEC 61032: a 25 mm diameter, 80 mm long probe with a 60 mm front baffle and a 110 mm bottom baffle, 150 mm overall. It verifies that the grinding system of a food waste disposal unit cannot be reached, and is made by Standard Test Equipment in Mohali to the dimensions of the standard.",
+      "Test Probe 31 is the access probe of Figure 14 of IEC 61032: a 25 mm diameter, 80 mm long probe with a 60 mm front baffle and a 110 mm bottom baffle, 150 mm overall. It is applied with a 50 N force listed in IEC 61032 Table 1 to verify that the grinding system of a food waste disposal unit cannot be reached, and is made by Standard Test Equipment in Mohali to the dimensions of the standard.",
     specs: [
       { label: "Standard", value: "IEC 61032 (Fig. 14)" },
       { label: "Probe Number", value: "31" },
       { label: "Probe Diameter", value: "25 mm" },
       { label: "Probe Length", value: "80 mm" },
       { label: "Baffles", value: "60 mm front / 110 mm bottom" },
+      { label: "Test Force", value: "50 N (IEC 61032 Table 1)" },
     ],
     keyFeatures: [
       {
         title: "IEC 61032 Figure 14 Design",
         text: "25 mm diameter, 80 mm long access probe with a 60 mm front baffle and a 110 mm bottom baffle, made to Figure 14 of IEC 61032.",
+      },
+      {
+        title: "50 N Test Force",
+        text: "IEC 61032 Table 1 lists 50 N for Test Probe 31; follow the applicable product standard for any additional test conditions.",
       },
       {
         title: "Construction",
@@ -2128,6 +2133,7 @@ const baseProducts: Product[] = [
       { label: "Standard", value: "IEC 61032 Fig. 5" },
       { label: "Probe Number", value: "Test Probe 1" },
       { label: "Sphere Diameter", value: "50 mm" },
+      { label: "Test Force", value: "50 N (IEC 61032 Table 1)" },
     ],
     keyFeatures: [
       {
@@ -2137,6 +2143,10 @@ const baseProducts: Product[] = [
       {
         title: "Solid Foreign Objects",
         text: "Used for protection of equipment against solid foreign objects of 50 mm and greater (IP code first digit 1).",
+      },
+      {
+        title: "IEC 61032 Figure 5",
+        text: "A handle-less test sphere used in the test configuration specified for Probe 1; distinct from Test Probe A.",
       },
     ],
     whatItDoes: [
@@ -2163,6 +2173,26 @@ const baseProducts: Product[] = [
       { label: "Sphere Diameter", value: "12.5 mm (+0.2/0)" },
       { label: "Test Force", value: "30 N (IEC 61032 Table 1)" },
     ],
+    keyFeatures: [
+      {
+        title: "12.5 mm Test Sphere",
+        text: "Handle-less rigid sphere made to IEC 61032 Figure 6 dimensions.",
+      },
+      {
+        title: "Specified Test Force",
+        text: "The IEC 61032 Table 1 force for Test Probe 2 is 30 N; apply it only where the relevant product test procedure requires it.",
+      },
+    ],
+    whatItDoes: [
+      {
+        title: "Access Check",
+        text: "Used to check whether a finger-tip-sized object can reach hazardous parts through openings in an enclosure.",
+      },
+      {
+        title: "Pass / Fail",
+        text: "Assess access to hazardous parts using the applicable product standard's test procedure and acceptance criteria.",
+      },
+    ],
   },
   {
     slug: "test-hook-fig-7-as-per-iec-60601",
@@ -2170,30 +2200,37 @@ const baseProducts: Product[] = [
     price: 4000,
     categorySlug: "test-probes-and-test-pins",
     description:
-      "Test hook of Figure 7 as per IEC 60601-1, 180 x 8 x 1 mm, used to check that hazardous parts cannot be reached by a hook-shaped object.",
+      "Test Hook built to Figure 7 of IEC 60601-1, with an overall length of 180 mm, width of 8 mm and thickness of 1 mm. It is used to check whether an opening or guard permits a rigid hook-shaped object to reach or withdraw hazardous parts.",
     specs: [
       { label: "HSN", value: "9030" },
       { label: "Standard", value: "IEC 60601-1, Fig. 7" },
-      { label: "Length × width × thickness", value: "180 × 8 × 1 mm" },
+      { label: "Overall Length", value: "180 mm" },
+      { label: "Width", value: "8 mm" },
+      { label: "Thickness", value: "1 mm" },
+      { label: "Shape", value: "Rigid hook-shaped test probe" },
     ],
     keyFeatures: [
       {
         title: "Hook-Shaped Probe",
-        text: "Test hook of 180 × 8 × 1 mm as shown in Figure 7 of IEC 60601-1.",
+        text: "Rigid test hook made to the dimensions shown in Figure 7 of IEC 60601-1: 180 mm overall length, 8 mm width and 1 mm thickness.",
       },
       {
-        title: "Simple, Rigid Design",
-        text: "Flat steel hook that can be inserted and pulled in openings during the test.",
+        title: "IEC 60601-1 Application",
+        text: "Used in the accessibility and mechanical hazard checks specified by the applicable IEC 60601-1 clause.",
+      },
+      {
+        title: "Hazard-Access Check",
+        text: "The hook is inserted and manipulated as required to determine whether openings, guards or enclosures allow hazardous parts to be reached.",
       },
     ],
     whatItDoes: [
       {
         title: "Access Test",
-        text: "The hook is inserted into openings and pulled to check that hazardous parts cannot be reached or pulled out.",
+        text: "The test hook is applied to openings and moving or removable parts to check whether a hook-shaped object can reach hazardous live or moving components.",
       },
       {
         title: "Pass / Fail",
-        text: "If the hook reaches or catches a hazardous part, the opening or guard must be redesigned.",
+        text: "If the hook reaches a hazardous part or can withdraw it as defined by the applicable clause, the product fails the access requirement and the enclosure or guard must be redesigned.",
       },
     ],
   },
@@ -2302,28 +2339,37 @@ const baseProducts: Product[] = [
     price: 15000,
     categorySlug: "test-probes-and-test-pins",
     description:
-      "B22 not-go gauge for caps on finished lamps, made to the relevant gauge sheet of IEC 60061-3 and used to confirm that lamp caps do not exceed the specified limit dimensions. Contact us for the gauge sheet number.",
+      "B22 not-go gauge for checking the maximum dimensions of B22d caps on finished lamps as specified in IEC 60061-3. The gauge is used to verify that the completed lamp cap does not exceed the applicable limit dimensions.",
     specs: [
+      { label: "HSN", value: "9030" },
       { label: "Standard", value: "IEC 60061-3" },
+      { label: "Lamp Cap", value: "B22d" },
+      { label: "Gauge Type", value: "Not-Go Gauge" },
+      { label: "Application", value: "Finished lamps" },
+      { label: "Test Purpose", value: "Maximum dimension check" },
     ],
     keyFeatures: [
       {
         title: "B22 Not-Go Gauge",
-        text: "Not-go gauge for B22 caps on finished lamps, made to the gauge sheet of IEC 60061-3.",
+        text: "Not-go gauge for B22d caps on finished lamps, manufactured to the applicable dimensions of the IEC 60061-3 gauge sheet.",
       },
       {
         title: "Limit Check",
-        text: "Checks the maximum permitted cap dimensions on finished lamps.",
+        text: "Confirms that the finished lamp cap does not pass or exceed the maximum limit dimensions specified by the standard.",
+      },
+      {
+        title: "Controlled Acceptance",
+        text: "Suitable for routine dimensional verification in lamp-cap manufacturing and incoming inspection.",
       },
     ],
     whatItDoes: [
       {
         title: "Cap Dimension Check",
-        text: "The gauge is offered to the lamp cap; it must not go on if the cap is within limits.",
+        text: "The gauge is offered to the B22d cap of a finished lamp in the manner required by the applicable IEC 60061-3 gauge sheet.",
       },
       {
         title: "Pass / Fail",
-        text: "A cap that the not-go gauge passes over is oversize and the lamp fails the check.",
+        text: "If the not-go gauge accepts the finished lamp cap, the cap is outside the permitted maximum limits and the lamp fails the dimensional check.",
       },
     ],
   },
@@ -2434,31 +2480,37 @@ const baseProducts: Product[] = [
     price: 12000,
     categorySlug: "laboratory-test-apparatus",
     description:
-      "Cone tool specified in IEC 60601-2-52 for testing medical beds and related equipment, used to check entrapment hazards with the standard cone geometry.",
+      "Conical test tool for evaluating patient-entrapment risks in openings and gaps on adult medical beds under IEC 60601-2-52. Use it at the prescribed bed locations and orientation for the applicable standard edition; confirm the exact gauge dimensions and acceptance criteria against that edition and the supplied tool drawing.",
     specs: [
       { label: "Standard", value: "IEC 60601-2-52" },
-      { label: "Clause", value: "confirm with supplier" },
-      { label: "Application", value: "Medical bed entrapment testing" },
-      { label: "Cone dimensions", value: "supplier to provide from the current standard figure" },
+      { label: "Equipment Under Test", value: "Adult medical beds" },
+      { label: "Tool Geometry", value: "Conical entrapment test tool" },
+      { label: "Typical Assessment Areas", value: "Bed-frame openings and gaps around rails and mattress interfaces" },
+      { label: "Test Orientation and Load", value: "As specified by the applicable test clause and edition" },
+      { label: "Dimensions and Acceptance Criteria", value: "Verify against the applicable standard edition and supplied tool drawing" },
     ],
     keyFeatures: [
       {
-        title: "IEC 60601-2-52 Cone",
-        text: "Cone tool to the geometry given in IEC 60601-2-52 for medical beds.",
+        title: "Conical Test Geometry",
+        text: "A tapered gauge for assessing specified openings and gaps on adult medical beds.",
       },
       {
-        title: "Entrapment Testing",
-        text: "Used for checks of openings and gaps where a patient could be trapped.",
+        title: "Patient-Entrapment Assessment",
+        text: "Helps evaluate openings around bed rails, mattress interfaces and bed structures that may present an entrapment hazard.",
+      },
+      {
+        title: "Edition-Specific Testing",
+        text: "Use the dimensions, application points and acceptance criteria from the applicable IEC 60601-2-52 edition and test clause.",
       },
     ],
     whatItDoes: [
       {
-        title: "Gap Check",
-        text: "The cone is applied to gaps in the bed, side rails and moving parts as the standard describes.",
+        title: "Typical Use",
+        text: "Apply the cone at the specified openings and gaps around the mattress, side rails and other bed structures to assess entrapment risk.",
       },
       {
         title: "Pass / Fail",
-        text: "Gaps that fail the cone check are entrapment hazards and must be redesigned.",
+        text: "Evaluate the result using the test location, orientation and acceptance criteria in the applicable standard clause.",
       },
     ],
   },
@@ -2468,30 +2520,37 @@ const baseProducts: Product[] = [
     price: 10000,
     categorySlug: "laboratory-test-apparatus",
     description:
-      "Cylinder tool specified in IEC 60601-2-52 for testing medical beds and related equipment, used to check entrapment hazards with the standard cylinder geometry.",
+      "Cylindrical test tool for assessing patient-entrapment risks in openings and gaps on adult medical beds under IEC 60601-2-52. Apply it only at the locations and in the orientation prescribed by the applicable edition; verify exact dimensions and acceptance criteria against that edition and the supplied tool drawing.",
     specs: [
       { label: "Standard", value: "IEC 60601-2-52" },
-      { label: "Application", value: "Medical equipment testing" },
-      { label: "Tool", value: "Cylinder" },
+      { label: "Equipment Under Test", value: "Adult medical beds" },
+      { label: "Tool Geometry", value: "Cylindrical entrapment test tool" },
+      { label: "Typical Assessment Areas", value: "Bed-frame openings and gaps around rails and mattress interfaces" },
+      { label: "Test Orientation and Load", value: "As specified by the applicable test clause and edition" },
+      { label: "Dimensions and Acceptance Criteria", value: "Verify against the applicable standard edition and supplied tool drawing" },
     ],
     keyFeatures: [
       {
-        title: "IEC 60601-2-52 Cylinder",
-        text: "Cylinder tool to the geometry given in IEC 60601-2-52 for medical beds.",
+        title: "Cylindrical Test Geometry",
+        text: "A cylindrical gauge for assessing specified openings and gaps on adult medical beds.",
       },
       {
-        title: "Entrapment Testing",
-        text: "Used for checks of openings and gaps where a patient could be trapped.",
+        title: "Patient-Entrapment Assessment",
+        text: "Used to evaluate bed openings and gaps that may present an entrapment hazard to a patient.",
+      },
+      {
+        title: "Edition-Specific Testing",
+        text: "Use the dimensions, application points and acceptance criteria from the applicable IEC 60601-2-52 edition and test clause.",
       },
     ],
     whatItDoes: [
       {
-        title: "Gap Check",
-        text: "The cylinder is applied to gaps in the bed, side rails and moving parts as the standard describes.",
+        title: "Typical Use",
+        text: "Apply the cylinder at the specified openings and gaps around the mattress, side rails and other bed structures to assess entrapment risk.",
       },
       {
         title: "Pass / Fail",
-        text: "Gaps that fail the cylinder check are entrapment hazards and must be redesigned.",
+        text: "Evaluate the result using the test location, orientation and acceptance criteria in the applicable standard clause.",
       },
     ],
   },
@@ -2501,30 +2560,37 @@ const baseProducts: Product[] = [
     price: 35000,
     categorySlug: "laboratory-test-apparatus",
     description:
-      "Wedge tool specified in IEC 60601-2-52 for testing medical beds and related equipment, used to check entrapment hazards with the standard wedge geometry.",
+      "Wedge-shaped test tool for assessing patient-entrapment risks in openings and gaps on adult medical beds under IEC 60601-2-52. Apply it at the locations and in the orientation prescribed by the applicable edition; verify exact dimensions and acceptance criteria against that edition and the supplied tool drawing.",
     specs: [
       { label: "Standard", value: "IEC 60601-2-52" },
-      { label: "Application", value: "Medical equipment testing" },
-      { label: "Tool", value: "Wedge" },
+      { label: "Equipment Under Test", value: "Adult medical beds" },
+      { label: "Tool Geometry", value: "Wedge-shaped entrapment test tool" },
+      { label: "Typical Assessment Areas", value: "Bed-frame openings and gaps around rails and mattress interfaces" },
+      { label: "Test Orientation and Load", value: "As specified by the applicable test clause and edition" },
+      { label: "Dimensions and Acceptance Criteria", value: "Verify against the applicable standard edition and supplied tool drawing" },
     ],
     keyFeatures: [
       {
-        title: "IEC 60601-2-52 Wedge",
-        text: "Wedge tool to the geometry given in IEC 60601-2-52 for medical beds.",
+        title: "Wedge Test Geometry",
+        text: "A wedge-shaped gauge for assessing specified openings and gaps on adult medical beds.",
       },
       {
-        title: "Entrapment Testing",
-        text: "Used for checks of openings and gaps where a patient could be trapped.",
+        title: "Patient-Entrapment Assessment",
+        text: "Helps evaluate bed openings around rails, mattress interfaces and bed structures that may present an entrapment hazard.",
+      },
+      {
+        title: "Edition-Specific Testing",
+        text: "Use the dimensions, application points and acceptance criteria from the applicable IEC 60601-2-52 edition and test clause.",
       },
     ],
     whatItDoes: [
       {
-        title: "Gap Check",
-        text: "The wedge is applied to gaps in the bed, side rails and moving parts as the standard describes.",
+        title: "Typical Use",
+        text: "Apply the wedge at the specified openings and gaps around the mattress, side rails and other bed structures to assess entrapment risk.",
       },
       {
         title: "Pass / Fail",
-        text: "Gaps that fail the wedge check are entrapment hazards and must be redesigned.",
+        text: "Evaluate the result using the test location, orientation and acceptance criteria in the applicable standard clause.",
       },
     ],
   },
@@ -2580,6 +2646,8 @@ export const getProductCode = (product: Product): string =>
   product.code ?? productCodeFor(product, products);
 
 export const productImages: Record<string, string> = {
+  "test-probe-b-test-finger-fig-2-with-measuring-unit": "/image.png",
+  "cone-tool-iec-60601-2-52": "/cone tool.webp",
   "ball-pressure-test-apparatus": "/ball-pressure-test-apparatus.jpg",
   "3mm-long-test-pin-probe-as-per-iec-61010": "/mm3.jpeg",
   "4mm-long-test-pin-probe-as-per-iec-61010": "/4mm.jpeg",
@@ -2594,8 +2662,6 @@ export const productImages: Record<string, string> = {
     "https://res.cloudinary.com/didtfhfme/image/upload/v1795667634/unnamed_pv55zl.jpg",
   "conduit-gauge-for-plastic-pipe-iec-61386-23":
     "https://res.cloudinary.com/didtfhfme/image/upload/v1795668227/unnamed_gyugr1.jpg",
-  "cone-tool-iec-60601-2-52":
-    "https://res.cloudinary.com/didtfhfme/image/upload/v1795668271/unnamed_uhhkxd.jpg",
   "cylinder-tool-iec-60601-2-52":
     "https://res.cloudinary.com/didtfhfme/image/upload/v1795668302/unnamed_hxgcib.jpg",
   "wedge-tool-iec-60601-2-52":
@@ -2687,8 +2753,24 @@ export function getProduct(slug: string): Product | undefined {
   return products.find((p) => p.slug === slug);
 }
 
+function iec61032FigureOrder(product: Product): number {
+  if (!product.standard?.includes("IEC 61032")) return Number.MAX_SAFE_INTEGER;
+  const match = product.figure?.match(/^Fig\. (\d+)$/);
+  return match ? Number(match[1]) : Number.MAX_SAFE_INTEGER;
+}
+
 export function getProductsByCategory(slug: string): Product[] {
-  return products.filter((p) => p.categorySlug === slug);
+  const categoryProducts = products.filter((p) => p.categorySlug === slug);
+  if (slug !== "test-probes-and-test-pins") return categoryProducts;
+
+  return categoryProducts
+    .map((product, index) => ({ product, index }))
+    .sort(
+      (a, b) =>
+        iec61032FigureOrder(a.product) - iec61032FigureOrder(b.product) ||
+        a.index - b.index,
+    )
+    .map(({ product }) => product);
 }
 
 export function getProductsBySubcategory(slug: string): Product[] {

@@ -109,6 +109,14 @@ export const categoryImages: Record<string, { src: string; alt: string }> = {
 };
 
 const imageAltOverrides: Record<string, string> = {
+  "cone-tool-iec-60601-2-52":
+    "Cone Tool with tapered conical test body for IEC 60601-2-52 medical bed entrapment testing",
+  "b22-not-go-gauge-finished-lamps-iec-60061-3":
+    "B22d not-go gauge for dimensional inspection of finished lamp caps as per IEC 60061-3",
+  "test-hook-fig-7-as-per-iec-60601":
+    "Test Hook: rigid 180 mm hook-shaped steel probe with 8 mm width and 1 mm thickness as per IEC 60601-1 Figure 7",
+  "test-probe-b-test-finger-fig-2-with-measuring-unit":
+    "Test Probe B jointed test finger supplied with the PAAC accessibility test apparatus and measuring unit",
   "ip1x-test-probe-a-50-mm-sphere-as-per-iec-60529-and-61032":
     "IP1X Test Probe A: stainless steel 50 mm sphere mounted on an insulating handle",
   "white-ip-2x-test-finger-test-probe-b-as-per-iec-60529-and-61032":

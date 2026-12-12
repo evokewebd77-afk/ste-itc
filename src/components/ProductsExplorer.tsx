@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { categories, products } from "@/lib/data";
+import { categories, getProductsByCategory, products } from "@/lib/data";
 import { ProductCard } from "@/components/ProductCard";
 
 type SortKey = "default" | "name-asc" | "name-desc" | "price-asc" | "price-desc";
@@ -23,7 +23,7 @@ export function ProductsExplorer() {
     let list = products;
 
     if (category !== "all") {
-      list = list.filter((p) => p.categorySlug === category);
+      list = getProductsByCategory(category);
     }
 
     const q = query.trim().toLowerCase();
