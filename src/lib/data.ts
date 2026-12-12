@@ -2647,7 +2647,7 @@ export const getProductCode = (product: Product): string =>
 
 export const productImages: Record<string, string> = {
   "test-probe-b-test-finger-fig-2-with-measuring-unit": "/image.png",
-  "cone-tool-iec-60601-2-52": "/cone tool.webp",
+  "cone-tool-iec-60601-2-52": "/conetool.webp",
   "test-probe-18-small-finger-probe-dia-8-6mm": "/test.webp",
   "test-probe-19-small-finger-probe-dia-5-6mm": "/Test Prob 19.webp",
   "ball-pressure-test-apparatus": "/ball-pressure-test-apparatus.jpg",
@@ -2657,7 +2657,7 @@ export const productImages: Record<string, string> = {
     "https://res.cloudinary.com/didtfhfme/image/upload/v1795667232/unnamed_tzaeeu.jpg",
   "test-probe-14-as-per-iec-61032": "/test-probe-14.jpg",
   "b22-not-go-gauge-finished-lamps-iec-60061-3":
-    "/B22 Not-Go Gauge for Finished Lamps as per IEC 60061-3.webp",
+    "/gauge.webp.jpg",
   "wedge-probe-fig-ee-1-as-per-iec-60950-1":
     "https://res.cloudinary.com/didtfhfme/image/upload/v1795667543/unnamed_qthttp.jpg",
   "dust-powder-per-kg-iec-60068-2-68":
