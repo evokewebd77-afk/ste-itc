@@ -109,6 +109,10 @@ export const categoryImages: Record<string, { src: string; alt: string }> = {
 };
 
 const imageAltOverrides: Record<string, string> = {
+  "test-probe-19-small-finger-probe-dia-5-6mm":
+    "IEC 61032 Test Probe 19 small finger probe, 5.6 mm diameter, Figure 13",
+  "test-probe-18-small-finger-probe-dia-8-6mm":
+    "IEC 61032 Test Probe 18 small finger probe, 8.6 mm diameter, Figure 12",
   "cone-tool-iec-60601-2-52":
     "Cone Tool with tapered conical test body for IEC 60601-2-52 medical bed entrapment testing",
   "b22-not-go-gauge-finished-lamps-iec-60061-3":

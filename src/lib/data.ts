@@ -2648,6 +2648,8 @@ export const getProductCode = (product: Product): string =>
 export const productImages: Record<string, string> = {
   "test-probe-b-test-finger-fig-2-with-measuring-unit": "/image.png",
   "cone-tool-iec-60601-2-52": "/cone tool.webp",
+  "test-probe-18-small-finger-probe-dia-8-6mm": "/test.webp",
+  "test-probe-19-small-finger-probe-dia-5-6mm": "/Test Prob 19.webp",
   "ball-pressure-test-apparatus": "/ball-pressure-test-apparatus.jpg",
   "3mm-long-test-pin-probe-as-per-iec-61010": "/mm3.jpeg",
   "4mm-long-test-pin-probe-as-per-iec-61010": "/4mm.jpeg",
