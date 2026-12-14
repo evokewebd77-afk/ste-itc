@@ -328,7 +328,7 @@ export const probeSpecs: Record<string, ProbeSpecFields> = {
     definition:
       "Fine 0.5 mm test wire used to check electrical toys for access to hazardous live parts.",
     dimensions: [
-      { parameter: "Wire diameter", value: "0.5 mm", tolerance: "0 / -0.05" },
+      { parameter: "Wire diameter", value: "0.5 mm", tolerance: "+0.05 / 0" },
     ],
     materials: [
       { part: "Wire", material: "Hardened stainless steel" },

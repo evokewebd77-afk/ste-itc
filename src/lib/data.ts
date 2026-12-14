@@ -186,7 +186,6 @@ const baseProducts: Product[] = [
       "This 3 mm metal test pin is used for the IEC 61010-1 clause 6.2.4 check of openings intended to provide access to pre-set controls that require a tool. The pin is applied in every possible direction, with penetration limited to three times the distance from the enclosure surface to the control shaft or 100 mm, whichever is less.",
     specs: [
       { label: "Standard", value: "IEC 61010-1:2010+A1:2016 cl. 6.2.4" },
-      { label: "Pin diameter", value: "3 mm" },
       { label: "Pin material", value: "Stainless steel" },
       { label: "Handle material", value: "Insulated" },
       { label: "Application", value: "In every possible direction through pre-set-control openings" },
@@ -226,8 +225,6 @@ const baseProducts: Product[] = [
       "IEC 61010-1 clause 6.2.3 uses a metal test pin 4 mm in diameter and 100 mm long. The pin is suspended freely in openings above hazardous-live parts and allowed to penetrate up to 100 mm; it is not pushed into the opening by the operator.",
     specs: [
       { label: "Standard", value: "IEC 61010-1:2010+A1:2016 cl. 6.2.3" },
-      { label: "Pin diameter", value: "4 mm" },
-      { label: "Pin length", value: "100 mm" },
       { label: "Pin material", value: "Stainless steel" },
       { label: "Application", value: "Suspended freely in openings above hazardous-live parts" },
       { label: "Maximum penetration", value: "100 mm" },
@@ -266,8 +263,8 @@ const baseProducts: Product[] = [
       "Test Probe 13 is the short conical test pin of Figure 9 of IEC 61032: the hardened steel pin tapers from 4 mm at the guard to 3 mm at the tip over a 15 mm length. It verifies that hazardous live or moving parts cannot be reached through an enclosure opening, and is supplied with an insulated material and a 25 mm stop guard.",
     specs: [
       { label: "Standard", value: "IEC 61032 (Fig. 9)" },
+      { label: "Probe Number", value: "13" },
       { label: "Type", value: "Short conical test pin" },
-      { label: "Pin", value: "4 mm at guard tapering to 3 mm at tip, length 15 mm" },
     ],
     featured: true,
     keyFeatures: [
@@ -306,6 +303,7 @@ const baseProducts: Product[] = [
       { label: "Standard", value: "IEC 60529 and IEC 61032" },
       { label: "Probe Number", value: "Test Probe A (IP1X)" },
       { label: "Packaging Type", value: "Box" },
+      { label: "Sphere Diameter Tolerance", value: "+0.05 / 0 mm" },
     ],
     featured: true,
     keyFeatures: [
@@ -343,6 +341,7 @@ const baseProducts: Product[] = [
     specs: [
       { label: "Standard", value: "IEC 60529 and IEC 61032" },
       { label: "Probe Number", value: "Test Probe D (IP4X)" },
+      { label: "Wire Diameter Tolerance", value: "+0.05 / 0 mm" },
     ],
     featured: true,
     keyFeatures: [
@@ -381,9 +380,6 @@ const baseProducts: Product[] = [
       { label: "Standard", value: "IEC 61032 (Fig. 7)" },
       { label: "Probe Number", value: "11" },
       { label: "Type", value: "Unjointed test finger" },
-      { label: "Finger Diameter", value: "12 mm" },
-      { label: "Finger Length", value: "80 mm" },
-      { label: "Test Force", value: "50 N (IEC 61032 Table 1)" },
     ],
     featured: true,
     keyFeatures: [
@@ -422,13 +418,6 @@ const baseProducts: Product[] = [
       { label: "Standard", value: "IEC 61032 (Fig. 8)" },
       { label: "Probe Number", value: "12" },
       { label: "Type", value: "Long test pin" },
-      { label: "Test Pin Diameter", value: "4 mm" },
-      { label: "Test Pin Length", value: "50 mm" },
-      { label: "Baffle Diameter", value: "25 mm" },
-      { label: "Baffle Thickness", value: "4 mm" },
-      { label: "Handle Size", value: "10 mm diameter × 20 mm length (non-critical)" },
-      { label: "Pin Material", value: "Steel / hardened steel" },
-      { label: "Handle Material", value: "Insulated" },
     ],
     featured: true,
     keyFeatures: [
@@ -467,8 +456,6 @@ const baseProducts: Product[] = [
       { label: "Standard", value: "IEC 61032 (Fig. 10)" },
       { label: "Probe Number", value: "14" },
       { label: "Type", value: "Test bar" },
-      { label: "Dimensions", value: "3 mm × 1 mm × 80 mm" },
-      { label: "Test Force", value: "20 N (IEC 61032 Table 1)" },
     ],
     keyFeatures: [
       {
@@ -505,8 +492,7 @@ const baseProducts: Product[] = [
     specs: [
       { label: "Standard", value: "IEC 61032 (Fig. 11)" },
       { label: "Probe Number", value: "17" },
-      { label: "Type", value: "Test wire" },
-      { label: "Wire Diameter", value: "0.5 mm" },
+      { label: "Wire Diameter Tolerance", value: "+0.05 / 0 mm" },
     ],
     keyFeatures: [
       {
@@ -543,10 +529,8 @@ const baseProducts: Product[] = [
     specs: [
       { label: "Standard", value: "IEC 61032 (Fig. 14)" },
       { label: "Probe Number", value: "31" },
-      { label: "Probe Diameter", value: "25 mm" },
-      { label: "Probe Length", value: "80 mm" },
-      { label: "Baffles", value: "60 mm front / 110 mm bottom" },
-      { label: "Test Force", value: "50 N (IEC 61032 Table 1)" },
+      { label: "IEC 61032 Figure 14 Material", value: "Not specified" },
+      { label: "Probe Dimension Tolerance", value: "+/- 0.2 mm (Figure 14 dimensions)" },
     ],
     keyFeatures: [
       {
@@ -587,9 +571,7 @@ const baseProducts: Product[] = [
     specs: [
       { label: "Standard", value: "IEC 61032 (Fig. 15)" },
       { label: "Probe Number", value: "32" },
-      { label: "Type", value: "Test rod (test thorn)" },
-      { label: "Dimensions", value: "25 mm dia × 80 mm long" },
-      { label: "Handle", value: "Insulated nylon" },
+      { label: "Handle", value: "Insulated material" },
     ],
     keyFeatures: [
       {
@@ -598,7 +580,7 @@ const baseProducts: Product[] = [
       },
       {
         title: "Construction",
-        text: "Stainless steel rod with an insulated nylon handle; a threaded handle end allows a force gauge to be fitted where the product standard specifies a test force.",
+        text: "Stainless steel rod with a handle made of insulating material; a threaded handle end allows a force gauge to be fitted where the product standard specifies a test force.",
       },
       {
         title: "Fan Guard Testing",
@@ -627,8 +609,6 @@ const baseProducts: Product[] = [
       { label: "Standard", value: "IEC 61032 (Fig. 16)" },
       { label: "Probe Number", value: "41" },
       { label: "Type", value: "Test cone" },
-      { label: "Probe Dimensions", value: "30 mm rod dia, 21.5 mm cone, 80 mm rod length" },
-      { label: "Handle", value: "50 mm dia × 80 mm long" },
     ],
     keyFeatures: [
       {
@@ -666,7 +646,6 @@ const baseProducts: Product[] = [
       { label: "Standard", value: "IEC 61032 (Fig. 17)" },
       { label: "Probe Number", value: "43" },
       { label: "Type", value: "Test bar" },
-      { label: "Dimensions", value: "As per IEC 61032 Figure 17 (drawing on request)" },
     ],
     keyFeatures: [
       {
@@ -703,6 +682,7 @@ const baseProducts: Product[] = [
     specs: [
       { label: "Standard", value: "IEC 60529 and IEC 61032" },
       { label: "Probe Number", value: "Test Finger Probe B (IP2X)" },
+      { label: "Joint Rotation", value: "90 deg each way (0 / +10 deg)" },
     ],
     keyFeatures: [
       {
@@ -1567,6 +1547,43 @@ const baseProducts: Product[] = [
       { label: "Type of hammer", value: "Spring impact hammer" },
       { label: "Finish", value: "Polished" },
     ],
+    dimensions: [
+      {
+        parameter: "Main body length",
+        value: "211 mm",
+        tolerance: "±0.5 mm",
+      },
+      {
+        parameter: "Main body diameter",
+        value: "50 mm",
+        tolerance: "Not specified",
+      },
+      {
+        parameter: "Hammer head radius",
+        value: "10 mm",
+        tolerance: "Not specified",
+      },
+      {
+        parameter: "Hammer head diameter",
+        value: "18.5 mm",
+        tolerance: "±0.1 mm",
+      },
+      {
+        parameter: "Release cone length",
+        value: "27.5 mm",
+        tolerance: "±0.1 mm",
+      },
+      {
+        parameter: "Release cone front diameter",
+        value: "26 mm",
+        tolerance: "Not specified",
+      },
+      {
+        parameter: "Release cone rear diameter",
+        value: "47 mm",
+        tolerance: "Not specified",
+      },
+    ],
     keyFeatures: [
       {
         title: "Graded Impact Energies",
@@ -1603,6 +1620,23 @@ const baseProducts: Product[] = [
       { label: "Standard", value: "IEC 60068-2-75" },
       { label: "Impact energies", value: "0.14 J / 0.2 J / 0.35 J / 0.5 J / 0.7 J / 1.0 J" },
       { label: "Used in", value: "IEC 61010-1 cl. 8.2.2" },
+    ],
+    dimensions: [
+      {
+        parameter: "Body length",
+        value: "217 mm",
+        tolerance: "±2 mm",
+      },
+      {
+        parameter: "Body diameter",
+        value: "50 mm",
+        tolerance: "±0.5 mm",
+      },
+      {
+        parameter: "Hammer head radius",
+        value: "10 mm",
+        tolerance: "Not specified",
+      },
     ],
     keyFeatures: [
       {
@@ -1645,6 +1679,11 @@ const baseProducts: Product[] = [
       { label: "IPX2 tilt", value: "15 deg from vertical" },
       { label: "Chamber size", value: "made to sample size; confirm on quotation" },
     ],
+    dimensions: [
+      { parameter: "Drip hole diameter", value: "0.4 mm", tolerance: "Not specified" },
+      { parameter: "Drip hole spacing", value: "20 × 20 mm", tolerance: "Not specified" },
+      { parameter: "IPX2 tilting angle", value: "15°", tolerance: "Not specified" },
+    ],
     keyFeatures: [
       {
         title: "IP X1 / IP X2 Drip Testing",
@@ -1683,6 +1722,28 @@ const baseProducts: Product[] = [
       { label: "Dust concentration", value: "2 kg/m3 talc" },
       { label: "Sieve", value: "75 um" },
       { label: "Inner volume", value: "stated on quotation" },
+    ],
+    dimensions: [
+      {
+        parameter: "Reference sieve opening",
+        value: "75 µm",
+        tolerance: "IEC 60529 reference; confirm for selected method and dust grade",
+      },
+      {
+        parameter: "Reference sieve wire diameter",
+        value: "50 µm",
+        tolerance: "IEC 60529 reference; confirm for selected method and dust grade",
+      },
+      {
+        parameter: "Internal chamber dimensions",
+        value: "Model-specific",
+        tolerance: "Confirm against quotation",
+      },
+      {
+        parameter: "Specimen platform dimensions",
+        value: "Model-specific",
+        tolerance: "Confirm against quotation",
+      },
     ],
     keyFeatures: [
       {
@@ -1723,6 +1784,23 @@ const baseProducts: Product[] = [
       { label: "IPX7 immersion", value: "1 m over the lowest point and at least 0.15 m over the top of the sample" },
       { label: "Largest sample", value: "confirm against the 600 mm tank opening" },
     ],
+    dimensions: [
+      {
+        parameter: "Tank wall thickness",
+        value: "Manufacturing drawing required",
+        tolerance: "Confirm with supplier",
+      },
+      {
+        parameter: "Access opening diameter",
+        value: "Manufacturing drawing required",
+        tolerance: "Confirm with supplier",
+      },
+      {
+        parameter: "Specimen holder dimensions",
+        value: "Model-specific",
+        tolerance: "Confirm with supplier",
+      },
+    ],
     keyFeatures: [
       {
         title: "IP X7 / IP X8 Immersion",
@@ -1761,6 +1839,23 @@ const baseProducts: Product[] = [
       { label: "Load capacity", value: "15 kg" },
       { label: "Table diameter", value: "stated on quotation" },
       { label: "Rotation speed", value: "stated on quotation" },
+    ],
+    dimensions: [
+      {
+        parameter: "Platform diameter",
+        value: "600 mm (original STE catalogue)",
+        tolerance: "Confirm for current model",
+      },
+      {
+        parameter: "Platform height adjustment range",
+        value: "Model-specific",
+        tolerance: "Confirm against quotation",
+      },
+      {
+        parameter: "Platform thickness",
+        value: "Manufacturing drawing required",
+        tolerance: "Confirm with supplier",
+      },
     ],
     keyFeatures: [
       {
@@ -1805,6 +1900,18 @@ const baseProducts: Product[] = [
       { label: "Pass criterion", value: "impression <= 2 mm" },
       { label: "Material", value: "Stainless steel" },
     ],
+    dimensions: [
+      {
+        parameter: "Specimen support diameter",
+        value: "50 mm (PTL reference design)",
+        tolerance: "Confirm for STE model",
+      },
+      {
+        parameter: "Specimen support height",
+        value: "100 mm (PTL reference design)",
+        tolerance: "Confirm for STE model",
+      },
+    ],
     latest: true,
     keyFeatures: [
       {
@@ -1847,6 +1954,23 @@ const baseProducts: Product[] = [
       { label: "Maximum test voltage", value: "up to 12 kV below 2000 m altitude" },
       { label: "Creepage distance", value: "> 35 mm" },
     ],
+    dimensions: [
+      {
+        parameter: "Electrode length",
+        value: "Manufacturing drawing required",
+        tolerance: "Confirm with supplier",
+      },
+      {
+        parameter: "Base plate dimensions",
+        value: "Manufacturing drawing required",
+        tolerance: "Confirm with supplier",
+      },
+      {
+        parameter: "Overall fixture height",
+        value: "Manufacturing drawing required",
+        tolerance: "Confirm with supplier",
+      },
+    ],
     latest: true,
     keyFeatures: [
       {
@@ -1886,6 +2010,23 @@ const baseProducts: Product[] = [
       { label: "Chamber temperature", value: "35 deg C" },
       { label: "Salt solution", value: "5% NaCl" },
       { label: "Test", value: "Neutral salt spray (NSS)" },
+    ],
+    dimensions: [
+      {
+        parameter: "Collection funnel diameter",
+        value: "100 mm",
+        tolerance: "ISO 9227 reference",
+      },
+      {
+        parameter: "Collection surface area",
+        value: "Approximately 80 cm²",
+        tolerance: "Approximate",
+      },
+      {
+        parameter: "Specimen mounting angle",
+        value: "20°",
+        tolerance: "±5° from vertical",
+      },
     ],
     latest: true,
     keyFeatures: [
@@ -1929,6 +2070,16 @@ const baseProducts: Product[] = [
       { label: "Nozzle-to-sample distance", value: "2.5 to 3 m" },
       { label: "Flow meter", value: "Optional accessory; available separately" },
     ],
+    dimensions: [
+      { parameter: "Internal chamber diameter", value: "23 mm", tolerance: "Not specified" },
+      { parameter: "Inlet bore diameter", value: "16 mm", tolerance: "Not specified" },
+      { parameter: "Outlet bore section length", value: "8 mm", tolerance: "Not specified" },
+      { parameter: "Internal chamber length", value: "20 mm", tolerance: "Not specified" },
+      { parameter: "Tapered transition length", value: "13 mm", tolerance: "Not specified" },
+      { parameter: "Outlet flare length", value: "4 mm", tolerance: "Not specified" },
+      { parameter: "Outlet flare angle", value: "60°", tolerance: "Not specified" },
+      { parameter: "Inlet transition length", value: "5 mm", tolerance: "Not specified" },
+    ],
     keyFeatures: [
       {
         title: "Standard Jet Geometry",
@@ -1958,6 +2109,28 @@ const baseProducts: Product[] = [
       { label: "IPX5 test flow reference", value: "12.5 L/min" },
       { label: "IPX6 test flow reference", value: "100 L/min" },
       { label: "Supply", value: "Optional with nozzle set or available individually" },
+    ],
+    dimensions: [
+      {
+        parameter: "Inlet connection size",
+        value: "Model-specific",
+        tolerance: "Confirm against manufacturer datasheet",
+      },
+      {
+        parameter: "Outlet connection size",
+        value: "Model-specific",
+        tolerance: "Confirm against manufacturer datasheet",
+      },
+      {
+        parameter: "Overall body length",
+        value: "Manufacturer datasheet required",
+        tolerance: "Confirm with supplier",
+      },
+      {
+        parameter: "Body diameter",
+        value: "Manufacturer datasheet required",
+        tolerance: "Confirm with supplier",
+      },
     ],
     keyFeatures: [
       {
@@ -1998,6 +2171,18 @@ const baseProducts: Product[] = [
       { label: "Sieve", value: "75 um" },
       { label: "Minimum order quantity", value: "1 kg" },
     ],
+    dimensions: [
+      {
+        parameter: "Reference sieve opening",
+        value: "75 µm",
+        tolerance: "IEC 60529 reference; confirm for IEC 60068 method and dust grade",
+      },
+      {
+        parameter: "Reference sieve wire diameter",
+        value: "50 µm",
+        tolerance: "IEC 60529 reference; confirm for IEC 60068 method and dust grade",
+      },
+    ],
     keyFeatures: [
       {
         title: "Supplied per Kilogram",
@@ -2033,6 +2218,14 @@ const baseProducts: Product[] = [
       { label: "Flow rate", value: "10 L/min" },
       { label: "Spray pattern", value: "oscillating sector per IEC 60529 Fig. 5" },
     ],
+    dimensions: [
+      { parameter: "Outer head diameter", value: "102 mm", tolerance: "Not specified" },
+      { parameter: "Inner head diameter", value: "100 mm", tolerance: "Not specified" },
+      { parameter: "Spray hole diameter", value: "0.5 mm", tolerance: "Not specified" },
+      { parameter: "Connection tube diameter", value: "15 mm", tolerance: "Not specified" },
+      { parameter: "Shield angle", value: "30°", tolerance: "Not specified" },
+      { parameter: "Angular hole spacing", value: "6° 30′", tolerance: "Not specified" },
+    ],
     keyFeatures: [
       {
         title: "IPX3 and IPX4 Spraying",
@@ -2065,6 +2258,23 @@ const baseProducts: Product[] = [
       { label: "Standard", value: "IEC 60335-1 cl. 15.2" },
       { label: "Serves", value: "applicable IEC 60335-2 Part 2 standards" },
       { label: "Pour quantity", value: "as specified in IEC 60335-1 cl. 15.2" },
+    ],
+    dimensions: [
+      {
+        parameter: "Container internal dimensions",
+        value: "Model-specific",
+        tolerance: "Confirm for applicable appliance standard",
+      },
+      {
+        parameter: "Outlet opening diameter",
+        value: "Manufacturing drawing required",
+        tolerance: "Confirm with supplier",
+      },
+      {
+        parameter: "Overall apparatus height",
+        value: "Manufacturing drawing required",
+        tolerance: "Confirm with supplier",
+      },
     ],
     keyFeatures: [
       {
@@ -2109,6 +2319,14 @@ const baseProducts: Product[] = [
         title: "With Measuring Unit",
         text: "Supplied with a measuring unit so the applied force and the access condition can be checked during the test.",
       },
+      {
+        title: "Figure 2 Finger Dimensions",
+        text: "The finger is 12 mm in diameter and 80 mm long from the 50 mm stop face.",
+      },
+      {
+        title: "Articulated Joint Movement",
+        text: "Both joints rotate 90 deg each way (0 / +10 deg); the tip radii are R2 mm and R4 mm.",
+      },
     ],
     whatItDoes: [
       {
@@ -2132,8 +2350,6 @@ const baseProducts: Product[] = [
       { label: "HSN", value: "9030" },
       { label: "Standard", value: "IEC 61032 Fig. 5" },
       { label: "Probe Number", value: "Test Probe 1" },
-      { label: "Sphere Diameter", value: "50 mm" },
-      { label: "Test Force", value: "50 N (IEC 61032 Table 1)" },
     ],
     keyFeatures: [
       {
@@ -2170,8 +2386,6 @@ const baseProducts: Product[] = [
     specs: [
       { label: "Standard", value: "IEC 61032 (Fig. 6)" },
       { label: "Probe Number", value: "Test Probe 2" },
-      { label: "Sphere Diameter", value: "12.5 mm (+0.2/0)" },
-      { label: "Test Force", value: "30 N (IEC 61032 Table 1)" },
     ],
     keyFeatures: [
       {
@@ -2204,9 +2418,6 @@ const baseProducts: Product[] = [
     specs: [
       { label: "HSN", value: "9030" },
       { label: "Standard", value: "IEC 60601-1, Fig. 7" },
-      { label: "Overall Length", value: "180 mm" },
-      { label: "Width", value: "8 mm" },
-      { label: "Thickness", value: "1 mm" },
       { label: "Shape", value: "Rigid hook-shaped test probe" },
     ],
     keyFeatures: [
@@ -2246,6 +2457,19 @@ const baseProducts: Product[] = [
       { label: "Figure", value: "EE.1" },
       { label: "Dimensions", value: "supplier to provide from the current IEC 62368-1 figure" },
     ],
+    dimensions: [
+      {
+        parameter: "Figure-specific dimensions",
+        value: "Confirm for the applicable probe and test specification",
+        tolerance: "Confirm with supplier",
+      },
+    ],
+    materials: [
+      {
+        part: "Wedge probe",
+        material: "Material and finish not stated in current product details; confirm with supplier",
+      },
+    ],
     keyFeatures: [
       {
         title: "Figure EE.1 Wedge",
@@ -2277,7 +2501,6 @@ const baseProducts: Product[] = [
     specs: [
       { label: "Standard", value: "IEC 61032 Fig. 12" },
       { label: "Probe Number", value: "Test Probe 18" },
-      { label: "Diameter", value: "8.6 mm" },
     ],
     keyFeatures: [
       {
@@ -2310,7 +2533,6 @@ const baseProducts: Product[] = [
     specs: [
       { label: "Standard", value: "IEC 61032 Fig. 13" },
       { label: "Probe Number", value: "Test Probe 19" },
-      { label: "Diameter", value: "5.6 mm" },
     ],
     keyFeatures: [
       {
@@ -2384,6 +2606,44 @@ const baseProducts: Product[] = [
       { label: "Standard", value: "IEC 61386-23" },
       { label: "Application", value: "Flexible plastic conduit" },
     ],
+    dimensions: [
+      {
+        parameter: "Gauge diameter (D)",
+        value: "80% of declared minimum conduit internal diameter",
+        tolerance: "+0.05 / 0 mm",
+      },
+      {
+        parameter: "Overall length",
+        value: "2D",
+        tolerance: "±0.2 mm",
+      },
+      {
+        parameter: "Central cylindrical section length",
+        value: "0.2D",
+        tolerance: "±0.2 mm",
+      },
+      {
+        parameter: "Tapered section length (each side)",
+        value: "0.9D",
+        tolerance: "±0.2 mm",
+      },
+      {
+        parameter: "Taper angle",
+        value: "15°",
+        tolerance: "±5°",
+      },
+      {
+        parameter: "Permissible wear",
+        value: "0.01 mm",
+        tolerance: "Maximum",
+      },
+    ],
+    materials: [
+      {
+        part: "Gauge",
+        material: "Material and finish not stated in current product details; confirm with supplier",
+      },
+    ],
     keyFeatures: [
       {
         title: "Plastic Conduit Gauge",
@@ -2419,6 +2679,28 @@ const baseProducts: Product[] = [
       { label: "Specimen size", value: "stated on the test standard and quotation" },
       { label: "Standard", value: "confirm with supplier" },
     ],
+    dimensions: [
+      {
+        parameter: "Support roller radius",
+        value: "Minimum 20 mm",
+        tolerance: "Applicable ISO 5173 roller arrangement",
+      },
+      {
+        parameter: "Former diameter",
+        value: "Specimen-specific",
+        tolerance: "Confirm for test specimen",
+      },
+      {
+        parameter: "Support roller spacing",
+        value: "Adjustable; specimen-specific",
+        tolerance: "Confirm for test specimen",
+      },
+      {
+        parameter: "Base plate dimensions",
+        value: "Manufacturing drawing required",
+        tolerance: "Confirm with supplier",
+      },
+    ],
     keyFeatures: [
       {
         title: "Guided Bend Testing",
@@ -2453,6 +2735,28 @@ const baseProducts: Product[] = [
       { label: "Material", value: "steel; confirm grade on quotation" },
       { label: "Standard", value: "confirm with supplier" },
     ],
+    dimensions: [
+      {
+        parameter: "Spindle axial length",
+        value: "Manufacturing drawing required",
+        tolerance: "Confirm with supplier",
+      },
+      {
+        parameter: "U-block opening width",
+        value: "Manufacturing drawing required",
+        tolerance: "Confirm with supplier",
+      },
+      {
+        parameter: "U-block depth",
+        value: "Manufacturing drawing required",
+        tolerance: "Confirm with supplier",
+      },
+      {
+        parameter: "Base plate thickness",
+        value: "Manufacturing drawing required",
+        tolerance: "Confirm with supplier",
+      },
+    ],
     keyFeatures: [
       {
         title: "50 mm Radius Spindle",
@@ -2480,14 +2784,41 @@ const baseProducts: Product[] = [
     price: 12000,
     categorySlug: "laboratory-test-apparatus",
     description:
-      "Conical test tool for evaluating patient-entrapment risks in openings and gaps on adult medical beds under IEC 60601-2-52. Use it at the prescribed bed locations and orientation for the applicable standard edition; confirm the exact gauge dimensions and acceptance criteria against that edition and the supplied tool drawing.",
+      "Conical test tool for evaluating patient-entrapment risks in openings and gaps on adult medical beds under IEC 60601-2-52. Use it at the prescribed bed locations and orientation for the applicable standard edition; see the key dimensions below and verify application and acceptance criteria against that edition.",
     specs: [
       { label: "Standard", value: "IEC 60601-2-52" },
       { label: "Equipment Under Test", value: "Adult medical beds" },
       { label: "Tool Geometry", value: "Conical entrapment test tool" },
       { label: "Typical Assessment Areas", value: "Bed-frame openings and gaps around rails and mattress interfaces" },
       { label: "Test Orientation and Load", value: "As specified by the applicable test clause and edition" },
-      { label: "Dimensions and Acceptance Criteria", value: "Verify against the applicable standard edition and supplied tool drawing" },
+      { label: "Dimensions and Acceptance Criteria", value: "See key dimensions below; verify application and acceptance criteria against the applicable standard edition" },
+    ],
+    dimensions: [
+      {
+        parameter: "Overall length",
+        value: "228 mm",
+        tolerance: "±1 mm",
+      },
+      {
+        parameter: "Cylindrical section length",
+        value: "115 mm",
+        tolerance: "±1 mm",
+      },
+      {
+        parameter: "Tapered section length",
+        value: "113 mm",
+        tolerance: "Nominal",
+      },
+      {
+        parameter: "Larger end diameter",
+        value: "120 mm",
+        tolerance: "+0 / −0.5 mm",
+      },
+      {
+        parameter: "Smaller end diameter",
+        value: "60 mm",
+        tolerance: "+0 / −0.5 mm",
+      },
     ],
     keyFeatures: [
       {
@@ -2520,14 +2851,31 @@ const baseProducts: Product[] = [
     price: 10000,
     categorySlug: "laboratory-test-apparatus",
     description:
-      "Cylindrical test tool for assessing patient-entrapment risks in openings and gaps on adult medical beds under IEC 60601-2-52. Apply it only at the locations and in the orientation prescribed by the applicable edition; verify exact dimensions and acceptance criteria against that edition and the supplied tool drawing.",
+      "Cylindrical test tool for assessing patient-entrapment risks in openings and gaps on adult medical beds under IEC 60601-2-52. Apply it only at the locations and in the orientation prescribed by the applicable edition; see the key dimensions below and verify application and acceptance criteria against that edition.",
     specs: [
       { label: "Standard", value: "IEC 60601-2-52" },
       { label: "Equipment Under Test", value: "Adult medical beds" },
       { label: "Tool Geometry", value: "Cylindrical entrapment test tool" },
       { label: "Typical Assessment Areas", value: "Bed-frame openings and gaps around rails and mattress interfaces" },
       { label: "Test Orientation and Load", value: "As specified by the applicable test clause and edition" },
-      { label: "Dimensions and Acceptance Criteria", value: "Verify against the applicable standard edition and supplied tool drawing" },
+      { label: "Dimensions and Acceptance Criteria", value: "See key dimensions below; verify application and acceptance criteria against the applicable standard edition" },
+    ],
+    dimensions: [
+      {
+        parameter: "Overall length",
+        value: "318 mm",
+        tolerance: "+1 / −0 mm",
+      },
+      {
+        parameter: "Internal bore diameter",
+        value: "43.9 mm",
+        tolerance: "±0.2 mm",
+      },
+      {
+        parameter: "External diameter",
+        value: "60 mm",
+        tolerance: "+0 / −0.5 mm",
+      },
     ],
     keyFeatures: [
       {
@@ -2560,14 +2908,46 @@ const baseProducts: Product[] = [
     price: 35000,
     categorySlug: "laboratory-test-apparatus",
     description:
-      "Wedge-shaped test tool for assessing patient-entrapment risks in openings and gaps on adult medical beds under IEC 60601-2-52. Apply it at the locations and in the orientation prescribed by the applicable edition; verify exact dimensions and acceptance criteria against that edition and the supplied tool drawing.",
+      "Wedge-shaped test tool for assessing patient-entrapment risks in openings and gaps on adult medical beds under IEC 60601-2-52. Apply it at the locations and in the orientation prescribed by the applicable edition; see the key dimensions below and verify application and acceptance criteria against that edition.",
     specs: [
       { label: "Standard", value: "IEC 60601-2-52" },
       { label: "Equipment Under Test", value: "Adult medical beds" },
       { label: "Tool Geometry", value: "Wedge-shaped entrapment test tool" },
       { label: "Typical Assessment Areas", value: "Bed-frame openings and gaps around rails and mattress interfaces" },
       { label: "Test Orientation and Load", value: "As specified by the applicable test clause and edition" },
-      { label: "Dimensions and Acceptance Criteria", value: "Verify against the applicable standard edition and supplied tool drawing" },
+      { label: "Dimensions and Acceptance Criteria", value: "See key dimensions below; verify application and acceptance criteria against the applicable standard edition" },
+    ],
+    dimensions: [
+      {
+        parameter: "Overall length",
+        value: "318 mm",
+        tolerance: "Not specified",
+      },
+      {
+        parameter: "Body thickness",
+        value: "60 mm",
+        tolerance: "Not specified",
+      },
+      {
+        parameter: "Cylindrical end diameter",
+        value: "60 mm",
+        tolerance: "Not specified",
+      },
+      {
+        parameter: "Wedge angle",
+        value: "75°",
+        tolerance: "Not specified",
+      },
+      {
+        parameter: "Outer corner radius",
+        value: "R30 mm",
+        tolerance: "Not specified",
+      },
+      {
+        parameter: "Inner corner radius",
+        value: "R15 mm",
+        tolerance: "Not specified",
+      },
     ],
     keyFeatures: [
       {
@@ -2607,6 +2987,33 @@ const baseProducts: Product[] = [
       { label: "Power", value: "100 W" },
       { label: "Voltage", value: "24 V" },
       { label: "Application", value: "Standard test lamp source" },
+    ],
+    dimensions: [
+      {
+        parameter: "Bulb envelope diameter",
+        value: "Model-specific",
+        tolerance: "Confirm against manufacturer datasheet",
+      },
+      {
+        parameter: "Overall lamp length",
+        value: "Manufacturer datasheet required",
+        tolerance: "Confirm with supplier",
+      },
+      {
+        parameter: "Light centre length",
+        value: "Manufacturer datasheet required",
+        tolerance: "Confirm with supplier",
+      },
+      {
+        parameter: "Lamp base dimensions",
+        value: "Model-specific",
+        tolerance: "Confirm against manufacturer datasheet",
+      },
+      {
+        parameter: "Filament dimensions",
+        value: "Manufacturer datasheet required",
+        tolerance: "Confirm with supplier",
+      },
     ],
     keyFeatures: [
       {
@@ -2661,11 +3068,12 @@ export const productImages: Record<string, string> = {
   "dust-powder-per-kg-iec-60068-2-68":
     "https://res.cloudinary.com/didtfhfme/image/upload/v1795667634/unnamed_pv55zl.jpg",
   "conduit-gauge-for-plastic-pipe-iec-61386-23":
-    "https://res.cloudinary.com/didtfhfme/image/upload/v1795668227/unnamed_gyugr1.jpg",
+    "/gau.jpg",
   "cylinder-tool-iec-60601-2-52":
     "https://res.cloudinary.com/didtfhfme/image/upload/v1795668302/unnamed_hxgcib.jpg",
   "wedge-tool-iec-60601-2-52":
     "https://res.cloudinary.com/didtfhfme/image/upload/v1795668352/unnamed_e9rsv6.jpg",
+  "standard-test-lamp-100w-24v": "/standard-test-lamp-100w-24v.png",
   "dielectric-strength-tester-as-per-iec-62368":
     "https://res.cloudinary.com/didtfhfme/image/upload/v1795668603/mail.google_eiz3ip.jpg",
   "test-probe-13-short-test-pin-as-per-iec-61032": "/test-probe-13.jpg",
@@ -2764,7 +3172,7 @@ const medicalBedToolSlugs = new Set([
 ]);
 
 export function getProductsInCatalogueOrder(): Product[] {
-  return products
+  const orderedProducts = products
     .map((product, index) => ({ product, index }))
     .sort((a, b) => {
       const aFigure = iec61032FigureOrder(a.product);
@@ -2787,6 +3195,52 @@ export function getProductsInCatalogueOrder(): Product[] {
       );
     })
     .map(({ product }) => product);
+  const firstMovedIndex = orderedProducts.findIndex(
+    (product) => product.slug === "aluminium-tape",
+  );
+  const lastMovedIndex = orderedProducts.findIndex(
+    (product) => product.slug === "gl-optic-sphere-2000",
+  );
+  const lastEmiMaterialIndex = orderedProducts.findIndex(
+    (product) => product.slug === "silver-aluminum-foil",
+  );
+  const conduitIndex = orderedProducts.findIndex(
+    (product) => product.slug === "conduit-gauge-for-plastic-pipe-iec-61386-23",
+  );
+  const testLampIndex = orderedProducts.findIndex(
+    (product) => product.slug === "standard-test-lamp-100w-24v",
+  );
+
+  if (
+    firstMovedIndex < 0 ||
+    lastMovedIndex < firstMovedIndex ||
+    lastEmiMaterialIndex < firstMovedIndex ||
+    lastEmiMaterialIndex > lastMovedIndex ||
+    conduitIndex < 0 ||
+    testLampIndex < 0
+  ) {
+    throw new Error("Could not place the requested products in catalogue order.");
+  }
+
+  const movedProducts = orderedProducts.splice(
+    firstMovedIndex,
+    lastMovedIndex - firstMovedIndex + 1,
+  );
+  const emiProducts = movedProducts.splice(
+    0,
+    lastEmiMaterialIndex - firstMovedIndex + 1,
+  );
+  const targetLampIndex = orderedProducts.findIndex(
+    (product) => product.slug === "standard-test-lamp-100w-24v",
+  );
+  orderedProducts.splice(targetLampIndex + 1, 0, ...emiProducts);
+
+  const targetConduitIndex = orderedProducts.findIndex(
+    (product) => product.slug === "conduit-gauge-for-plastic-pipe-iec-61386-23",
+  );
+  orderedProducts.splice(targetConduitIndex + 1, 0, ...movedProducts);
+
+  return orderedProducts;
 }
 
 export function getProductsByCategory(slug: string): Product[] {

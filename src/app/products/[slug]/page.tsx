@@ -104,7 +104,46 @@ function CardShell({
 }
 
 function summarySpecs(product: Product): { label: string; value: string }[] {
-  return (product.specs ?? []).filter((spec) => !excludedSpecLabels.has(spec.label));
+  const rows = (product.specs ?? [])
+    .filter((spec) => !excludedSpecLabels.has(spec.label))
+    .slice(0, 4);
+  const labels = new Set(rows.map((row) => row.label));
+  const addRow = (label: string, value: string) => {
+    if (rows.length < 4 && value && !labels.has(label)) {
+      rows.push({ label, value });
+      labels.add(label);
+    }
+  };
+
+  for (const dimension of product.dimensions ?? []) {
+    addRow(
+      `Dimension: ${dimension.parameter}`,
+      dimension.tolerance && dimension.tolerance !== "Not specified"
+        ? `${dimension.value} (tolerance: ${dimension.tolerance})`
+        : dimension.value,
+    );
+  }
+
+  for (const material of product.materials ?? []) {
+    addRow(`Material: ${material.part}`, material.material);
+  }
+
+  if (product.standard && !rows.some((row) => /standard/i.test(row.label))) {
+    addRow("Standard", product.standard);
+  }
+  if (product.figure) addRow("Figure", product.figure);
+  if (product.testForce) addRow("Test force", product.testForce);
+  if (product.supplied) addRow("Supply", product.supplied);
+
+  for (const feature of product.keyFeatures ?? []) {
+    addRow(feature.title, feature.text);
+  }
+
+  for (const detail of product.whatItDoes ?? []) {
+    addRow(detail.title, detail.text);
+  }
+
+  return rows;
 }
 
 export default async function ProductPage({
@@ -283,25 +322,27 @@ export default async function ProductPage({
 
             {hasProbeFields ? (
               <>
-                <InfoCard title="Standard & Figure">
-                  <p className="text-[13px] leading-relaxed text-slate-700">
-                    {product.definition}
-                  </p>
-                  <div className="mt-3 flex flex-wrap gap-2 text-[11px] font-bold">
-                    <span className="rounded-full bg-brand-50 px-3 py-1 text-brand-700 ring-1 ring-brand-200/60">
-                      {product.standard}
-                    </span>
-                    <span className="rounded-full bg-slate-100 px-3 py-1 text-slate-700">
-                      {product.figure}
-                    </span>
-                    <span className="rounded-full bg-slate-100 px-3 py-1 text-slate-700">
-                      Probe {product.probeCode}
-                    </span>
-                  </div>
-                </InfoCard>
+                {product.definition ? (
+                  <InfoCard title="Standard & Figure">
+                    <p className="text-[13px] leading-relaxed text-slate-700">
+                      {product.definition}
+                    </p>
+                    <div className="mt-3 flex flex-wrap gap-2 text-[11px] font-bold">
+                      <span className="rounded-full bg-brand-50 px-3 py-1 text-brand-700 ring-1 ring-brand-200/60">
+                        {product.standard}
+                      </span>
+                      <span className="rounded-full bg-slate-100 px-3 py-1 text-slate-700">
+                        {product.figure}
+                      </span>
+                      <span className="rounded-full bg-slate-100 px-3 py-1 text-slate-700">
+                        Probe {product.probeCode}
+                      </span>
+                    </div>
+                  </InfoCard>
+                ) : null}
 
                 {product.dimensions?.length ? (
-                  <CardShell title="Key Dimensions" subtitle="Values and tolerances are stated without reproducing the standard drawing">
+                  <CardShell title="Key Dimensions" subtitle="Product dimensions and tolerances; confirm unspecified values with the supplier">
                     <div className="overflow-x-auto px-3 py-2 sm:px-4">
                       <table className="w-full min-w-[420px] text-left text-[12px]">
                         <thead>
@@ -351,34 +392,36 @@ export default async function ProductPage({
                   </CardShell>
                 ) : null}
 
-                <InfoCard title="Test Conditions & Supply">
-                  <div className="space-y-3 text-[13px] leading-relaxed text-slate-700">
-                    {product.testForce ? (
-                      <p>
-                        <span className="font-bold text-slate-900">Test force: </span>
-                        {product.testForce}
-                      </p>
-                    ) : null}
-                    {product.usedIn?.length ? (
-                      <div>
-                        <p className="font-bold text-slate-900">Used in:</p>
-                        <ul className="mt-1 space-y-1">
-                          {product.usedIn.map((use) => (
-                            <li key={`${use.standard}-${use.clause}`}>
-                              {use.standard} {use.clause} - {use.test}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    ) : null}
-                    {product.supplied ? (
-                      <p>
-                        <span className="font-bold text-slate-900">Supplied with: </span>
-                        {product.supplied}
-                      </p>
-                    ) : null}
-                  </div>
-                </InfoCard>
+                {product.testForce || product.usedIn?.length || product.supplied ? (
+                  <InfoCard title="Test Conditions & Supply">
+                    <div className="space-y-3 text-[13px] leading-relaxed text-slate-700">
+                      {product.testForce ? (
+                        <p>
+                          <span className="font-bold text-slate-900">Test force: </span>
+                          {product.testForce}
+                        </p>
+                      ) : null}
+                      {product.usedIn?.length ? (
+                        <div>
+                          <p className="font-bold text-slate-900">Used in:</p>
+                          <ul className="mt-1 space-y-1">
+                            {product.usedIn.map((use) => (
+                              <li key={`${use.standard}-${use.clause}`}>
+                                {use.standard} {use.clause} - {use.test}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ) : null}
+                      {product.supplied ? (
+                        <p>
+                          <span className="font-bold text-slate-900">Supplied with: </span>
+                          {product.supplied}
+                        </p>
+                      ) : null}
+                    </div>
+                  </InfoCard>
+                ) : null}
               </>
             ) : null}
 

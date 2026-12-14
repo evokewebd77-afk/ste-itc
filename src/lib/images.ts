@@ -43,6 +43,8 @@ const productLightboxTransforms: Record<string, string> = {
 const productCardFits: Record<string, string> = {
   "3mm-long-test-pin-probe-as-per-iec-61010": "object-contain",
   "4mm-long-test-pin-probe-as-per-iec-61010": "object-contain",
+  "conduit-gauge-for-plastic-pipe-iec-61386-23": "object-contain",
+  "standard-test-lamp-100w-24v": "object-contain",
   "ip1x-test-probe-a-50-mm-sphere-as-per-iec-60529-and-61032":
     "object-contain",
   "flow-meter-iec-60529": "object-contain",
@@ -105,6 +107,10 @@ export const categoryImages: Record<string, { src: string; alt: string }> = {
 };
 
 const imageAltOverrides: Record<string, string> = {
+  "conduit-gauge-for-plastic-pipe-iec-61386-23":
+    "Black conduit gauge for flexible plastic conduit testing",
+  "standard-test-lamp-100w-24v":
+    "100 W / 24 V standard test lamp with screw base and clear bulb envelope",
   "test-probe-19-small-finger-probe-dia-5-6mm":
     "IEC 61032 Test Probe 19 small finger probe, 5.6 mm diameter, Figure 13",
   "test-probe-18-small-finger-probe-dia-8-6mm":
