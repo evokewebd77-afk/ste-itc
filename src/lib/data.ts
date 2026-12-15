@@ -3058,6 +3058,8 @@ export const getProductCode = (product: Product): string =>
 
 export const productImages: Record<string, string> = {
   "test-probe-b-test-finger-fig-2-with-measuring-unit": "/image.png",
+  "test-probe-1-sphere-50mm-fig-5": "/test probe1.webp.jpg",
+  "test-probe-2-sphere-12-5-mm-fig-6": "/probe2.webp.jpg",
   "cone-tool-iec-60601-2-52": "/conetool.webp",
   "test-probe-18-small-finger-probe-dia-8-6mm": "/test.webp",
   "test-probe-19-small-finger-probe-dia-5-6mm": "/Test Prob 19.webp",

@@ -43,6 +43,8 @@ const productLightboxTransforms: Record<string, string> = {
 const productCardFits: Record<string, string> = {
   "3-mm-test-pin-iec-61010-1-cl-6-2-4": "object-contain",
   "4-mm-x-100-mm-test-pin-iec-61010-1-cl-6-2-3": "object-contain",
+  "test-probe-1-sphere-50mm-fig-5": "object-contain",
+  "test-probe-2-sphere-12-5-mm-fig-6": "object-contain",
   "conduit-gauge-for-plastic-pipe-iec-61386-23": "object-contain",
   "standard-test-lamp-100w-24v": "object-contain",
   "ip1x-test-probe-a-50-mm-sphere-as-per-iec-60529-and-61032":
@@ -113,6 +115,10 @@ const imageAltOverrides: Record<string, string> = {
     "100 W / 24 V standard test lamp with screw base and clear bulb envelope",
   "test-probe-19-small-finger-probe-dia-5-6mm":
     "IEC 61032 Test Probe 19 small finger probe, 5.6 mm diameter, Figure 13",
+  "test-probe-1-sphere-50mm-fig-5":
+    "IEC 61032 Test Probe 1, reflective 50 mm rigid sphere, Figure 5",
+  "test-probe-2-sphere-12-5-mm-fig-6":
+    "IEC 61032 Test Probe 2, reflective 12.5 mm rigid sphere, Figure 6",
   "test-probe-18-small-finger-probe-dia-8-6mm":
     "IEC 61032 Test Probe 18 small finger probe, 8.6 mm diameter, Figure 12",
   "cone-tool-iec-60601-2-52":
