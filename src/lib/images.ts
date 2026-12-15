@@ -5,9 +5,9 @@ const productImageTransforms: Record<string, string> = {
     "c_crop,w_620,h_470,x_1510,y_680/w_1200,h_1200,c_fit,q_auto:good,f_webp",
   "water-jet-nozzle-ipx5-x6-fig-6":
     "w_1200,h_1200,c_fit,q_auto:good,f_webp",
-  "3mm-long-test-pin-probe-as-per-iec-61010":
+  "3-mm-test-pin-iec-61010-1-cl-6-2-4":
     "c_crop,w_2950,h_850,x_200,y_250/w_1200,h_1200,c_fit,q_auto:good,f_webp",
-  "4mm-long-test-pin-probe-as-per-iec-61010":
+  "4-mm-x-100-mm-test-pin-iec-61010-1-cl-6-2-3":
     "c_crop,w_2950,h_650,x_200,y_600/w_1200,h_1200,c_fit,q_auto:good,f_webp",
   "test-probe-14-as-per-iec-61032":
     "w_1200,h_1200,c_fit,q_auto:good,f_webp",
@@ -41,8 +41,8 @@ const productLightboxTransforms: Record<string, string> = {
 };
 
 const productCardFits: Record<string, string> = {
-  "3mm-long-test-pin-probe-as-per-iec-61010": "object-contain",
-  "4mm-long-test-pin-probe-as-per-iec-61010": "object-contain",
+  "3-mm-test-pin-iec-61010-1-cl-6-2-4": "object-contain",
+  "4-mm-x-100-mm-test-pin-iec-61010-1-cl-6-2-3": "object-contain",
   "conduit-gauge-for-plastic-pipe-iec-61386-23": "object-contain",
   "standard-test-lamp-100w-24v": "object-contain",
   "ip1x-test-probe-a-50-mm-sphere-as-per-iec-60529-and-61032":
@@ -142,17 +142,17 @@ const imageAltOverrides: Record<string, string> = {
   "test-probe-17-as-per-iec-61032":
     "Test Probe 17: 0.5 mm test wire mounted in an insulating handle",
   "test-probe-31-as-per-iec-61032":
-    "Test Probe 31: steel test cone with a 25 mm shaft and a 110 mm rear baffle",
+    "Test Probe 31: IEC 61032 truncated cone probe, tapering from 110 mm to 60 mm, on a 25 mm by 80 mm rod",
   "test-probe-32-as-per-iec-61032":
-    "Test Probe 32: 25 mm steel rod with a stop baffle for fan guard testing",
+    "Test Probe 32: IEC 61032 metal rod with 25 mm diameter for fan guard testing",
   "test-probe-41-as-per-iec-61032":
-    "Test Probe 41: white cylindrical body with a steel conical tip for hot part testing",
+    "Test Probe 41: IEC 61032 Probe 41, Ø30, for hot and glowing parts access testing",
   "test-probe-43-as-per-iec-61032":
     "Test Probe 43: flat steel test bar with a white insulated material",
-  "3mm-long-test-pin-probe-as-per-iec-61010":
-    "3 mm long test pin probe with a steel pin, round stop baffle and pale insulated handle",
-  "4mm-long-test-pin-probe-as-per-iec-61010":
-    "4 mm long test pin probe with a stainless steel pin, round brown stop baffle and insulated handle",
+  "3-mm-test-pin-iec-61010-1-cl-6-2-4":
+    "IEC 61010-1 test pin with a 3 mm diameter",
+  "4-mm-x-100-mm-test-pin-iec-61010-1-cl-6-2-3":
+    "IEC 61010-1 test pin with a 4 mm diameter and 100 mm length",
   "flow-meter-iec-60529":
     "Electronic turbine flow meter with a digital display and threaded inline connections",
   "ip-x3-x4-spray-nozzle-iec-60529":

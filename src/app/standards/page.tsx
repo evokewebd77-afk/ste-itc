@@ -32,6 +32,8 @@ const standardGroups = [
       "white-ip-2x-test-finger-test-probe-b-as-per-iec-60529-and-61032",
       "white-stainless-steel-ip3x-test-probe-c-as-per-iec-60529-and-61032",
       "ip4x-test-probe-d-as-per-iec-60529-and-61032",
+      "test-probe-1-sphere-50mm-fig-5",
+      "test-probe-2-sphere-12-5-mm-fig-6",
       "rain-test-chamber-ip-x1-x2-as-per-iec-60529",
       "sand-and-dust-chamber-as-per-iec-60529",
       "stainless-steel-ipx7-ipx8-immersion-water-tank-as-per-iec-60529",
@@ -73,7 +75,7 @@ export default function StandardsPage() {
     spec.standard.startsWith("IEC 61032"),
   );
   const iec61010 = Object.entries(probeSpecs).filter(([, spec]) =>
-    spec.standard.startsWith("IEC 61010-1"),
+    spec.usedIn.some((use) => use.standard.startsWith("IEC 61010-1")),
   );
 
   return (
@@ -100,14 +102,17 @@ export default function StandardsPage() {
       <div className="mx-auto max-w-6xl space-y-8 px-4 py-10 sm:px-6">
         <section className="rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 text-[13px] leading-relaxed text-amber-900">
           <strong>Document note:</strong> confirm the applicable edition and acceptance
-          criteria in the current standard before carrying out a test.
+          criteria before carrying out a test. This catalogue references IEC
+          61032:1997 with Corrigendum 1:2003 and IEC 61010-1:2010+A1:2016; recheck
+          clause references against the applicable published edition.
         </section>
 
         <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
           <div className="border-b border-slate-100 px-5 py-4">
-            <h2 className="text-lg font-extrabold text-slate-900">IEC 61032 test probes</h2>
+            <h2 className="text-lg font-extrabold text-slate-900">IEC 61032:1997 test probes</h2>
             <p className="mt-1 text-[13px] text-slate-600">
-              Protection of persons against access to hazardous parts in equipment.
+              Protection of persons and equipment by enclosures — Probes for verification.
+              The standard includes access probes and object probes, including Probes 1 and 2.
             </p>
           </div>
           <div className="overflow-x-auto">
@@ -141,7 +146,7 @@ export default function StandardsPage() {
 
         <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
           <div className="border-b border-slate-100 px-5 py-4">
-            <h2 className="text-lg font-extrabold text-slate-900">IEC 61010-1 test pins</h2>
+            <h2 className="text-lg font-extrabold text-slate-900">IEC 61010-1:2010+A1:2016 access tests and pins</h2>
             <p className="mt-1 text-[13px] text-slate-600">
               Safety requirements for measurement, control and laboratory equipment.
             </p>
@@ -152,21 +157,28 @@ export default function StandardsPage() {
                 <tr>
                   <th className="px-5 py-3">Clause</th>
                   <th className="px-5 py-3">Product</th>
-                  <th className="px-5 py-3">Opening checked</th>
-                  <th className="px-5 py-3">Application</th>
+                  <th className="px-5 py-3">Test</th>
+                  <th className="px-5 py-3">Test force</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
-                {iec61010.map(([slug, spec]) => (
-                  <tr key={slug} className="align-top">
-                    <td className="px-5 py-3 font-mono font-bold text-slate-700">
-                      {spec.usedIn[0]?.clause}
-                    </td>
-                    <td className="px-5 py-3"><ProductLink slug={slug} /></td>
-                    <td className="px-5 py-3 text-slate-600">{spec.usedIn[0]?.test}</td>
-                    <td className="px-5 py-3 text-slate-600">{spec.testForce}</td>
-                  </tr>
-                ))}
+                {iec61010.map(([slug, spec]) => {
+                  const uses = spec.usedIn.filter((use) =>
+                    use.standard.startsWith("IEC 61010-1"),
+                  );
+                  return (
+                    <tr key={slug} className="align-top">
+                      <td className="px-5 py-3 font-mono font-bold text-slate-700">
+                        {uses.map((use) => use.clause).join(", ")}
+                      </td>
+                      <td className="px-5 py-3"><ProductLink slug={slug} /></td>
+                      <td className="px-5 py-3 text-slate-600">
+                        {uses.map((use) => use.test).join("; ")}
+                      </td>
+                      <td className="px-5 py-3 text-slate-600">{spec.testForce}</td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>

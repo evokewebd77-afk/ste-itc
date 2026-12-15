@@ -192,7 +192,7 @@ export default async function CategoryPage({
                 )}
                 <div>
                   <span className="text-[11px] font-bold uppercase tracking-wider text-brand-700">
-                    IEC Tested Apparatus Range
+                    IEC-Specified Apparatus Range
                   </span>
                   <h1 className="mt-1 text-2xl font-extrabold text-slate-900 sm:text-3xl tracking-tight">
                     {title}

@@ -21,7 +21,7 @@ export type ProbeSpecFields = {
 };
 
 export const sharedProbeNote =
-  "IEC 61032 clause 7: metal surfaces have Ra <= 1.6 um, and parts that touch the test sample have a hardness of at least 50 HRC.";
+  "IEC 61032 clause 7.2: metal surfaces have Ra <= 1.6 um, and parts that touch the test sample have a hardness of at least 50 HRC. Clause 7.1 describes means of measuring force.";
 
 const inspectionReport =
   "Dimensional inspection report (not an accredited calibration certificate)";
@@ -88,14 +88,14 @@ export const probeSpecs: Record<string, ProbeSpecFields> = {
       "Rigid 50 mm sphere probe that verifies a hand cannot reach hazardous parts through an enclosure opening.",
     dimensions: [
       { parameter: "Sphere diameter", value: "50 mm", tolerance: "+0.05 / 0" },
-      { parameter: "Guard diameter", value: "45 mm", tolerance: "not specified" },
-      { parameter: "Guard thickness", value: "4 mm", tolerance: "not specified" },
-      { parameter: "Handle diameter", value: "10 mm", tolerance: "not specified" },
-      { parameter: "Handle length", value: "approximately 100 mm", tolerance: "not specified" },
+      { parameter: "Guard diameter", value: "45 mm", tolerance: "As per standard" },
+      { parameter: "Guard thickness", value: "4 mm", tolerance: "As per standard" },
+      { parameter: "Handle diameter", value: "10 mm", tolerance: "As per standard" },
+      { parameter: "Handle length", value: "approximately 100 mm", tolerance: "As per standard" },
     ],
     materials: [
-      { part: "Sphere and guard", material: "Stainless steel" },
-      { part: "Handle", material: "Insulating Material" },
+      { part: "Sphere", material: "Metal" },
+      { part: "Handle and guard", material: "Insulating Material" },
     ],
     testForce: "50 N (IEC 61032 Table 1)",
     usedIn: [
@@ -111,24 +111,26 @@ export const probeSpecs: Record<string, ProbeSpecFields> = {
     definition:
       "Two-joint articulated test finger that verifies a finger cannot reach hazardous live or moving parts.",
     dimensions: [
-      { parameter: "Finger diameter", value: "12 mm", tolerance: "not specified" },
-      { parameter: "Finger length from stop face", value: "80 mm", tolerance: "not specified" },
-      { parameter: "Stop face diameter", value: "50 mm", tolerance: "not specified" },
-      { parameter: "Stop face thickness", value: "20 mm", tolerance: "not specified" },
-      { parameter: "Joint rotation, each way", value: "90 deg", tolerance: "0 / +10 deg" },
+      { parameter: "Finger diameter", value: "12 mm", tolerance: "0 / -0.05" },
+      { parameter: "Finger length from stop face", value: "80 mm", tolerance: "+/- 0.2" },
+      { parameter: "Stop face diameter", value: "50 mm", tolerance: "+/- 0.2" },
+      { parameter: "Guard diameter", value: "75 mm", tolerance: "+/- 0.2" },
+      { parameter: "Distance to stop face", value: "180 mm", tolerance: "+/- 0.2" },
+      { parameter: "Guard thickness", value: "5 mm", tolerance: "+/- 0.5" },
+      { parameter: "Finger section lengths", value: "20 / 30 / 60 / 80 mm", tolerance: "20 mm: 0 / -0.05; 30, 60 and 80 mm: +/- 0.2" },
+      { parameter: "Joint rotation", value: "90 deg in one direction, same plane for both joints", tolerance: "0 / +10 deg" },
       { parameter: "Tip radius 1", value: "R2 mm", tolerance: "+/- 0.05" },
       { parameter: "Tip radius 2", value: "R4 mm", tolerance: "+/- 0.05" },
-      { parameter: "Linear dimension <= 25 mm", value: "as drawn", tolerance: "0 / -0.05" },
-      { parameter: "Linear dimension > 25 mm", value: "as drawn", tolerance: "+/- 0.2" },
     ],
     materials: [
-      { part: "Finger", material: "Hardened stainless steel" },
+      { part: "Finger", material: "Metal(Steel/Brass)" },
       { part: "Handle", material: "Insulating Material" },
     ],
     testForce: "10 N (IEC 61032 Table 1)",
     usedIn: [
       iec61032Use("Fig. 2", "Test Probe B, articulated test finger"),
       { standard: "IEC 60529", clause: "IP2X", test: "protection against access by a finger" },
+      { standard: "IEC 61010-1:2010+AMD1:2016", clause: "6.2.2", test: "jointed test finger (Fig. B.2)" },
     ],
     supplied: inspectionReport,
   },
@@ -139,21 +141,27 @@ export const probeSpecs: Record<string, ProbeSpecFields> = {
     definition:
       "Articulated Test Probe B supplied with a force measuring unit so the 10 N test force can be read during access testing.",
     dimensions: [
-      { parameter: "Finger diameter", value: "12 mm", tolerance: "not specified" },
-      { parameter: "Finger length from stop face", value: "80 mm", tolerance: "not specified" },
-      { parameter: "Stop face diameter", value: "50 mm", tolerance: "not specified" },
-      { parameter: "Joint rotation, each way", value: "90 deg", tolerance: "0 / +10 deg" },
+      { parameter: "Finger diameter", value: "12 mm", tolerance: "0 / -0.05" },
+      { parameter: "Finger length from stop face", value: "80 mm", tolerance: "+/- 0.2" },
+      { parameter: "Stop face diameter", value: "50 mm", tolerance: "+/- 0.2" },
+      { parameter: "Guard diameter", value: "75 mm", tolerance: "+/- 0.2" },
+      { parameter: "Distance to stop face", value: "180 mm", tolerance: "+/- 0.2" },
+      { parameter: "Guard thickness", value: "5 mm", tolerance: "+/- 0.5" },
+      { parameter: "Finger section lengths", value: "20 / 30 / 60 / 80 mm", tolerance: "20 mm: 0 / -0.05; 30, 60 and 80 mm: +/- 0.2" },
+      { parameter: "Joint rotation", value: "90 deg in one direction, same plane for both joints", tolerance: "0 / +10 deg" },
       { parameter: "Tip radii", value: "R2 and R4 mm", tolerance: "+/- 0.05" },
       { parameter: "Force measuring unit", value: "supplied with probe; range stated on quotation", tolerance: "confirm with supplier" },
     ],
     materials: [
-      { part: "Finger", material: "Hardened stainless steel" },
+      { part: "Finger", material: "Metal(Steel/Brass)" },
       { part: "Handle", material: "Insulating Material" },
     ],
     testForce: "10 N (IEC 61032 Table 1)",
     usedIn: [
       iec61032Use("Fig. 2", "Test Probe B with applied-force measurement"),
       { standard: "IEC 60529", clause: "IP2X", test: "protection against access by a finger" },
+      { standard: "IEC 61010-1:2010+AMD1:2016", clause: "6.2.2", test: "jointed test finger (Fig. B.2)" },
+      { standard: "IEC 61010-1:2010+AMD1:2016", clause: "7.1", test: "means of measuring force with the supplied measuring unit" },
     ],
     supplied: "Dimensional inspection report and force measuring unit documentation",
   },
@@ -167,13 +175,13 @@ export const probeSpecs: Record<string, ProbeSpecFields> = {
       { parameter: "Rod diameter", value: "2.5 mm", tolerance: "+0.05 / 0" },
       { parameter: "Rod length", value: "100 mm", tolerance: "+/- 0.2" },
       { parameter: "Stop sphere diameter", value: "35 mm", tolerance: "+/- 0.2" },
-      { parameter: "Handle diameter", value: "10 mm", tolerance: "not specified" },
-      { parameter: "Handle length", value: "approximately 100 mm", tolerance: "not specified" },
+      { parameter: "Handle diameter", value: "10 mm", tolerance: "As per standard" },
+      { parameter: "Handle length", value: "approximately 100 mm", tolerance: "As per standard" },
       { parameter: "Edges", value: "free from burrs", tolerance: "not applicable" },
     ],
     materials: [
-      { part: "Rod and stop sphere", material: "Stainless steel" },
-      { part: "Handle", material: "Insulating Material" },
+      { part: "Handle and Stop Sphere", material: "Insulating Material" },
+      { part: "Rod", material: "Stainless Steel" },
     ],
     testForce: "3 N (IEC 61032 Table 1)",
     usedIn: [
@@ -192,12 +200,12 @@ export const probeSpecs: Record<string, ProbeSpecFields> = {
       { parameter: "Wire diameter", value: "1.0 mm", tolerance: "+0.05 / 0" },
       { parameter: "Wire length", value: "100 mm", tolerance: "+/- 0.2" },
       { parameter: "Stop sphere diameter", value: "35 mm", tolerance: "+/- 0.2" },
-      { parameter: "Handle diameter", value: "10 mm", tolerance: "not specified" },
-      { parameter: "Handle length", value: "approximately 100 mm", tolerance: "not specified" },
+      { parameter: "Handle diameter", value: "10 mm", tolerance: "As per standard" },
+      { parameter: "Handle length", value: "approximately 100 mm", tolerance: "As per standard" },
     ],
     materials: [
-      { part: "Wire and stop sphere", material: "Stainless steel" },
-      { part: "Handle", material: "Insulating Material" },
+      { part: "Handle and Stop Sphere", material: "Insulating Material" },
+      { part: "Wire", material: "Stainless Steel" },
     ],
     testForce: "1 N (IEC 61032 Table 1)",
     usedIn: [
@@ -211,14 +219,17 @@ export const probeSpecs: Record<string, ProbeSpecFields> = {
     figure: "Fig. 5",
     probeCode: "1",
     definition:
-      "Handle-less rigid 50 mm sphere object probe used to check access by the back of a hand.",
+      "Handle-less rigid 50 mm sphere object probe for verifying protection against ingress of solid foreign objects 50 mm in diameter or greater.",
     dimensions: [
       { parameter: "Sphere diameter", value: "50 mm", tolerance: "+0.05 / 0" },
       { parameter: "Construction", value: "rigid sphere, no handle", tolerance: "not applicable" },
     ],
-    materials: [{ part: "Sphere", material: "Hardened stainless steel" }],
+    materials: [{ part: "Sphere", material: "Rigid metal" }],
     testForce: "50 N (IEC 61032 Table 1)",
-    usedIn: [iec61032Use("Fig. 5", "Test Probe 1, handle-less object probe")],
+    usedIn: [
+      iec61032Use("Fig. 5", "Test Probe 1, object probe for ingress of solid foreign objects 50 mm or greater"),
+      { standard: "IEC 60529", clause: "IP1X", test: "protection against ingress of solid foreign objects 50 mm in diameter or greater" },
+    ],
     supplied: inspectionReport,
   },
   "test-probe-2-sphere-12-5-mm-fig-6": {
@@ -226,14 +237,17 @@ export const probeSpecs: Record<string, ProbeSpecFields> = {
     figure: "Fig. 6",
     probeCode: "2",
     definition:
-      "Handle-less rigid 12.5 mm sphere object probe used to check access by a finger tip.",
+      "Handle-less rigid 12.5 mm sphere object probe for verifying protection against ingress of solid foreign objects 12.5 mm in diameter or greater.",
     dimensions: [
       { parameter: "Sphere diameter", value: "12.5 mm", tolerance: "+0.2 / 0" },
       { parameter: "Construction", value: "rigid sphere, no handle", tolerance: "not applicable" },
     ],
-    materials: [{ part: "Sphere", material: "Hardened stainless steel" }],
+    materials: [{ part: "Sphere", material: "Rigid Metal" }],
     testForce: "30 N (IEC 61032 Table 1)",
-    usedIn: [iec61032Use("Fig. 6", "Test Probe 2, handle-less finger-tip object probe")],
+    usedIn: [
+      iec61032Use("Fig. 6", "Test Probe 2, 12.5 mm object probe for ingress protection"),
+      { standard: "IEC 60529", clause: "IP2X", test: "protection against ingress of solid foreign objects 12.5 mm in diameter or greater" },
+    ],
     supplied: inspectionReport,
   },
   "test-probe-11-as-per-iec-61032": {
@@ -243,17 +257,22 @@ export const probeSpecs: Record<string, ProbeSpecFields> = {
     definition:
       "Rigid unjointed test finger with a 50 mm stop face for checking access to hazardous parts.",
     dimensions: [
-      { parameter: "Finger diameter", value: "12 mm", tolerance: "not specified" },
-      { parameter: "Finger length", value: "80 mm", tolerance: "not specified" },
-      { parameter: "Stop face diameter", value: "50 mm", tolerance: "not specified" },
+      { parameter: "Finger diameter", value: "12 mm", tolerance: "0 / -0.05" },
+      { parameter: "Finger length", value: "80 mm", tolerance: "+/- 0.2" },
+      { parameter: "Stop face diameter", value: "50 mm", tolerance: "+/- 0.2" },
+      { parameter: "Stop face thickness", value: "5 mm", tolerance: "+/- 0.5" },
+      { parameter: "Tip section length", value: "20 mm", tolerance: "0 / -0.05" },
       { parameter: "Tip profile", value: "as Fig. 2", tolerance: "per Fig. 2" },
     ],
     materials: [
-      { part: "Finger", material: "Hardened stainless steel" },
+      { part: "Finger", material: "Stainless steel" },
       { part: "Handle", material: "Insulating Material" },
     ],
-    testForce: "50 N (IEC 61032 Table 1)",
-    usedIn: [iec61032Use("Fig. 7", "Test Probe 11, rigid test finger")],
+    testForce: "IEC 61032 Table 1: 50 N; IEC 61010-1 clause 6.2.2: 10 N",
+    usedIn: [
+      iec61032Use("Fig. 7", "Test Probe 11, rigid test finger"),
+      { standard: "IEC 61010-1:2010+AMD1:2016", clause: "6.2.2", test: "rigid test finger (Fig. B.1), apply 10 N" },
+    ],
     supplied: inspectionReport,
   },
   "test-probe-12-as-per-iec-61032": {
@@ -266,9 +285,9 @@ export const probeSpecs: Record<string, ProbeSpecFields> = {
       { parameter: "Pin diameter", value: "4 mm", tolerance: "+/- 0.05" },
       { parameter: "Pin length", value: "50 mm", tolerance: "+/- 0.15" },
       { parameter: "Guard diameter", value: "25 mm", tolerance: "+/- 0.2" },
-      { parameter: "Guard thickness", value: "4 mm", tolerance: "not specified" },
-      { parameter: "Handle diameter", value: "10 mm", tolerance: "not specified" },
-      { parameter: "Handle length", value: "20 mm", tolerance: "not specified" },
+      { parameter: "Guard thickness", value: "4 mm", tolerance: "+/- 0.05" },
+      { parameter: "Handle diameter", value: "10 mm", tolerance: "As per standard" },
+      { parameter: "Handle length", value: "20 mm", tolerance: "As per standard" },
     ],
     materials: [
       { part: "Pin", material: "Hardened stainless steel" },
@@ -283,15 +302,15 @@ export const probeSpecs: Record<string, ProbeSpecFields> = {
     figure: "Fig. 9",
     probeCode: "13",
     definition:
-      "Short conical test pin that verifies small openings do not allow access to hazardous parts.",
+      "Short conical test pin used to verify protection against access to hazardous live parts in class 0 and class II equipment.",
     dimensions: [
       { parameter: "Pin diameter at guard", value: "4 mm", tolerance: "0 / -0.05" },
       { parameter: "Pin diameter at tip", value: "3 mm", tolerance: "0 / -0.05" },
       { parameter: "Pin length", value: "15 mm", tolerance: "0 / -0.1" },
       { parameter: "Guard diameter", value: "25 mm", tolerance: "+/- 0.2" },
-      { parameter: "Guard thickness", value: "4 mm", tolerance: "not specified" },
-      { parameter: "Handle diameter", value: "10 mm", tolerance: "not specified" },
-      { parameter: "Handle length", value: "20 mm", tolerance: "not specified" },
+      { parameter: "Guard thickness", value: "4 mm", tolerance: "As per standard" },
+      { parameter: "Handle diameter", value: "10 mm", tolerance: "As per standard" },
+      { parameter: "Handle length", value: "20 mm", tolerance: "As per standard" },
     ],
     materials: [
       { part: "Pin", material: "Hardened stainless steel" },
@@ -308,8 +327,8 @@ export const probeSpecs: Record<string, ProbeSpecFields> = {
     definition:
       "Flat test bar used to check that socket-outlet shutters do not permit access to live parts.",
     dimensions: [
-      { parameter: "Bar width", value: "3 mm", tolerance: "0 / -0.03" },
-      { parameter: "Bar thickness", value: "1 mm", tolerance: "+0.05 / 0" },
+      { parameter: "Bar width", value: "3 mm", tolerance: "+0.03 / 0" },
+      { parameter: "Bar thickness", value: "1 mm", tolerance: "+0.015 / 0" },
       { parameter: "Bar length", value: "80 mm", tolerance: "+/- 0.5" },
       { parameter: "Tip radius", value: "R 0.2 mm", tolerance: "+/- 0.05" },
     ],
@@ -328,7 +347,7 @@ export const probeSpecs: Record<string, ProbeSpecFields> = {
     definition:
       "Fine 0.5 mm test wire used to check electrical toys for access to hazardous live parts.",
     dimensions: [
-      { parameter: "Wire diameter", value: "0.5 mm", tolerance: "+0.05 / 0" },
+      { parameter: "Wire diameter", value: "0.5 mm", tolerance: "0 / -0.05" },
     ],
     materials: [
       { part: "Wire", material: "Hardened stainless steel" },
@@ -343,14 +362,16 @@ export const probeSpecs: Record<string, ProbeSpecFields> = {
     figure: "Fig. 12",
     probeCode: "18",
     definition:
-      "8.6 mm small finger probe with two joints used to verify access protection by a child's finger.",
+      "8.6 mm small finger probe used to assess protection against access by children over 36 months and under 14 years.",
     dimensions: [
       { parameter: "Finger diameter", value: "8.6 mm", tolerance: "+/- 0.1" },
       { parameter: "Finger length", value: "57.9 mm", tolerance: "+/- 0.15" },
       { parameter: "Collar section", value: "101.6 mm", tolerance: "+/- 0.3" },
       { parameter: "Handle extension length", value: "451.6 mm", tolerance: "+/- 0.8" },
       { parameter: "Handle extension diameter", value: "38.1 mm", tolerance: "+/- 0.3" },
-      { parameter: "Joints", value: "two joints, 90 deg each", tolerance: "not specified" },
+      { parameter: "Tip radius", value: "R4.3 mm", tolerance: "+/- 0.05" },
+      { parameter: "Collar diameter", value: "38.4 mm", tolerance: "+/- 0.3" },
+      { parameter: "Joints", value: "two joints, 90 deg each", tolerance: "As per standard" },
     ],
     materials: [
       { part: "Finger", material: "Hardened stainless steel" },
@@ -365,7 +386,7 @@ export const probeSpecs: Record<string, ProbeSpecFields> = {
     figure: "Fig. 13",
     probeCode: "19",
     definition:
-      "5.6 mm small finger probe with two joints used to verify access protection by a small finger.",
+      "5.6 mm small finger probe used to assess protection against access by children 36 months or under.",
     dimensions: [
       { parameter: "Finger diameter", value: "5.6 mm", tolerance: "+/- 0.1" },
       { parameter: "Finger length", value: "44 mm", tolerance: "+/- 0.15" },
@@ -373,7 +394,8 @@ export const probeSpecs: Record<string, ProbeSpecFields> = {
       { parameter: "Collar section", value: "101.6 mm", tolerance: "+/- 0.3" },
       { parameter: "Handle extension length", value: "464.3 mm", tolerance: "+/- 0.8" },
       { parameter: "Handle extension diameter", value: "25.4 mm", tolerance: "+/- 0.2" },
-      { parameter: "Joints", value: "two joints, 90 deg each", tolerance: "not specified" },
+      { parameter: "Collar diameter", value: "25.9 mm", tolerance: "+/- 0.2" },
+      { parameter: "Joints", value: "two joints, 90 deg each", tolerance: "As per standard" },
     ],
     materials: [
       { part: "Finger", material: "Hardened stainless steel" },
@@ -396,10 +418,7 @@ export const probeSpecs: Record<string, ProbeSpecFields> = {
       { parameter: "Shaft length", value: "80 mm", tolerance: "+/- 0.2" },
       { parameter: "Overall length", value: "150 mm", tolerance: "+/- 0.2" },
     ],
-    materials: [
-      { part: "Cone", material: "Material not specified by IEC 61032 Fig. 14" },
-      { part: "Shaft", material: "Metal" },
-    ],
+    materials: [{ part: "Probe", material: "Material not specified by IEC 61032 Fig. 14" }],
     testForce: "50 N (IEC 61032 Table 1)",
     usedIn: [iec61032Use("Fig. 14", "Test Probe 31, food waste disposal grinder access test")],
     supplied: inspectionReport,
@@ -409,12 +428,15 @@ export const probeSpecs: Record<string, ProbeSpecFields> = {
     figure: "Fig. 15",
     probeCode: "32",
     definition:
-      "25 mm metal rod used to verify fan guards prevent access to hazardous moving parts.",
+      "25 mm diameter metal rod used to verify fan guards prevent access to hazardous moving parts; the standard does not define the rod length or a handle.",
     dimensions: [
-      { parameter: "Rod diameter", value: "25 mm", tolerance: "+/- 0.2" },
+      { parameter: "Rod diameter", value: "25 mm", tolerance: "+/- 0.1" },
       { parameter: "Construction", value: "metal rod", tolerance: "not applicable" },
     ],
-    materials: [{ part: "Rod", material: "Metal" }],
+    materials: [
+      { part: "Rod", material: "Metal" },
+      { part: "Handle", material: "STE addition; not specified by IEC 61032" },
+    ],
     testForce: "30 N (IEC 61032 Table 1)",
     usedIn: [iec61032Use("Fig. 15", "Test Probe 32, fan guard access test")],
     supplied: inspectionReport,
@@ -424,7 +446,7 @@ export const probeSpecs: Record<string, ProbeSpecFields> = {
     figure: "Fig. 16",
     probeCode: "41",
     definition:
-      "Body and conical metal rod probe used to verify that hot or glowing parts cannot be reached.",
+      "IEC 61032 Probe 41, Ø30, used to verify protection against access to hazardous hot or glowing parts.",
     dimensions: [
       { parameter: "Body diameter", value: "50 mm", tolerance: "+/- 0.2" },
       { parameter: "Body length", value: "80 mm", tolerance: "+/- 1" },
@@ -437,7 +459,7 @@ export const probeSpecs: Record<string, ProbeSpecFields> = {
       { part: "Rod and conical tip", material: "Metal" },
     ],
     testForce: "Without appreciable force",
-    usedIn: [iec61032Use("Fig. 16", "Test Probe 41, hot and glowing parts access test")],
+    usedIn: [iec61032Use("Fig. 16", "IEC 61032 clause 6.2.4, access to hazardous hot or glowing parts")],
     supplied: inspectionReport,
   },
   "test-probe-43-as-per-iec-61032": {
@@ -458,7 +480,7 @@ export const probeSpecs: Record<string, ProbeSpecFields> = {
     usedIn: [iec61032Use("Fig. 17", "Test Probe 43, radiant heater access test")],
     supplied: inspectionReport,
   },
-  "4mm-long-test-pin-probe-as-per-iec-61010": {
+  "4-mm-x-100-mm-test-pin-iec-61010-1-cl-6-2-3": {
     standard: "IEC 61010-1:2010+AMD1:2016",
     figure: "Not an IEC 61032 figure",
     probeCode: "4 mm pin",
@@ -483,7 +505,7 @@ export const probeSpecs: Record<string, ProbeSpecFields> = {
     ],
     supplied: inspectionReport,
   },
-  "3mm-long-test-pin-probe-as-per-iec-61010": {
+  "3-mm-test-pin-iec-61010-1-cl-6-2-4": {
     standard: "IEC 61010-1:2010+AMD1:2016",
     figure: "Not an IEC 61032 figure",
     probeCode: "3 mm pin",

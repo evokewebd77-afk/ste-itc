@@ -117,7 +117,7 @@ export const categories: Category[] = [
     slug: "test-probes-and-test-pins",
     name: "Test Probes & Test Pins",
     description:
-      "We manufacture the complete range of IEC 60529 and IEC 61032 test probes and test pins from Mohali, India — IP 1X Test Probe A (50 mm sphere), IP 2X Test Finger Probe B, IP 3X Test Probe C, IP 4X Test Probe D, the round-end probe as per IEC 60529, Test Probes 11, 12, 13, 14, 17, 31, 32, 41 and 43, plus 3 mm and 4 mm long test pin probes as per IEC 61010. These standardised test appliances verify protection against access to hazardous parts in household appliances, controlgear, luminaires and enclosures.",
+      "We manufacture IEC 60529 and IEC 61032 access and object probes from Mohali, India, including IP1X Test Probe A, IP2X Test Finger Probe B, IP3X Test Probe C, IP4X Test Probe D, Test Probes 1, 2, 11, 12, 13, 14, 17, 18, 19, 31, 32, 41 and 43, plus the 3 mm and 4 mm test pins specified in IEC 61010-1. Object probes 1 and 2 verify protection against ingress of solid foreign objects; access probes verify protection against access to hazardous parts.",
     count: 25,
   },
   {
@@ -178,8 +178,8 @@ export const subcategories: Subcategory[] = [
 const baseProducts: Product[] = [
   // TEST PROBES & TEST PINS
   {
-    slug: "3mm-long-test-pin-probe-as-per-iec-61010",
-    name: "3mm Long Test Pin Probe as per IEC 61010-1 cl. 6.2.4",
+    slug: "3-mm-test-pin-iec-61010-1-cl-6-2-4",
+    name: "Ø3 mm Test Pin (IEC 61010-1 cl. 6.2.4)",
     price: 12000,
     categorySlug: "test-probes-and-test-pins",
     description:
@@ -217,8 +217,8 @@ const baseProducts: Product[] = [
     ],
   },
   {
-    slug: "4mm-long-test-pin-probe-as-per-iec-61010",
-    name: "4mm Long Test Pin Probe as per IEC 61010-1 cl. 6.2.3",
+    slug: "4-mm-x-100-mm-test-pin-iec-61010-1-cl-6-2-3",
+    name: "Ø4 mm × 100 mm Test Pin (IEC 61010-1 cl. 6.2.3)",
     price: 10000,
     categorySlug: "test-probes-and-test-pins",
     description:
@@ -260,7 +260,7 @@ const baseProducts: Product[] = [
     price: 7000,
     categorySlug: "test-probes-and-test-pins",
     description:
-      "Test Probe 13 is the short conical test pin of Figure 9 of IEC 61032: the hardened steel pin tapers from 4 mm at the guard to 3 mm at the tip over a 15 mm length. It verifies that hazardous live or moving parts cannot be reached through an enclosure opening, and is supplied with an insulated material and a 25 mm stop guard.",
+      "Test Probe 13 is the short conical test pin of Figure 9 of IEC 61032: the pin tapers from 4 mm at the guard to 3 mm at the tip over a 15 mm length. It is used to verify protection against access to hazardous live parts in class 0 and class II equipment (see IEC 60536), and is supplied with an insulated material and a 25 mm stop guard.",
     specs: [
       { label: "Standard", value: "IEC 61032 (Fig. 9)" },
       { label: "Probe Number", value: "13" },
@@ -278,7 +278,7 @@ const baseProducts: Product[] = [
       },
       {
         title: "Application Range",
-        text: "Used wherever a product standard calls for Test Probe 13 of IEC 61032, for example openings in class 0 and class II household appliances.",
+        text: "Used wherever a product standard calls for Test Probe 13, including class 0 and class II equipment.",
       },
     ],
     whatItDoes: [
@@ -298,12 +298,11 @@ const baseProducts: Product[] = [
     price: 12000,
     categorySlug: "test-probes-and-test-pins",
     description:
-      "The IP1X Test Probe A is the 50 mm diameter rigid sphere specified for the first digit of the IP code in IEC 60529 and IEC 61032, built from precision-machined stainless steel on an insulated material and supplied boxed for laboratory use. It is pressed against enclosure openings to confirm that the back of a hand cannot reach live or moving parts, making it an essential instrument for ingress-protection and access-safety testing laboratories.",
+      "The IP1X Test Probe A is the 50 mm diameter rigid sphere specified for the first digit of the IP code in IEC 60529 and IEC 61032, built from precision-machined stainless steel (Rigid Material) on an insulated material and supplied boxed for laboratory use. It is pressed against enclosure openings to confirm that the back of a hand cannot reach live or moving parts, making it an essential instrument for ingress-protection and access-safety testing laboratories.",
     specs: [
       { label: "Standard", value: "IEC 60529 and IEC 61032" },
       { label: "Probe Number", value: "Test Probe A (IP1X)" },
       { label: "Packaging Type", value: "Box" },
-      { label: "Sphere Diameter Tolerance", value: "+0.05 / 0 mm" },
     ],
     featured: true,
     keyFeatures: [
@@ -313,7 +312,7 @@ const baseProducts: Product[] = [
       },
       {
         title: "Construction",
-        text: "Precision-machined stainless steel sphere on an insulated material, supplied boxed for laboratory use and repeatable dimensional checks.",
+        text: "Precision-machined stainless steel (Rigid Material) sphere on an insulated material, supplied boxed for laboratory use and repeatable dimensional checks.",
       },
       {
         title: "Force Control",
@@ -341,7 +340,6 @@ const baseProducts: Product[] = [
     specs: [
       { label: "Standard", value: "IEC 60529 and IEC 61032" },
       { label: "Probe Number", value: "Test Probe D (IP4X)" },
-      { label: "Wire Diameter Tolerance", value: "+0.05 / 0 mm" },
     ],
     featured: true,
     keyFeatures: [
@@ -375,7 +373,7 @@ const baseProducts: Product[] = [
     price: 7000,
     categorySlug: "test-probes-and-test-pins",
     description:
-      "Test Probe 11 is the rigid unjointed test finger of IEC 61032 Figure 7, 12 mm in diameter and 80 mm long with a 50 mm baffle, applied with the 50 N force listed for it in Table 1. It verifies protection of persons against access to hazardous live or mechanical parts, and is also used to check the mechanical strength of openings in enclosures and internal barriers. Supplied by Standard Test Equipment, Mohali, and referenced by product safety standards such as IEC 60335 and IEC 61010.",
+      "Test Probe 11 is the rigid unjointed test finger of IEC 61032 Figure 7, 12 mm in diameter and 80 mm long with a 50 mm baffle. IEC 61032 Table 1 specifies 50 N; IEC 61010-1 clause 6.2.2 uses the rigid test finger at 10 N. It verifies protection against access to hazardous parts and checks the mechanical strength of enclosure openings and internal barriers.",
     specs: [
       { label: "Standard", value: "IEC 61032 (Fig. 7)" },
       { label: "Probe Number", value: "11" },
@@ -389,7 +387,7 @@ const baseProducts: Product[] = [
       },
       {
         title: "50 N Test Force",
-        text: "IEC 61032 Table 1 lists 50 N for Test Probe 11; follow the applicable product standard for any additional test conditions.",
+        text: "IEC 61032 Table 1 specifies 50 N. IEC 61010-1 clause 6.2.2 specifies 10 N for the rigid test finger; use the force required by the applicable standard.",
       },
       {
         title: "Access and Strength Checks",
@@ -413,7 +411,7 @@ const baseProducts: Product[] = [
     price: 8000,
     categorySlug: "test-probes-and-test-pins",
     description:
-      "Test Probe 12 is the long test pin of IEC 61032 Figure 8 — a 4 mm diameter cylindrical pin, 50 mm long, with a 25 mm stop baffle. It is intended for appliances, verifying that hazardous live or mechanical parts cannot be touched accidentally by a tool such as a screwdriver or similar pointed object in normal use. The precision steel pin with an insulated material is manufactured to the standard dimensions so results match those of accredited test houses.",
+      "Test Probe 12 is the long test pin of IEC 61032 Figure 8 — a 4 mm diameter cylindrical pin, 50 mm long, with a 25 mm stop baffle. It is intended for equipment, verifying that hazardous live or mechanical parts cannot be touched accidentally by a tool such as a screwdriver or similar pointed object in normal use. The pin is supplied with an insulated handle and dimensional inspection report.",
     specs: [
       { label: "Standard", value: "IEC 61032 (Fig. 8)" },
       { label: "Probe Number", value: "12" },
@@ -451,7 +449,7 @@ const baseProducts: Product[] = [
     price: 6000,
     categorySlug: "test-probes-and-test-pins",
     description:
-      "Test Probe 14 is the test bar of IEC 61032 Figure 10, 3 mm wide, 1 mm thick and 80 mm long, applied with a 20 N force. It is intended to verify protection against access to hazardous live parts of socket-outlets through shutters, and is manufactured from hardened steel with an insulated material and depth stop.",
+      "Test Probe 14 is the test bar of IEC 61032 Figure 10, 3 mm wide, 1 mm thick and 80 mm long, applied with a 20 N force. It is intended to verify protection against access to hazardous live parts of socket-outlets through shutters, and is supplied with an insulated material and depth stop.",
     specs: [
       { label: "Standard", value: "IEC 61032 (Fig. 10)" },
       { label: "Probe Number", value: "14" },
@@ -488,11 +486,10 @@ const baseProducts: Product[] = [
     price: 15000,
     categorySlug: "test-probes-and-test-pins",
     description:
-      "Test Probe 17 is the single 0.5 mm diameter test wire of IEC 61032 Figure 11, mounted in an insulated material. It is intended to verify protection against access to hazardous live parts of electrical toys, where a fine wire rather than a rigid finger is the access hazard. Supplied by Standard Test Equipment, Mohali.",
+      "Test Probe 17 is the single 0.5 mm diameter test wire of IEC 61032 Figure 11, mounted in an insulated material. It is intended to verify protection against access to hazardous live parts of electrical toys, where a fine wire rather than a rigid finger is the access hazard.",
     specs: [
       { label: "Standard", value: "IEC 61032 (Fig. 11)" },
       { label: "Probe Number", value: "17" },
-      { label: "Wire Diameter Tolerance", value: "+0.05 / 0 mm" },
     ],
     keyFeatures: [
       {
@@ -521,11 +518,11 @@ const baseProducts: Product[] = [
   },
   {
     slug: "test-probe-31-as-per-iec-61032",
-    name: "Test Probe 31 (Test Cone) as per IEC 61032 Fig. 14",
+    name: "Test Probe 31 (Cone Ø110/60 mm) as per IEC 61032 Fig. 14",
     price: 13000,
     categorySlug: "test-probes-and-test-pins",
     description:
-      "Test Probe 31 is the access probe of Figure 14 of IEC 61032: a 25 mm diameter, 80 mm long probe with a 60 mm front baffle and a 110 mm bottom baffle, 150 mm overall. It is applied with a 50 N force listed in IEC 61032 Table 1 to verify that the grinding system of a food waste disposal unit cannot be reached, and is made by Standard Test Equipment in Mohali to the dimensions of the standard.",
+      "Test Probe 31 is the truncated-cone access probe in Figure 14 of IEC 61032: a cone tapering from Ø110 mm to Ø60 mm on a Ø25 mm × 80 mm rod, 150 mm overall. IEC 61032 Table 1 specifies a 50 N test force. The probe checks protection against access to the grinding system of food waste disposal units; IEC 61032 does not specify the probe material.",
     specs: [
       { label: "Standard", value: "IEC 61032 (Fig. 14)" },
       { label: "Probe Number", value: "31" },
@@ -535,7 +532,7 @@ const baseProducts: Product[] = [
     keyFeatures: [
       {
         title: "IEC 61032 Figure 14 Design",
-        text: "25 mm diameter, 80 mm long access probe with a 60 mm front baffle and a 110 mm bottom baffle, made to Figure 14 of IEC 61032.",
+        text: "Truncated cone tapering from Ø110 mm to Ø60 mm, mounted on a Ø25 mm × 80 mm rod, 150 mm overall, as shown in Figure 14 of IEC 61032.",
       },
       {
         title: "50 N Test Force",
@@ -543,7 +540,7 @@ const baseProducts: Product[] = [
       },
       {
         title: "Construction",
-        text: "Rigid probe with an insulated material, 150 mm overall including the baffles, supplied boxed for laboratory use.",
+        text: "The probe material is not specified in IEC 61032 Figure 14; supplied boxed for laboratory use.",
       },
       {
         title: "Food Waste Disposal Testing",
@@ -563,24 +560,24 @@ const baseProducts: Product[] = [
   },
   {
     slug: "test-probe-32-as-per-iec-61032",
-    name: "Test Probe 32 (Test Thorn) as per IEC 61032 Fig. 15",
+    name: "Test Probe 32 (Rod Ø25 mm) as per IEC 61032 Fig. 15",
     price: 11000,
     categorySlug: "test-probes-and-test-pins",
     description:
-      "Test Probe 32 is the 25 mm diameter, 80 mm long test rod (test thorn) of Figure 15 of IEC 61032, fitted with an insulated material. It verifies that fan guards prevent access to hazardous moving parts such as fan blades, and is made by Standard Test Equipment in Mohali to the dimensions of the standard.",
+      "Test Probe 32 is the Ø25 mm rod shown in Figure 15 of IEC 61032, used to verify that fan guards prevent access to hazardous moving parts. IEC 61032 does not define the rod length or a handle; any handle supplied is a Standard Test Equipment addition.",
     specs: [
       { label: "Standard", value: "IEC 61032 (Fig. 15)" },
       { label: "Probe Number", value: "32" },
-      { label: "Handle", value: "Insulated material" },
+      { label: "Handle", value: "STE addition; not specified by IEC 61032" },
     ],
     keyFeatures: [
       {
         title: "IEC 61032 Figure 15 Design",
-        text: "25 mm diameter, 80 mm long test rod (test thorn) made to Figure 15 of IEC 61032.",
+        text: "Ø25 mm rod as shown in Figure 15 of IEC 61032; the figure does not specify its length.",
       },
       {
         title: "Construction",
-        text: "Stainless steel rod with a handle made of insulating material; a threaded handle end allows a force gauge to be fitted where the product standard specifies a test force.",
+        text: "Metal rod. Any handle supplied is an STE addition and is not specified by IEC 61032.",
       },
       {
         title: "Fan Guard Testing",
@@ -600,20 +597,20 @@ const baseProducts: Product[] = [
   },
   {
     slug: "test-probe-41-as-per-iec-61032",
-    name: "Test Probe 41 (Test Cone) as per IEC 61032 Fig. 16",
+    name: "Test Probe 41 (Probe Ø30 mm) as per IEC 61032 Fig. 16",
     price: 13000,
     categorySlug: "test-probes-and-test-pins",
     description:
-      "Test Probe 41 is the test cone of Figure 16 of IEC 61032: a 30 mm diameter rod with a 21.5 mm cone and an 80 mm long probe, fitted to a 50 mm diameter, 80 mm long insulated material. Household appliance standards such as IEC 60335-1 use it, applied without appreciable force, to check access to live parts of visibly glowing heating elements.",
+      "Test Probe 41 is the Ø30 mm probe shown in Figure 16 of IEC 61032, in the group for protection against access to hazardous hot or glowing parts. It is applied without appreciable force to verify protection against access to glowing heating elements.",
     specs: [
       { label: "Standard", value: "IEC 61032 (Fig. 16)" },
       { label: "Probe Number", value: "41" },
-      { label: "Type", value: "Test cone" },
+      { label: "Type", value: "Probe Ø30 mm" },
     ],
     keyFeatures: [
       {
         title: "IEC 61032 Figure 16 Design",
-        text: "Test cone with a 30 mm diameter rod, 21.5 mm cone and 80 mm rod length, made to Figure 16 of IEC 61032.",
+        text: "Probe Ø30 mm as specified in Figure 16 of IEC 61032 for hot and glowing parts access testing.",
       },
       {
         title: "Construction",
@@ -621,13 +618,13 @@ const baseProducts: Product[] = [
       },
       {
         title: "Glowing Heating Elements",
-        text: "Used, for example under IEC 60335-1, to check access to live parts of visibly glowing heating elements, applied without appreciable force.",
+        text: "Used to verify protection against access to glowing heating elements, applied without appreciable force.",
       },
     ],
     whatItDoes: [
       {
         title: "Safety Check",
-        text: "The probe is presented to openings around visibly glowing heating elements to check whether their live parts can be reached.",
+        text: "The probe is presented to openings around glowing heating elements to check protection against access to those parts.",
       },
       {
         title: "Pass / Fail",
@@ -641,7 +638,7 @@ const baseProducts: Product[] = [
     price: 13000,
     categorySlug: "test-probes-and-test-pins",
     description:
-      "Test Probe 43 is the test bar shown in Figure 17 of IEC 61032, made by Standard Test Equipment in Mohali to the dimensions of the standard, with an insulated material, and supplied boxed for safe storage. It is used where a product safety standard calls for Test Probe 43 to verify protection against access to hazardous parts. A dimensional drawing is available on request.",
+      "Test Probe 43 is the test bar shown in Figure 17 of IEC 61032, used to verify protection of fixed and portable visibly glowing radiant heaters. It is supplied with an insulated material and boxed for safe storage.",
     specs: [
       { label: "Standard", value: "IEC 61032 (Fig. 17)" },
       { label: "Probe Number", value: "43" },
@@ -658,7 +655,7 @@ const baseProducts: Product[] = [
       },
       {
         title: "Applied as the Product Standard Specifies",
-        text: "The product safety standard that calls for Test Probe 43 states where the probe is applied and with what force; the probe is supplied to suit that test.",
+        text: "Used for the protection tests of fixed and portable visibly glowing radiant heaters specified in IEC 61032 Figure 17.",
       },
     ],
     whatItDoes: [
@@ -678,11 +675,11 @@ const baseProducts: Product[] = [
     price: 18000,
     categorySlug: "test-probes-and-test-pins",
     description:
-      "The IP 2X-Test Finger Test Probe B is the articulated test finger specified in IEC 60529 and IEC 61032 for the second IP digit, built from stainless steel with two joints that mirror a human finger, an insulated material and a contact indicator, finished in white as per catalogue specification. Applied with the contact force specified by the standard, it is worked into openings, gaps and around guards to prove that no finger can reach live parts, making it a key instrument for IP and access-safety certification.",
+      "The IP 2X-Test Finger Test Probe B is the articulated test finger specified in IEC 60529 and IEC 61032 for the second IP digit, built from stainless steel (Our brass or any related material) with two joints that mirror a human finger, an insulated material and a contact indicator, finished in white as per catalogue specification. Applied with the contact force specified by the standard, it is worked into openings, gaps and around guards to prove that no finger can reach live parts, making it a key instrument for IP and access-safety certification.",
     specs: [
       { label: "Standard", value: "IEC 60529 and IEC 61032" },
       { label: "Probe Number", value: "Test Finger Probe B (IP2X)" },
-      { label: "Joint Rotation", value: "90 deg each way (0 / +10 deg)" },
+      { label: "Joint Rotation", value: "90 deg in one direction, same plane for both joints (0 / +10 deg)" },
     ],
     keyFeatures: [
       {
@@ -691,7 +688,7 @@ const baseProducts: Product[] = [
       },
       {
         title: "Construction",
-        text: "Articulated stainless steel finger with two joints (mirroring a human finger), insulated material and contact indicator, finished in white as per catalogue specification.",
+        text: "Articulated stainless steel (Our brass or any related material) finger with two joints (mirroring a human finger), insulated material and contact indicator, finished in white as per catalogue specification.",
       },
       {
         title: "Force Control",
@@ -1556,12 +1553,12 @@ const baseProducts: Product[] = [
       {
         parameter: "Main body diameter",
         value: "50 mm",
-        tolerance: "Not specified",
+        tolerance: "As per standard",
       },
       {
         parameter: "Hammer head radius",
         value: "10 mm",
-        tolerance: "Not specified",
+        tolerance: "As per standard",
       },
       {
         parameter: "Hammer head diameter",
@@ -1576,12 +1573,12 @@ const baseProducts: Product[] = [
       {
         parameter: "Release cone front diameter",
         value: "26 mm",
-        tolerance: "Not specified",
+        tolerance: "As per standard",
       },
       {
         parameter: "Release cone rear diameter",
         value: "47 mm",
-        tolerance: "Not specified",
+        tolerance: "As per standard",
       },
     ],
     keyFeatures: [
@@ -1635,7 +1632,7 @@ const baseProducts: Product[] = [
       {
         parameter: "Hammer head radius",
         value: "10 mm",
-        tolerance: "Not specified",
+        tolerance: "As per standard",
       },
     ],
     keyFeatures: [
@@ -1680,9 +1677,9 @@ const baseProducts: Product[] = [
       { label: "Chamber size", value: "made to sample size; confirm on quotation" },
     ],
     dimensions: [
-      { parameter: "Drip hole diameter", value: "0.4 mm", tolerance: "Not specified" },
-      { parameter: "Drip hole spacing", value: "20 × 20 mm", tolerance: "Not specified" },
-      { parameter: "IPX2 tilting angle", value: "15°", tolerance: "Not specified" },
+      { parameter: "Drip hole diameter", value: "0.4 mm", tolerance: "As per standard" },
+      { parameter: "Drip hole spacing", value: "20 × 20 mm", tolerance: "As per standard" },
+      { parameter: "IPX2 tilting angle", value: "15°", tolerance: "As per standard" },
     ],
     keyFeatures: [
       {
@@ -2071,14 +2068,14 @@ const baseProducts: Product[] = [
       { label: "Flow meter", value: "Optional accessory; available separately" },
     ],
     dimensions: [
-      { parameter: "Internal chamber diameter", value: "23 mm", tolerance: "Not specified" },
-      { parameter: "Inlet bore diameter", value: "16 mm", tolerance: "Not specified" },
-      { parameter: "Outlet bore section length", value: "8 mm", tolerance: "Not specified" },
-      { parameter: "Internal chamber length", value: "20 mm", tolerance: "Not specified" },
-      { parameter: "Tapered transition length", value: "13 mm", tolerance: "Not specified" },
-      { parameter: "Outlet flare length", value: "4 mm", tolerance: "Not specified" },
-      { parameter: "Outlet flare angle", value: "60°", tolerance: "Not specified" },
-      { parameter: "Inlet transition length", value: "5 mm", tolerance: "Not specified" },
+      { parameter: "Internal chamber diameter", value: "23 mm", tolerance: "As per standard" },
+      { parameter: "Inlet bore diameter", value: "16 mm", tolerance: "As per standard" },
+      { parameter: "Outlet bore section length", value: "8 mm", tolerance: "As per standard" },
+      { parameter: "Internal chamber length", value: "20 mm", tolerance: "As per standard" },
+      { parameter: "Tapered transition length", value: "13 mm", tolerance: "As per standard" },
+      { parameter: "Outlet flare length", value: "4 mm", tolerance: "As per standard" },
+      { parameter: "Outlet flare angle", value: "60°", tolerance: "As per standard" },
+      { parameter: "Inlet transition length", value: "5 mm", tolerance: "As per standard" },
     ],
     keyFeatures: [
       {
@@ -2219,12 +2216,12 @@ const baseProducts: Product[] = [
       { label: "Spray pattern", value: "oscillating sector per IEC 60529 Fig. 5" },
     ],
     dimensions: [
-      { parameter: "Outer head diameter", value: "102 mm", tolerance: "Not specified" },
-      { parameter: "Inner head diameter", value: "100 mm", tolerance: "Not specified" },
-      { parameter: "Spray hole diameter", value: "0.5 mm", tolerance: "Not specified" },
-      { parameter: "Connection tube diameter", value: "15 mm", tolerance: "Not specified" },
-      { parameter: "Shield angle", value: "30°", tolerance: "Not specified" },
-      { parameter: "Angular hole spacing", value: "6° 30′", tolerance: "Not specified" },
+      { parameter: "Outer head diameter", value: "102 mm", tolerance: "As per standard" },
+      { parameter: "Inner head diameter", value: "100 mm", tolerance: "As per standard" },
+      { parameter: "Spray hole diameter", value: "0.5 mm", tolerance: "As per standard" },
+      { parameter: "Connection tube diameter", value: "15 mm", tolerance: "As per standard" },
+      { parameter: "Shield angle", value: "30°", tolerance: "As per standard" },
+      { parameter: "Angular hole spacing", value: "6° 30′", tolerance: "As per standard" },
     ],
     keyFeatures: [
       {
@@ -2317,7 +2314,7 @@ const baseProducts: Product[] = [
       },
       {
         title: "With Measuring Unit",
-        text: "Supplied with a measuring unit so the applied force and the access condition can be checked during the test.",
+        text: "Supplied with a force-measuring unit; IEC 61010-1 clause 7.1 covers the means of measuring force.",
       },
       {
         title: "Figure 2 Finger Dimensions",
@@ -2325,7 +2322,7 @@ const baseProducts: Product[] = [
       },
       {
         title: "Articulated Joint Movement",
-        text: "Both joints rotate 90 deg each way (0 / +10 deg); the tip radii are R2 mm and R4 mm.",
+        text: "Both joints move in the same plane and direction through 90 deg (0 / +10 deg); the tip radii are R2 mm and R4 mm.",
       },
     ],
     whatItDoes: [
@@ -2347,7 +2344,6 @@ const baseProducts: Product[] = [
     description:
       "Test Probe 1 is the 50 mm rigid sphere of Figure 5 of IEC 61032. It is the test object for protection of equipment against ingress of solid foreign objects of 50 mm diameter and greater (first IP code digit 1 of IEC 60529). It is not the same as Test Probe A, which checks access to hazardous parts by the back of a hand.",
     specs: [
-      { label: "HSN", value: "9030" },
       { label: "Standard", value: "IEC 61032 Fig. 5" },
       { label: "Probe Number", value: "Test Probe 1" },
     ],
@@ -2382,7 +2378,7 @@ const baseProducts: Product[] = [
     price: 7000,
     categorySlug: "test-probes-and-test-pins",
     description:
-      "Handle-less rigid 12.5 mm sphere object probe of IEC 61032 Figure 6, used with a 30 N force to verify that a finger-tip-sized object cannot reach hazardous parts.",
+      "Handle-less rigid 12.5 mm sphere object probe of IEC 61032 Figure 6. It verifies protection of equipment against ingress of solid foreign objects 12.5 mm in diameter or greater; it is not an access probe for persons.",
     specs: [
       { label: "Standard", value: "IEC 61032 (Fig. 6)" },
       { label: "Probe Number", value: "Test Probe 2" },
@@ -2390,7 +2386,7 @@ const baseProducts: Product[] = [
     keyFeatures: [
       {
         title: "12.5 mm Test Sphere",
-        text: "Handle-less rigid sphere made to IEC 61032 Figure 6 dimensions.",
+        text: "Handle-less rigid sphere made to IEC 61032 Figure 6 dimensions for solid-object ingress testing.",
       },
       {
         title: "Specified Test Force",
@@ -2399,8 +2395,8 @@ const baseProducts: Product[] = [
     ],
     whatItDoes: [
       {
-        title: "Access Check",
-        text: "Used to check whether a finger-tip-sized object can reach hazardous parts through openings in an enclosure.",
+        title: "Ingress Test",
+        text: "Checks whether solid foreign objects 12.5 mm in diameter or greater can enter equipment through enclosure openings.",
       },
       {
         title: "Pass / Fail",
@@ -2497,7 +2493,7 @@ const baseProducts: Product[] = [
     price: 16000,
     categorySlug: "test-probes-and-test-pins",
     description:
-      "Test Probe 18 of Figure 12 of IEC 61032, a small finger probe with an 8.6 mm diameter, used to verify protection against access to hazardous parts by a child's finger.",
+      "Test Probe 18 of Figure 12 of IEC 61032 is an 8.6 mm small-finger probe for assessing protection against access by children over 36 months and under 14 years.",
     specs: [
       { label: "Standard", value: "IEC 61032 Fig. 12" },
       { label: "Probe Number", value: "Test Probe 18" },
@@ -2509,10 +2505,14 @@ const baseProducts: Product[] = [
       },
       {
         title: "Children 36 Months to 14 Years",
-        text: "Represents the finger of a child aged 36 months to 14 years.",
+        text: "Represents a child over 36 months and under 14 years.",
       },
     ],
     whatItDoes: [
+      {
+        title: "Handle Extension",
+        text: "Apply the probe with or without its handle extension, whichever condition is more onerous.",
+      },
       {
         title: "Access Test",
         text: "Used where a product standard requires protection against access by children's fingers, for example on household appliances.",
@@ -2529,7 +2529,7 @@ const baseProducts: Product[] = [
     price: 18000,
     categorySlug: "test-probes-and-test-pins",
     description:
-      "Test Probe 19 of Figure 13 of IEC 61032, a small finger probe with a 5.6 mm diameter, used to verify protection against access to hazardous parts by a small finger.",
+      "Test Probe 19 of Figure 13 of IEC 61032 is a 5.6 mm small-finger probe for assessing protection against access by children 36 months or under.",
     specs: [
       { label: "Standard", value: "IEC 61032 Fig. 13" },
       { label: "Probe Number", value: "Test Probe 19" },
@@ -2541,10 +2541,14 @@ const baseProducts: Product[] = [
       },
       {
         title: "Children Under 36 Months",
-        text: "Represents the finger of a child younger than 36 months.",
+        text: "Represents a child 36 months or under.",
       },
     ],
     whatItDoes: [
+      {
+        title: "Handle Extension",
+        text: "Apply the probe with or without its handle extension, whichever condition is more onerous.",
+      },
       {
         title: "Access Test",
         text: "Used where a product standard requires protection against access by very young children's fingers.",
@@ -2921,32 +2925,32 @@ const baseProducts: Product[] = [
       {
         parameter: "Overall length",
         value: "318 mm",
-        tolerance: "Not specified",
+        tolerance: "As per standard",
       },
       {
         parameter: "Body thickness",
         value: "60 mm",
-        tolerance: "Not specified",
+        tolerance: "As per standard",
       },
       {
         parameter: "Cylindrical end diameter",
         value: "60 mm",
-        tolerance: "Not specified",
+        tolerance: "As per standard",
       },
       {
         parameter: "Wedge angle",
         value: "75°",
-        tolerance: "Not specified",
+        tolerance: "As per standard",
       },
       {
         parameter: "Outer corner radius",
         value: "R30 mm",
-        tolerance: "Not specified",
+        tolerance: "As per standard",
       },
       {
         parameter: "Inner corner radius",
         value: "R15 mm",
-        tolerance: "Not specified",
+        tolerance: "As per standard",
       },
     ],
     keyFeatures: [
@@ -3058,8 +3062,8 @@ export const productImages: Record<string, string> = {
   "test-probe-18-small-finger-probe-dia-8-6mm": "/test.webp",
   "test-probe-19-small-finger-probe-dia-5-6mm": "/Test Prob 19.webp",
   "ball-pressure-test-apparatus": "/ball-pressure-test-apparatus.jpg",
-  "3mm-long-test-pin-probe-as-per-iec-61010": "/mm3.jpeg",
-  "4mm-long-test-pin-probe-as-per-iec-61010": "/4mm.jpeg",
+  "3-mm-test-pin-iec-61010-1-cl-6-2-4": "/mm3.jpeg",
+  "4-mm-x-100-mm-test-pin-iec-61010-1-cl-6-2-3": "/4mm.jpeg",
   "test-probe-14-as-per-iec-61032": "/test-probe-14.jpg",
   "b22-not-go-gauge-finished-lamps-iec-60061-3":
     "/gauge.webp.jpg",

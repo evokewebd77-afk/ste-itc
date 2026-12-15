@@ -105,7 +105,11 @@ function CardShell({
 
 function summarySpecs(product: Product): { label: string; value: string }[] {
   const rows = (product.specs ?? [])
-    .filter((spec) => !excludedSpecLabels.has(spec.label))
+    .filter(
+      (spec) =>
+        !excludedSpecLabels.has(spec.label) &&
+        !/\bdimensions?\b/i.test(spec.label),
+    )
     .slice(0, 4);
   const labels = new Set(rows.map((row) => row.label));
   const addRow = (label: string, value: string) => {
@@ -114,15 +118,6 @@ function summarySpecs(product: Product): { label: string; value: string }[] {
       labels.add(label);
     }
   };
-
-  for (const dimension of product.dimensions ?? []) {
-    addRow(
-      `Dimension: ${dimension.parameter}`,
-      dimension.tolerance && dimension.tolerance !== "Not specified"
-        ? `${dimension.value} (tolerance: ${dimension.tolerance})`
-        : dimension.value,
-    );
-  }
 
   for (const material of product.materials ?? []) {
     addRow(`Material: ${material.part}`, material.material);
@@ -438,7 +433,7 @@ export default async function ProductPage({
                 <div className="px-5 py-4">
                   <p className="text-[13px] leading-relaxed text-slate-600">
                     Detailed specifications are available on request. Contact our
-                    engineering team for the applicable clause list and dimensions.
+                    engineering team for the applicable clause list.
                   </p>
                 </div>
               )}

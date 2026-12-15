@@ -27,6 +27,8 @@ const nextConfig: NextConfig = {
    },
    async redirects() {
      return [
+       { source: "/products/3mm-long-test-pin-probe-as-per-iec-61010", destination: "/products/3-mm-test-pin-iec-61010-1-cl-6-2-4", permanent: true },
+       { source: "/products/4mm-long-test-pin-probe-as-per-iec-61010", destination: "/products/4-mm-x-100-mm-test-pin-iec-61010-1-cl-6-2-3", permanent: true },
         { source: "/products/ip4x-test-probe-d-as-per-iec-60259-and-61032", destination: "/products/ip4x-test-probe-d-as-per-iec-60529-and-61032", statusCode: 301 },
        { source: "/products/ip-1x-test-probe-as-per-a-as-iec-60529-and-61032", destination: "/products/ip1x-test-probe-a-50-mm-sphere-as-per-iec-60529-and-61032", permanent: true },
        { source: "/products/ss-ip-x7-x8-immersion-water-tank-as-per-60529", destination: "/products/stainless-steel-ipx7-ipx8-immersion-water-tank-as-per-iec-60529", permanent: true },
