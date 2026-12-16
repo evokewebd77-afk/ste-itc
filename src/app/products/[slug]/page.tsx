@@ -21,7 +21,13 @@ import { JsonLd } from "@/components/JsonLd";
 import { PhotoPending } from "@/components/PhotoPending";
 import { lightboxImageUrl, optimizedImageUrl, productImageAlt } from "@/lib/images";
 import { sharedProbeNote } from "@/lib/probeSpecs";
-import { absoluteImageUrl, pageMetadata, SITE_URL } from "@/lib/seo";
+import {
+  absoluteImageUrl,
+  pageMetadata,
+  productMetaDescription,
+  productSeoTitle,
+  SITE_URL,
+} from "@/lib/seo";
 
 type Params = { slug: string };
 
@@ -57,8 +63,8 @@ export async function generateMetadata({
 
   const image = productImages[product.slug];
   return pageMetadata({
-    title: product.name,
-    description: product.description,
+    title: productSeoTitle(product),
+    description: productMetaDescription(product),
     path: `/products/${product.slug}`,
     image: image ? optimizedImageUrl(image, product.slug) : undefined,
     imageAlt: productImageAlt(product.slug, product.name, product.categorySlug),

@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "All Products Catalogue",
   description:
-    "Browse all Standard Test Equipment products: IEC test probes and pins, IP test apparatus, EMI shielding materials, spring hammers and laboratory test equipment.",
+    "Browse IEC test probes and pins, IP test apparatus, EMI shielding, spring hammers and laboratory instruments. Compare and request a quote from STE.",
   path: "/products",
 });
 

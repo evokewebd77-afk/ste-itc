@@ -15,8 +15,8 @@ const sections: { heading: string; body: ReactNode }[] = [
     heading: "1. Who we are",
     body: (
       <p>
-        This website is run by {siteInfo.name} (“we”, “us”), a manufacturer and
-        supplier of testing instruments based at {siteInfo.address.line1}{" "}
+        This website is run by {siteInfo.name} (“we”, “us”), a manufacturer of
+        testing instruments based at {siteInfo.address.line1}{" "}
         {siteInfo.address.line2} {siteInfo.address.line3}. This policy explains
         what personal data we collect through this website and how we use it.
       </p>

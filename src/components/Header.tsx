@@ -48,7 +48,7 @@ export function Header() {
           <div className="hidden items-center gap-2 md:flex">
             <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" />
             <span className="font-medium tracking-wide text-slate-200">
-              IEC &amp; ISO Standards Compliant Testing Equipment
+              Built to IEC 60529, IEC 61032 and IEC 61010-1
             </span>
             <span className="hidden text-slate-600 lg:inline">|</span>
             <span className="hidden text-slate-400 lg:inline">

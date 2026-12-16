@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Terms & Conditions",
   description:
-    "Terms and conditions for using the Standard Test Equipment website and supplied testing equipment.",
+    "Review terms for Standard Test Equipment's website, product details, enquiries and services. Read order conditions and contact us for clarification.",
   path: "/terms-conditions",
 });
 

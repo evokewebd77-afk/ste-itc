@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Contact Us",
   description:
-    "Contact Standard Test Equipment in Mohali, Punjab for test probes, IP apparatus and laboratory equipment quotations. Call +91 95017-95146.",
+    "Contact Standard Test Equipment in Mohali for test probes, IP test apparatus and laboratory equipment quotes. Call +91 95017-95146 or email our team today.",
   path: "/contact",
 });
 

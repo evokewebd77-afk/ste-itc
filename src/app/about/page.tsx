@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "About Us",
   description:
-    "Standard Test Equipment has manufactured testing instruments and measuring equipment in Mohali, Punjab since 2009.",
+    "About Standard Test Equipment, a Mohali manufacturer of IEC testing instruments since 2009. Learn about our products, capabilities and engineering support.",
   path: "/about",
 });
 
@@ -23,7 +23,7 @@ const reasons = [
   },
   {
     title: "Quality Assurance",
-    body: "We only offer products that meet stringent quality checks and come with necessary certifications to ensure they meet international standards.",
+    body: "Every instrument is inspected against its drawing and supplied with a dimensional inspection report. Accredited calibration is not included and can be quoted separately when required.",
   },
   {
     title: "Customer-Centric Approach",
@@ -55,7 +55,7 @@ export default function AboutPage() {
                 </span>
               </h2>
               <p className="mt-4 leading-relaxed text-slate-700 text-[15px] sm:text-base">
-                Standard Test Equipment has established itself as a premier supplier of high-quality testing instruments and measuring equipment, serving diverse industries across India. Since our inception in 2009, we have been committed to providing products that meet the highest standards of performance, durability, and accuracy. Based in Mohali, Punjab, we are proud to be a trusted name in the industry, known for delivering precision-engineered instruments.
+                Standard Test Equipment manufactures IEC test probes and test apparatus in Mohali, Punjab. Since 2009 we have supplied quality-control laboratories, R&amp;D centres and manufacturers across India with access probes, IP test apparatus, spring hammers, EMI shielding materials and luminaire testing equipment, each built to the standard named on its product page.
               </p>
 
               <div className="mt-7 grid gap-3 sm:grid-cols-3">
@@ -104,7 +104,7 @@ export default function AboutPage() {
                 Reliable Accuracy for Every Quality Laboratory
               </h3>
               <p className="mt-3 text-[13px] sm:text-sm leading-relaxed text-slate-700">
-                At Standard Test Equipment, our mission is to equip industries with cutting-edge tools that ensure the accuracy, reliability, and safety of their processes. We believe in building lasting relationships with our clients by delivering only the best quality equipment and providing exceptional after-sales support.
+                At Standard Test Equipment, our mission is to give laboratories accurate, durable test apparatus for IEC compliance work, backed by dimensional inspection reports and responsive technical support. We build lasting relationships by quoting clearly, delivering on time and helping customers select the right instrument for their test clause.
               </p>
             </div>
           </div>
@@ -126,7 +126,7 @@ export default function AboutPage() {
                 India&apos;s Foremost Precision Testing Partner
               </h3>
               <p className="mt-3 text-[13px] sm:text-sm leading-relaxed text-slate-200">
-                As we move forward, we aim to expand our reach and continue offering innovative testing solutions to new markets and industries. Our focus remains on maintaining the highest level of customer satisfaction by offering advanced technology and reliable service.
+                We continue to add machining and inspection capability at our Mohali facility and to widen the range of IEC test apparatus we manufacture. The goal is simple: laboratories should be able to source accurate, standards-built test equipment from India without long import lead times.
               </p>
             </div>
           </div>

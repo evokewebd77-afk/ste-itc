@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Cancellation and Refund Policy",
   description:
-    "Cancellation and refund terms for equipment orders placed with Standard Test Equipment.",
+    "Review Standard Test Equipment cancellation and refund terms, including eligibility, inspection requirements, processing times and support contacts.",
   path: "/cancellation-and-refund",
 });
 

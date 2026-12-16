@@ -12,7 +12,7 @@ import {
 import { CategoryIcon } from "@/components/icons";
 import { ProductCard } from "@/components/ProductCard";
 import { categoryImages, optimizedBannerUrl } from "@/lib/images";
-import { pageMetadata } from "@/lib/seo";
+import { categoryMetaDescription, pageMetadata } from "@/lib/seo";
 
 type Params = { slug: string };
 
@@ -34,11 +34,12 @@ export async function generateMetadata({
   if (!category && !subcategory) return { title: "Category" };
 
   const item = category ?? subcategory!;
+  const productCount = category
+    ? getProductsByCategory(slug).length
+    : getProductsBySubcategory(slug).length;
   return pageMetadata({
     title: item.name,
-    description:
-      category?.description ??
-      `Products under ${subcategory!.name} from Standard Test Equipment, Mohali, India.`,
+    description: categoryMetaDescription(slug, item.name, productCount),
     path: `/category/${slug}`,
     image: categoryImages[slug]?.src ?? categoryImages[subcategory?.parentId ?? ""]?.src,
     imageAlt: categoryImages[slug]?.alt,

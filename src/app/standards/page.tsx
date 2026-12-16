@@ -6,7 +6,7 @@ import { probeSpecs, sharedProbeNote } from "@/lib/probeSpecs";
 export const metadata = pageMetadata({
   title: "Test Standards & Clauses",
   description:
-    "Guide to IEC 61032, IEC 60529, IEC 61010-1 and related clauses for test probes, ingress protection apparatus and laboratory test equipment. No standard PDFs or drawings are reproduced.",
+    "Explore IEC standards for test probes, IP protection, impact testing and laboratory apparatus. Review clauses and find related equipment from STE.",
   path: "/standards",
 });
 

@@ -123,7 +123,7 @@ export const categories: Category[] = [
     slug: "emi-shielding-material",
     name: "EMI Shielding Material",
     description:
-      "Pioneers in the industry, we offer conductive non-woven fabric, contact surface tape, non-woven semi conductive tape, Amucor foil and tape, electrically conductive foam tape and conductive textile tape from India.",
+      "Conductive tapes, foils and fabrics for EMI/RFI shielding and grounding in electronics enclosures.",
     count: 13,
   },
   {
@@ -137,14 +137,14 @@ export const categories: Category[] = [
     slug: "spring-hammer-test-apparatus",
     name: "Spring Hammer Test Apparatus",
     description:
-      "Our product range includes a wide range of Universal Spring Hammer (0.14 - 1 Joule) as per IEC 60068-2-75 and Spring Hammer Test Apparatus as per IEC 60068-2-75.",
+      "Spring hammers for impact tests as per IEC 60068-2-75, from 0.14 J to 1 J.",
     count: 2,
   },
   {
     slug: "ip-test-apparatus",
     name: "IP Test Apparatus",
     description:
-      "Manufacturer of a wide range of products which include the IPX7/IPX8 Immersion Water Tank as per IEC 60529, Rain Test Chamber (IP X1/X2) as per IEC 60529, Sand and Dust Chamber as per IEC 60529 and Turn Table for IP Testing.",
+      "Rain, dust, immersion and jet test equipment for IP code verification as per IEC 60529.",
     count: 12,
   },
   {

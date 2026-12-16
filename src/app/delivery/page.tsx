@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Delivery Information",
   description:
-    "Shipping and delivery information for Standard Test Equipment orders, including dispatch timelines and packing details.",
+    "Review delivery information for Standard Test Equipment, including dispatch timelines, shipping coverage and support for order or delivery enquiries.",
   path: "/delivery",
 });
 

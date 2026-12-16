@@ -20,14 +20,11 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.standardtestequipment.net"),
-  title: {
-    default: "Standard Test Equipment | Testing Instruments & Measuring Equipment",
-    template: "%s | Standard Test Equipment",
-  },
+  title: "IEC Test Probes & Test Equipment Manufacturer, India | STE",
   description: DEFAULT_DESCRIPTION,
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Standard Test Equipment | Testing Instruments & Measuring Equipment",
+    title: "IEC Test Probes & Test Equipment Manufacturer, India | STE",
     description: DEFAULT_DESCRIPTION,
     url: SITE_URL,
     siteName: "Standard Test Equipment",
@@ -44,7 +41,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Standard Test Equipment | Testing Instruments & Measuring Equipment",
+    title: "IEC Test Probes & Test Equipment Manufacturer, India | STE",
     description: DEFAULT_DESCRIPTION,
     images: ["/Logo_y5mqli-removebg-preview.png"],
   },
