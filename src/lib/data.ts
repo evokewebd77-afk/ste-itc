@@ -336,7 +336,7 @@ const baseProducts: Product[] = [
     price: 15000,
     categorySlug: "test-probes-and-test-pins",
     description:
-      "The IP4X Test Probe D is manufactured to IEC 60529 and IEC 61032 as a rigid 1.0 mm diameter, 100 mm long stainless steel wire with handle and depth stop, built to the tolerances required for consistent pass/fail results. It is applied to control panels, luminaires, enclosures and household electronics to verify protection against access with small tools and wires, and every unit is checked and packed at our Mohali facility.",
+      "The IP4X Test Probe D is manufactured to IEC 60529 and IEC 61032 as a rigid 1.0 mm diameter, 100 mm long stainless steel wire with handle and depth stop, built to the tolerances required for consistent pass/fail results. It is applied to control panels, luminaires, enclosures and household electronics to verify protection against access with small tools and wires.",
     specs: [
       { label: "Standard", value: "IEC 60529 and IEC 61032" },
       { label: "Probe Number", value: "Test Probe D (IP4X)" },

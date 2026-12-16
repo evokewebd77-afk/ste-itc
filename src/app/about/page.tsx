@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { PageShell } from "@/components/PageShell";
 import { pageMetadata } from "@/lib/seo";
 
@@ -39,36 +40,47 @@ export default function AboutPage() {
     <PageShell title="About Standard Test Equipment" crumb="About Us">
       <article className="space-y-12">
         {/* Main Introduction Card */}
-        <div className="relative overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-8 shadow-sm sm:p-10">
-          <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brand-600 via-cyan-500 to-brand-200" />
-          <div className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-cyan-100/70 blur-3xl" />
-          <div className="relative">
-            <div className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-brand-50 to-cyan-50 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-brand-700 shadow-xs ring-1 ring-brand-200/60">
-              <span className="h-1.5 w-1.5 rounded-full bg-cyan-500" />
-              Established 2009 • Mohali, Punjab, India
-            </div>
-            <h2 className="mt-5 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl lg:text-4xl lg:leading-tight">
-              Engineering Precision For{" "}
-              <span className="bg-gradient-to-r from-brand-700 via-brand-600 to-cyan-600 bg-clip-text text-transparent">
-                Critical Industrial Testing
-              </span>
-            </h2>
-            <p className="mt-4 max-w-3xl leading-relaxed text-slate-700 text-[15px] sm:text-base">
-              Standard Test Equipment has established itself as a premier supplier of high-quality testing instruments and measuring equipment, serving diverse industries across India. Since our inception in 2009, we have been committed to providing products that meet the highest standards of performance, durability, and accuracy. Based in Mohali, Punjab, we are proud to be a trusted name in the industry, known for delivering precision-engineered instruments.
-            </p>
+        <div className="relative overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-sm">
+          <div className="absolute inset-x-0 top-0 z-20 h-1 bg-gradient-to-r from-brand-600 via-cyan-500 to-brand-200" />
+          <div className="relative grid lg:grid-cols-[58%_42%]">
+            <div className="relative z-10 p-8 sm:p-10">
+              <div className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-brand-50 to-cyan-50 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-brand-700 shadow-xs ring-1 ring-brand-200/60">
+                <span className="h-1.5 w-1.5 rounded-full bg-cyan-500" />
+                Established 2009 • Mohali, Punjab, India
+              </div>
+              <h2 className="mt-5 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl lg:text-4xl lg:leading-tight">
+                Engineering Precision For{" "}
+                <span className="bg-gradient-to-r from-brand-700 via-brand-600 to-cyan-600 bg-clip-text text-transparent">
+                  Critical Industrial Testing
+                </span>
+              </h2>
+              <p className="mt-4 leading-relaxed text-slate-700 text-[15px] sm:text-base">
+                Standard Test Equipment has established itself as a premier supplier of high-quality testing instruments and measuring equipment, serving diverse industries across India. Since our inception in 2009, we have been committed to providing products that meet the highest standards of performance, durability, and accuracy. Based in Mohali, Punjab, we are proud to be a trusted name in the industry, known for delivering precision-engineered instruments.
+              </p>
 
-            <div className="mt-7 grid gap-3 sm:grid-cols-3">
-              {highlights.map((item) => (
-                <div
-                  key={item.label}
-                  className="rounded-2xl border border-slate-200/80 bg-gradient-to-br from-slate-50 to-white px-4 py-3 shadow-xs"
-                >
-                  <p className="text-lg font-extrabold tracking-tight text-brand-700">{item.value}</p>
-                  <p className="mt-0.5 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                    {item.label}
-                  </p>
-                </div>
-              ))}
+              <div className="mt-7 grid gap-3 sm:grid-cols-3">
+                {highlights.map((item) => (
+                  <div
+                    key={item.label}
+                    className="rounded-2xl border border-slate-200/80 bg-gradient-to-br from-slate-50 to-white px-4 py-3 shadow-xs"
+                  >
+                    <p className="text-lg font-extrabold tracking-tight text-brand-700">{item.value}</p>
+                    <p className="mt-0.5 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                      {item.label}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="relative min-h-72 overflow-hidden lg:min-h-full">
+              <Image
+                src="/about.webp"
+                alt="Testing equipment and engineering operations"
+                fill
+                sizes="(min-width: 1024px) 42vw, 100vw"
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white via-white/20 to-transparent lg:from-white/90" />
             </div>
           </div>
         </div>

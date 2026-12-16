@@ -203,10 +203,7 @@ export const probeSpecs: Record<string, ProbeSpecFields> = {
       { parameter: "Handle diameter", value: "10 mm", tolerance: "As per standard" },
       { parameter: "Handle length", value: "approximately 100 mm", tolerance: "As per standard" },
     ],
-    materials: [
-      { part: "Handle and Stop Sphere", material: "Insulating Material" },
-      { part: "Wire", material: "Stainless Steel" },
-    ],
+    materials: [],
     testForce: "1 N (IEC 61032 Table 1)",
     usedIn: [
       iec61032Use("Fig. 4", "Test Probe D"),

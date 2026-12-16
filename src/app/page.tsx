@@ -279,129 +279,86 @@ export default function Home() {
       </section>
 
       {/* Product Categories Section */}
-      <section className="relative overflow-hidden border-y border-slate-200/80 bg-gradient-to-b from-slate-50/80 via-white to-slate-50/60 py-16 sm:py-24">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_15%_10%,rgba(6,182,212,0.10),transparent_45%)]" />
-        <div className="pointer-events-none absolute -right-24 top-10 h-72 w-72 rounded-full bg-brand-500/10 blur-3xl" />
-        <div className="relative mx-auto max-w-7xl px-4">
-          <div className="flex flex-wrap items-end justify-between gap-6">
+      <section className="border-y border-slate-200 bg-slate-50 py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4">
+          <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-brand-50 to-cyan-50 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-brand-700 shadow-xs ring-1 ring-brand-200/70">
-                <span className="h-1.5 w-1.5 rounded-full bg-cyan-500" />
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-700">
                 Complete Catalogue
-              </div>
-              <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]">
-                Specialized{" "}
-                <span className="bg-gradient-to-r from-brand-700 via-brand-600 to-cyan-600 bg-clip-text text-transparent">
-                  Product Categories
-                </span>
+              </p>
+              <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">
+                Specialized Product Categories
               </h2>
-              <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-600 sm:text-base">
+              <p className="mt-3 max-w-xl text-sm leading-6 text-slate-600 sm:text-base">
                 Precision apparatus built to IEC standard specifications for electrical, mechanical and ingress verification.
               </p>
             </div>
             <Link
               href="/products"
-              className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-brand-600 to-cyan-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-brand-500/20 transition hover:-translate-y-0.5 hover:from-brand-500 hover:to-cyan-500"
+              className="group inline-flex w-fit items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm font-bold text-slate-800 shadow-sm transition hover:border-brand-300 hover:text-brand-700"
             >
-              <span>View all products</span>
-              <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
+              View all products
+              <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
             </Link>
           </div>
 
-          <div className="mt-12 grid gap-6 sm:mt-14 sm:grid-cols-2 lg:grid-cols-3">
-          {catalogueCategories.map((cat, i) => {
-            const accent = cardAccents[i % cardAccents.length];
-            const banner = categoryImages[cat.slug];
-            return (
-              <Link
-                key={cat.slug}
-                href={`/category/${cat.slug}`}
-                className="group relative flex flex-col overflow-hidden rounded-3xl border border-slate-200/80 bg-white/95 shadow-sm backdrop-blur transition-all duration-300 hover:-translate-y-2 hover:border-cyan-300 hover:shadow-2xl hover:shadow-cyan-500/15"
-              >
-                {/* Accent top strip */}
-                <span
-                  className={`absolute inset-x-0 top-0 z-10 h-1 bg-gradient-to-r ${accent.strip}`}
-                />
-
-                {/* Visual banner with icon */}
-                <div
-                  className={`relative flex h-44 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br ${accent.visual} m-3 border border-slate-100/90 shadow-inner sm:h-48`}
+          <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:mt-11 lg:grid-cols-3">
+            {catalogueCategories.map((cat, i) => {
+              const accent = cardAccents[i % cardAccents.length];
+              const banner = categoryImages[cat.slug];
+              return (
+                <Link
+                  key={cat.slug}
+                  href={`/category/${cat.slug}`}
+                  className="group relative flex min-w-0 flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-md shadow-slate-900/5 transition duration-300 hover:-translate-y-1.5 hover:border-brand-200 hover:shadow-xl hover:shadow-brand-900/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2"
                 >
-                  {banner ? (
-                    <>
+                  <span className={`absolute inset-x-0 top-0 z-20 h-1 bg-gradient-to-r ${accent.strip}`} />
+                  <div className={`relative h-52 overflow-hidden bg-gradient-to-br ${accent.visual} sm:h-56`}>
+                    {banner ? (
                       <Image
                         src={optimizedBannerUrl(banner.src)}
                         alt={banner.alt}
                         fill
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        className="object-cover transition duration-500 group-hover:scale-110"
+                        className="object-cover transition duration-700 group-hover:scale-110"
                       />
-                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950/35 via-transparent to-transparent" />
-                      <span className="absolute bottom-3 left-3 flex h-10 w-10 items-center justify-center rounded-xl bg-white/90 text-brand-700 shadow-lg ring-1 ring-white/60 backdrop-blur transition duration-300 group-hover:scale-110 group-hover:-rotate-3">
-                        <CategoryIcon slug={cat.slug} className="h-5 w-5" />
-                      </span>
-                    </>
-                  ) : (
-                    <>
-                      <div className="pointer-events-none absolute inset-0 bg-grid-pattern-light opacity-70" />
-                      <div
-                        className={`pointer-events-none absolute -bottom-12 h-28 w-28 rounded-full blur-2xl ${accent.glow}`}
-                      />
-                      <div className="relative z-10 flex h-20 w-20 items-center justify-center rounded-2xl bg-white/95 text-brand-700 shadow-lg ring-1 ring-slate-200/70 backdrop-blur transition duration-300 group-hover:scale-110 group-hover:-rotate-3 group-hover:shadow-xl">
-                        <CategoryIcon slug={cat.slug} className="h-9 w-9" />
+                    ) : (
+                      <div className={`absolute inset-0 flex items-center justify-center text-brand-700 ${accent.glow}`}>
+                        <CategoryIcon slug={cat.slug} className="h-14 w-14" />
                       </div>
-                    </>
-                  )}
+                    )}
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/60 via-slate-950/5 to-slate-950/15 transition-colors group-hover:from-slate-950/70" />
+                    <span className="absolute left-4 top-4 rounded-full bg-slate-950/45 px-3 py-1.5 font-mono text-[10px] font-bold tracking-[0.14em] text-white ring-1 ring-white/25 backdrop-blur-md">
+                      RANGE {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span className="absolute right-4 top-4 rounded-full bg-white/95 px-3 py-1.5 text-xs font-bold text-slate-800 shadow-sm ring-1 ring-white/60">
+                      {cat.count ?? 0} products
+                    </span>
+                    <span className="absolute bottom-4 left-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-white/95 text-brand-700 shadow-lg ring-1 ring-white/60 backdrop-blur transition duration-300 group-hover:scale-110 group-hover:-rotate-3">
+                      <CategoryIcon slug={cat.slug} className="h-5 w-5" />
+                    </span>
+                  </div>
 
-                  <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-ink-950/60 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur-sm ring-1 ring-white/20">
-                    <svg
-                      className="h-3 w-3 text-cyan-400"
-                      viewBox="0 0 20 20"
-                      fill="currentColor"
-                      aria-hidden="true"
-                    >
-                      <path
-                        fillRule="evenodd"
-                        d="M16.403 12.652a3 3 0 0 0 0-5.304 3 3 0 0 0-3.75-3.751 3 3 0 0 0-5.305 0 3 3 0 0 0-3.751 3.75 3 3 0 0 0 0 5.305 3 3 0 0 0 3.75 3.751 3 3 0 0 0 5.305 0 3 3 0 0 0 3.751-3.75Zm-2.546-4.46a.75.75 0 0 0-1.214-.883l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z"
-                        clipRule="evenodd"
-                      />
-                    </svg>
-                    Standards-Based
-                  </span>
-
-                  <span className="absolute right-3 top-3 rounded-xl bg-white/90 px-2.5 py-1 font-mono text-xs font-extrabold tracking-wider text-brand-700 shadow-sm ring-1 ring-white/60">
-                    0{i + 1}
-                  </span>
-                </div>
-
-                {/* Body */}
-                <div className="flex flex-1 flex-col px-5 pb-5 pt-1">
-                  <div className="flex items-start justify-between gap-2">
-                    <h3 className="text-sm font-extrabold uppercase leading-snug tracking-wide text-slate-900 transition group-hover:text-brand-700 sm:text-[15px]">
+                  <div className="relative flex flex-1 flex-col overflow-hidden bg-gradient-to-br from-white via-white to-slate-50 p-5 sm:p-6">
+                    <span className={`pointer-events-none absolute -bottom-10 -right-8 h-28 w-28 rounded-full opacity-30 blur-2xl ${accent.glow}`} />
+                    <h3 className="relative min-h-12 text-base font-extrabold leading-snug text-slate-900 transition group-hover:text-brand-700 sm:text-lg">
                       {cat.name}
                     </h3>
-                    <span className="shrink-0 rounded-full bg-gradient-to-r from-brand-50 to-cyan-50 px-2.5 py-1 text-[11px] font-bold text-brand-700 ring-1 ring-brand-100">
-                      {cat.count ?? 0} Items
-                    </span>
+                    <p className="relative mt-2 line-clamp-3 text-sm leading-relaxed text-slate-600">
+                      {cat.description}
+                    </p>
+                    <div className="relative mt-5 flex items-center justify-between border-t border-slate-200/80 pt-4">
+                      <span className="text-[11px] font-bold uppercase tracking-[0.13em] text-slate-500">
+                        Explore range
+                      </span>
+                      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-50 text-brand-700 ring-1 ring-brand-100 transition duration-200 group-hover:translate-x-1 group-hover:bg-brand-600 group-hover:text-white group-hover:ring-brand-600">
+                        <span aria-hidden="true">→</span>
+                      </span>
+                    </div>
                   </div>
-
-                  <p className="mt-2 line-clamp-3 text-[13px] leading-relaxed text-slate-600">
-                    {cat.description}
-                  </p>
-
-                  <div className="mt-auto flex items-center justify-between gap-3 border-t border-slate-100 pt-4">
-                    <span className="text-[11px] font-semibold uppercase tracking-widest text-slate-500">
-                      Standard Test Equipment
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1.5 text-xs font-bold text-brand-700 transition group-hover:bg-gradient-to-r group-hover:from-brand-600 group-hover:to-cyan-600 group-hover:text-white">
-                      <span>Explore Range</span>
-                      <span className="transition-transform duration-200 group-hover:translate-x-1">→</span>
-                    </span>
-                  </div>
-                </div>
-              </Link>
-            );
-          })}
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>
