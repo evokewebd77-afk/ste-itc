@@ -7,6 +7,13 @@ import { ProductCard } from "@/components/ProductCard";
 
 type SortOption = "featured" | "price-asc" | "price-desc" | "name-asc";
 
+const popular = [
+  { slug: "test-probes-and-test-pins", label: "Test Probes" },
+  { slug: "ip-test-apparatus", label: "IP Testing" },
+  { slug: "spring-hammer-test-apparatus", label: "Spring Hammer" },
+  { slug: "emi-shielding-material", label: "EMI Shielding" },
+];
+
 export function HomeProductFilter() {
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
@@ -138,6 +145,18 @@ export function HomeProductFilter() {
               <option value="name-asc">Alphabetical (A - Z)</option>
             </select>
           </div>
+        </div>
+
+        <div className="mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-2 text-[13px]">
+          <span className="font-semibold uppercase tracking-wider text-slate-500">Popular:</span>
+          {popular.map((item, i) => (
+            <span key={item.slug} className="inline-flex items-center gap-2.5">
+              {i > 0 && <span className="text-slate-400">·</span>}
+              <button type="button" onClick={() => handleCategoryChange(item.slug)} className={`font-medium transition ${selectedCategory === item.slug ? "text-brand-700 underline" : "text-slate-600 hover:text-brand-700"}`}>
+                {item.label}
+              </button>
+            </span>
+          ))}
         </div>
 
         {/* Category Pills (Horizontal scrolling or wrapped) */}

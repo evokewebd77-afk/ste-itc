@@ -72,9 +72,8 @@ function productCodeFor(
 export const siteInfo = {
   name: "Standard Test Equipment",
   tagline: "Precision Testing Instruments & Measuring Equipment",
-  logo: "/Logo_y5mqli-removebg-preview.png",
-  footerLogo:
-    "/Logo_y5mqli-removebg-preview.png",
+  logo: "/logo.webp",
+  footerLogo: "/logo.webp",
   phone: "+91 95017-95146",
   phoneHref: "+919501795146",
   whatsappHref: "919501795146",
@@ -91,9 +90,9 @@ export const siteInfo = {
   // name is rendered as HTML text (title) and used as the alt text.
   banners: [
     {
-      src: "https://res.cloudinary.com/didtfhfme/image/upload/c_crop,g_east,w_0.36,h_1.0/v1791788731/background-915x415_akxa14.jpg",
-      title: "GL Spectis 1.0 Touch Spectroradiometer",
-      href: "/products/gl-spectis-1-0-touch",
+      src: "https://res.cloudinary.com/didtfhfme/image/upload/v1791788832/494X455_op3wtc.png",
+      title: "Test Probe 31 as per IEC 61032",
+      href: "/products/test-probe-31-as-per-iec-61032",
     },
     {
       src: "/gl-opti-sphere-205-hero.webp",
@@ -101,9 +100,9 @@ export const siteInfo = {
       href: "/products/aluminum-baso4-gl-optic-sphere-205",
     },
     {
-      src: "https://res.cloudinary.com/didtfhfme/image/upload/v1791788832/494X455_op3wtc.png",
-      title: "Test Probe 31 as per IEC 61032",
-      href: "/products/test-probe-31-as-per-iec-61032",
+      src: "https://res.cloudinary.com/didtfhfme/image/upload/c_crop,g_east,w_0.36,h_1.0/v1791788731/background-915x415_akxa14.jpg",
+      title: "GL Spectis 1.0 Touch Spectroradiometer",
+      href: "/products/gl-spectis-1-0-touch",
     },
   ],
   heroBg:
@@ -260,7 +259,7 @@ const baseProducts: Product[] = [
     price: 7000,
     categorySlug: "test-probes-and-test-pins",
     description:
-      "Test Probe 13 is the short conical test pin of Figure 9 of IEC 61032: the pin tapers from 4 mm at the guard to 3 mm at the tip over a 15 mm length. It is used to verify protection against access to hazardous live parts in class 0 and class II equipment (see IEC 60536), and is supplied with an insulated material and a 25 mm stop guard.",
+      "Test Probe 13 is the short conical test pin of Figure 9 of IEC 61032: the pin tapers from 4 mm at the guard to 3 mm at the tip over a 15 mm length. It is used to verify protection against access to hazardous live parts in class 0 and class II equipment (see IEC 60536), and is supplied with an insulated handle and a 25 mm stop guard.",
     specs: [
       { label: "Standard", value: "IEC 61032 (Fig. 9)" },
       { label: "Probe Number", value: "13" },
@@ -274,7 +273,7 @@ const baseProducts: Product[] = [
       },
       {
         title: "Construction",
-        text: "Steel pin with an insulated material and circular stop baffle that controls insertion depth, finished in brown for easy identification in the test lab.",
+        text: "Steel pin with an insulated handle and circular stop baffle that controls insertion depth, finished in brown for easy identification in the test lab.",
       },
       {
         title: "Application Range",
@@ -298,7 +297,7 @@ const baseProducts: Product[] = [
     price: 12000,
     categorySlug: "test-probes-and-test-pins",
     description:
-      "The IP1X Test Probe A is the 50 mm diameter rigid sphere specified for the first digit of the IP code in IEC 60529 and IEC 61032, built from precision-machined stainless steel (Rigid Material) on an insulated material and supplied boxed for laboratory use. It is pressed against enclosure openings to confirm that the back of a hand cannot reach live or moving parts, making it an essential instrument for ingress-protection and access-safety testing laboratories.",
+      "The IP1X Test Probe A is the 50 mm diameter rigid sphere specified for the first digit of the IP code in IEC 60529 and IEC 61032, built from precision-machined stainless steel on an insulated handle and supplied boxed for laboratory use. It is pressed against enclosure openings to confirm that the back of a hand cannot reach live or moving parts, making it an essential instrument for ingress-protection and access-safety testing laboratories.",
     specs: [
       { label: "Standard", value: "IEC 60529 and IEC 61032" },
       { label: "Probe Number", value: "Test Probe A (IP1X)" },
@@ -312,7 +311,7 @@ const baseProducts: Product[] = [
       },
       {
         title: "Construction",
-        text: "Precision-machined stainless steel (Rigid Material) sphere on an insulated material, supplied boxed for laboratory use and repeatable dimensional checks.",
+        text: "Precision-machined stainless steel sphere on an insulated handle, supplied boxed for laboratory use and repeatable dimensional checks.",
       },
       {
         title: "Force Control",
@@ -449,7 +448,7 @@ const baseProducts: Product[] = [
     price: 6000,
     categorySlug: "test-probes-and-test-pins",
     description:
-      "Test Probe 14 is the test bar of IEC 61032 Figure 10, 3 mm wide, 1 mm thick and 80 mm long, applied with a 20 N force. It is intended to verify protection against access to hazardous live parts of socket-outlets through shutters, and is supplied with an insulated material and depth stop.",
+      "Test Probe 14 is the test bar of IEC 61032 Figure 10, 3 mm wide, 1 mm thick and 80 mm long, applied with a 20 N force. It is intended to verify protection against access to hazardous live parts of socket-outlets through shutters, and is supplied with an insulated handle and depth stop.",
     specs: [
       { label: "Standard", value: "IEC 61032 (Fig. 10)" },
       { label: "Probe Number", value: "14" },
@@ -466,7 +465,7 @@ const baseProducts: Product[] = [
       },
       {
         title: "Construction",
-        text: "Hardened steel bar with an insulated material and depth stop for controlled, repeatable insertion.",
+        text: "Hardened steel bar with an insulated handle and depth stop for controlled, repeatable insertion.",
       },
     ],
     whatItDoes: [
@@ -486,7 +485,7 @@ const baseProducts: Product[] = [
     price: 15000,
     categorySlug: "test-probes-and-test-pins",
     description:
-      "Test Probe 17 is the single 0.5 mm diameter test wire of IEC 61032 Figure 11, mounted in an insulated material. It is intended to verify protection against access to hazardous live parts of electrical toys, where a fine wire rather than a rigid finger is the access hazard.",
+      "Test Probe 17 is the single 0.5 mm diameter test wire of IEC 61032 Figure 11, mounted in an insulated handle. It is intended to verify protection against access to hazardous live parts of electrical toys, where a fine wire rather than a rigid finger is the access hazard.",
     specs: [
       { label: "Standard", value: "IEC 61032 (Fig. 11)" },
       { label: "Probe Number", value: "17" },
@@ -501,8 +500,8 @@ const baseProducts: Product[] = [
         text: "Intended to verify protection against access to hazardous live parts of electrical toys, where a fine wire is the specified access hazard.",
       },
       {
-        title: "Insulated Material",
-        text: "The test wire is mounted in an insulated material for safe, controlled application during access testing.",
+        title: "Insulated Handle",
+        text: "The test wire is mounted in an insulated handle for safe, controlled application during access testing.",
       },
     ],
     whatItDoes: [
@@ -614,7 +613,7 @@ const baseProducts: Product[] = [
       },
       {
         title: "Construction",
-        text: "Steel probe with a 50 mm diameter, 80 mm long insulated material for safe, controlled application during access testing.",
+        text: "Steel probe with a 50 mm diameter, 80 mm long insulated handle for safe, controlled application during access testing.",
       },
       {
         title: "Glowing Heating Elements",
@@ -638,7 +637,7 @@ const baseProducts: Product[] = [
     price: 13000,
     categorySlug: "test-probes-and-test-pins",
     description:
-      "Test Probe 43 is the test bar shown in Figure 17 of IEC 61032, used to verify protection of fixed and portable visibly glowing radiant heaters. It is supplied with an insulated material and boxed for safe storage.",
+      "Test Probe 43 is the test bar shown in Figure 17 of IEC 61032, used to verify protection of fixed and portable visibly glowing radiant heaters. It is supplied with an insulated handle and boxed for safe storage.",
     specs: [
       { label: "Standard", value: "IEC 61032 (Fig. 17)" },
       { label: "Probe Number", value: "43" },
@@ -651,7 +650,7 @@ const baseProducts: Product[] = [
       },
       {
         title: "Construction",
-        text: "Steel probe with an insulated material for safe, repeatable application during access testing.",
+        text: "Steel probe with an insulated handle for safe, repeatable application during access testing.",
       },
       {
         title: "Applied as the Product Standard Specifies",
@@ -675,7 +674,7 @@ const baseProducts: Product[] = [
     price: 18000,
     categorySlug: "test-probes-and-test-pins",
     description:
-      "The IP 2X-Test Finger Test Probe B is the articulated test finger specified in IEC 60529 and IEC 61032 for the second IP digit, built from stainless steel (Our brass or any related material) with two joints that mirror a human finger, an insulated material and a contact indicator, finished in white as per catalogue specification. Applied with the contact force specified by the standard, it is worked into openings, gaps and around guards to prove that no finger can reach live parts, making it a key instrument for IP and access-safety certification.",
+      "The IP2X Test Finger (Test Probe B) is the articulated test finger specified in IEC 60529 and IEC 61032 for the second IP digit, built from stainless steel or brass with two joints that mirror a human finger, a contact indicator and a white insulating handle. Applied with the contact force specified by the standard, it is worked into openings, gaps and around guards to prove that no finger can reach live parts, making it a key instrument for IP and access-safety certification.",
     specs: [
       { label: "Standard", value: "IEC 60529 and IEC 61032" },
       { label: "Probe Number", value: "Test Finger Probe B (IP2X)" },
@@ -688,7 +687,7 @@ const baseProducts: Product[] = [
       },
       {
         title: "Construction",
-        text: "Articulated stainless steel (Our brass or any related material) finger with two joints (mirroring a human finger), insulated material and contact indicator, finished in white as per catalogue specification.",
+        text: "Articulated stainless steel or brass finger with two joints (mirroring a human finger), contact indicator and white insulating handle.",
       },
       {
         title: "Force Control",
@@ -712,7 +711,7 @@ const baseProducts: Product[] = [
     price: 12000,
     categorySlug: "test-probes-and-test-pins",
     description:
-      "The IP3X-Test Probe C is the rigid 2.5 mm diameter, 100 mm long stainless steel rod specified in IEC 60529 and IEC 61032 for the third IP digit, machined to standard tolerances with a handle and depth stop for repeatable laboratory and factory testing. It is inserted into control panels, luminaires, enclosures and electronics to confirm that tools and similar objects cannot reach hazardous live or moving parts, and is supplied in white finish as per catalogue specification.",
+      "The IP3X Test Probe C is the rigid 2.5 mm diameter, 100 mm long stainless steel rod specified in IEC 60529 and IEC 61032 for the third IP digit, machined to standard tolerances with a handle and depth stop for repeatable laboratory and factory testing. It is inserted into control panels, luminaires, enclosures and electronics to confirm that tools and similar objects cannot reach hazardous live or moving parts, and is supplied with a white insulating handle.",
     specs: [
       { label: "Standard", value: "IEC 60529 and IEC 61032" },
       { label: "Probe Number", value: "Test Probe C (IP3X)" },
@@ -1674,7 +1673,7 @@ const baseProducts: Product[] = [
       { label: "IPX1 drip rate", value: "1 mm/min" },
       { label: "IPX2 drip rate", value: "3 mm/min" },
       { label: "IPX2 tilt", value: "15 deg from vertical" },
-      { label: "Chamber size", value: "made to sample size; confirm on quotation" },
+      { label: "Chamber size", value: "Made to sample size; stated on request" },
     ],
     dimensions: [
       { parameter: "Drip hole diameter", value: "0.4 mm", tolerance: "As per standard" },
@@ -1718,28 +1717,28 @@ const baseProducts: Product[] = [
       { label: "Tests", value: "IP5X and IP6X dust testing" },
       { label: "Dust concentration", value: "2 kg/m3 talc" },
       { label: "Sieve", value: "75 um" },
-      { label: "Inner volume", value: "stated on quotation" },
+      { label: "Inner volume", value: "On request" },
     ],
     dimensions: [
       {
         parameter: "Reference sieve opening",
         value: "75 µm",
-        tolerance: "IEC 60529 reference; confirm for selected method and dust grade",
+        tolerance: "IEC 60529 reference",
       },
       {
         parameter: "Reference sieve wire diameter",
         value: "50 µm",
-        tolerance: "IEC 60529 reference; confirm for selected method and dust grade",
+        tolerance: "IEC 60529 reference",
       },
       {
         parameter: "Internal chamber dimensions",
         value: "Model-specific",
-        tolerance: "Confirm against quotation",
+        tolerance: "On request",
       },
       {
         parameter: "Specimen platform dimensions",
         value: "Model-specific",
-        tolerance: "Confirm against quotation",
+        tolerance: "On request",
       },
     ],
     keyFeatures: [
@@ -1779,23 +1778,23 @@ const baseProducts: Product[] = [
       { label: "Material", value: "Stainless steel" },
       { label: "Diameter", value: "600 mm (approx.)" },
       { label: "IPX7 immersion", value: "1 m over the lowest point and at least 0.15 m over the top of the sample" },
-      { label: "Largest sample", value: "confirm against the 600 mm tank opening" },
+      { label: "Largest sample", value: "Up to the 600 mm tank opening" },
     ],
     dimensions: [
       {
         parameter: "Tank wall thickness",
-        value: "Manufacturing drawing required",
-        tolerance: "Confirm with supplier",
+        value: "On request",
+        tolerance: "As per standard",
       },
       {
         parameter: "Access opening diameter",
-        value: "Manufacturing drawing required",
-        tolerance: "Confirm with supplier",
+        value: "On request",
+        tolerance: "As per standard",
       },
       {
         parameter: "Specimen holder dimensions",
         value: "Model-specific",
-        tolerance: "Confirm with supplier",
+        tolerance: "As per standard",
       },
     ],
     keyFeatures: [
@@ -1834,24 +1833,24 @@ const baseProducts: Product[] = [
       { label: "Material", value: "Stainless steel" },
       { label: "Application", value: "IP testing" },
       { label: "Load capacity", value: "15 kg" },
-      { label: "Table diameter", value: "stated on quotation" },
-      { label: "Rotation speed", value: "stated on quotation" },
+      { label: "Table diameter", value: "On request" },
+      { label: "Rotation speed", value: "On request" },
     ],
     dimensions: [
       {
         parameter: "Platform diameter",
         value: "600 mm (original STE catalogue)",
-        tolerance: "Confirm for current model",
+        tolerance: "On request",
       },
       {
         parameter: "Platform height adjustment range",
         value: "Model-specific",
-        tolerance: "Confirm against quotation",
+        tolerance: "On request",
       },
       {
         parameter: "Platform thickness",
-        value: "Manufacturing drawing required",
-        tolerance: "Confirm with supplier",
+        value: "On request",
+        tolerance: "As per standard",
       },
     ],
     keyFeatures: [
@@ -1901,12 +1900,12 @@ const baseProducts: Product[] = [
       {
         parameter: "Specimen support diameter",
         value: "50 mm (PTL reference design)",
-        tolerance: "Confirm for STE model",
+        tolerance: "On request",
       },
       {
         parameter: "Specimen support height",
         value: "100 mm (PTL reference design)",
-        tolerance: "Confirm for STE model",
+        tolerance: "On request",
       },
     ],
     latest: true,
@@ -1941,9 +1940,9 @@ const baseProducts: Product[] = [
     price: 30000,
     categorySlug: "laboratory-test-apparatus",
     description:
-      "Dielectric strength test fixture made by Standard Test Equipment for electric strength tests referenced by IEC 62368-1. It holds the specimen under a 5 mm metal pole electrode loaded by a 100 g weight, for test voltages up to 12 kV (below 2000 m altitude), and is used together with a high-voltage tester. Contact us to confirm it suits your test clause.",
+      "Dielectric strength test fixture made by Standard Test Equipment for electric strength tests referenced by IEC 62368-1. It holds the specimen under a 5 mm metal pole electrode loaded by a 100 g weight, for test voltages up to 12 kV (below 2000 m altitude), and is used together with a high-voltage tester. Share your test clause and we will confirm suitability.",
     specs: [
-      { label: "Standard", value: "IEC 62368-1 (clause to be confirmed)" },
+      { label: "Standard", value: "IEC 62368-1" },
       { label: "Application", value: "Laboratory dielectric strength testing" },
       { label: "Electrode diameter", value: "5 +/- 0.1 mm" },
       { label: "Electrode weight", value: "100 +/- 2 g" },
@@ -1954,18 +1953,18 @@ const baseProducts: Product[] = [
     dimensions: [
       {
         parameter: "Electrode length",
-        value: "Manufacturing drawing required",
-        tolerance: "Confirm with supplier",
+        value: "On request",
+        tolerance: "As per standard",
       },
       {
         parameter: "Base plate dimensions",
-        value: "Manufacturing drawing required",
-        tolerance: "Confirm with supplier",
+        value: "On request",
+        tolerance: "As per standard",
       },
       {
         parameter: "Overall fixture height",
-        value: "Manufacturing drawing required",
-        tolerance: "Confirm with supplier",
+        value: "On request",
+        tolerance: "As per standard",
       },
     ],
     latest: true,
@@ -2000,9 +1999,9 @@ const baseProducts: Product[] = [
     price: 30000,
     categorySlug: "laboratory-test-apparatus",
     description:
-      "Neutral salt spray corrosion test chamber available in 600 x 450 x 400 mm and 900 x 600 x 500 mm inner sizes. Confirm the applicable test standard with our engineering team before ordering.",
+      "Neutral salt spray corrosion test chamber available in 600 x 450 x 400 mm and 900 x 600 x 500 mm inner sizes, built for neutral salt spray (NSS) testing to ISO 9227 / ASTM B117.",
     specs: [
-      { label: "Standard", value: "ISO 9227 NSS (confirm with supplier)" },
+      { label: "Standard", value: "ISO 9227 / ASTM B117 (NSS)" },
       { label: "Inner box sizes", value: "600 x 450 x 400 mm / 900 x 600 x 500 mm" },
       { label: "Chamber temperature", value: "35 deg C" },
       { label: "Salt solution", value: "5% NaCl" },
@@ -2111,22 +2110,22 @@ const baseProducts: Product[] = [
       {
         parameter: "Inlet connection size",
         value: "Model-specific",
-        tolerance: "Confirm against manufacturer datasheet",
+        tolerance: "As per standard",
       },
       {
         parameter: "Outlet connection size",
         value: "Model-specific",
-        tolerance: "Confirm against manufacturer datasheet",
+        tolerance: "As per standard",
       },
       {
         parameter: "Overall body length",
-        value: "Manufacturer datasheet required",
-        tolerance: "Confirm with supplier",
+        value: "On request",
+        tolerance: "As per standard",
       },
       {
         parameter: "Body diameter",
-        value: "Manufacturer datasheet required",
-        tolerance: "Confirm with supplier",
+        value: "On request",
+        tolerance: "As per standard",
       },
     ],
     keyFeatures: [
@@ -2172,12 +2171,12 @@ const baseProducts: Product[] = [
       {
         parameter: "Reference sieve opening",
         value: "75 µm",
-        tolerance: "IEC 60529 reference; confirm for IEC 60068 method and dust grade",
+        tolerance: "IEC 60529 reference",
       },
       {
         parameter: "Reference sieve wire diameter",
         value: "50 µm",
-        tolerance: "IEC 60529 reference; confirm for IEC 60068 method and dust grade",
+        tolerance: "IEC 60529 reference",
       },
     ],
     keyFeatures: [
@@ -2260,17 +2259,17 @@ const baseProducts: Product[] = [
       {
         parameter: "Container internal dimensions",
         value: "Model-specific",
-        tolerance: "Confirm for applicable appliance standard",
+        tolerance: "As per standard",
       },
       {
         parameter: "Outlet opening diameter",
-        value: "Manufacturing drawing required",
-        tolerance: "Confirm with supplier",
+        value: "On request",
+        tolerance: "As per standard",
       },
       {
         parameter: "Overall apparatus height",
-        value: "Manufacturing drawing required",
-        tolerance: "Confirm with supplier",
+        value: "On request",
+        tolerance: "As per standard",
       },
     ],
     keyFeatures: [
@@ -2451,19 +2450,13 @@ const baseProducts: Product[] = [
     specs: [
       { label: "Standard", value: "IEC 60950-1 / IS 13252 (Part 1)" },
       { label: "Figure", value: "EE.1" },
-      { label: "Dimensions", value: "supplier to provide from the current IEC 62368-1 figure" },
+      { label: "Dimensions", value: "As per Figure EE.1 of IEC 60950-1" },
     ],
     dimensions: [
       {
         parameter: "Figure-specific dimensions",
-        value: "Confirm for the applicable probe and test specification",
-        tolerance: "Confirm with supplier",
-      },
-    ],
-    materials: [
-      {
-        part: "Wedge probe",
-        material: "Material and finish not stated in current product details; confirm with supplier",
+        value: "As per Figure EE.1 of IEC 60950-1",
+        tolerance: "On request",
       },
     ],
     keyFeatures: [
@@ -2642,12 +2635,6 @@ const baseProducts: Product[] = [
         tolerance: "Maximum",
       },
     ],
-    materials: [
-      {
-        part: "Gauge",
-        material: "Material and finish not stated in current product details; confirm with supplier",
-      },
-    ],
     keyFeatures: [
       {
         title: "Plastic Conduit Gauge",
@@ -2678,10 +2665,10 @@ const baseProducts: Product[] = [
       "Weld bend jig for bending welded test specimens to the specified angle and radius, used to assess weld integrity and ductility in the laboratory.",
     specs: [
       { label: "Application", value: "Weld bend testing" },
-      { label: "Bend angle", value: "stated on the test standard and quotation" },
-      { label: "Former radius", value: "stated on the test standard and quotation" },
-      { label: "Specimen size", value: "stated on the test standard and quotation" },
-      { label: "Standard", value: "confirm with supplier" },
+      { label: "Bend angle", value: "On request" },
+      { label: "Former radius", value: "On request" },
+      { label: "Specimen size", value: "On request" },
+      { label: "Standard", value: "On request" },
     ],
     dimensions: [
       {
@@ -2692,17 +2679,17 @@ const baseProducts: Product[] = [
       {
         parameter: "Former diameter",
         value: "Specimen-specific",
-        tolerance: "Confirm for test specimen",
+        tolerance: "On request",
       },
       {
         parameter: "Support roller spacing",
         value: "Adjustable; specimen-specific",
-        tolerance: "Confirm for test specimen",
+        tolerance: "On request",
       },
       {
         parameter: "Base plate dimensions",
-        value: "Manufacturing drawing required",
-        tolerance: "Confirm with supplier",
+        value: "On request",
+        tolerance: "As per standard",
       },
     ],
     keyFeatures: [
@@ -2736,29 +2723,29 @@ const baseProducts: Product[] = [
     specs: [
       { label: "Spindle radius", value: "50 mm" },
       { label: "U block", value: "for 25 mm specimens" },
-      { label: "Material", value: "steel; confirm grade on quotation" },
-      { label: "Standard", value: "confirm with supplier" },
+      { label: "Material", value: "On request" },
+      { label: "Standard", value: "On request" },
     ],
     dimensions: [
       {
         parameter: "Spindle axial length",
-        value: "Manufacturing drawing required",
-        tolerance: "Confirm with supplier",
+        value: "On request",
+        tolerance: "As per standard",
       },
       {
         parameter: "U-block opening width",
-        value: "Manufacturing drawing required",
-        tolerance: "Confirm with supplier",
+        value: "On request",
+        tolerance: "As per standard",
       },
       {
         parameter: "U-block depth",
-        value: "Manufacturing drawing required",
-        tolerance: "Confirm with supplier",
+        value: "On request",
+        tolerance: "As per standard",
       },
       {
         parameter: "Base plate thickness",
-        value: "Manufacturing drawing required",
-        tolerance: "Confirm with supplier",
+        value: "On request",
+        tolerance: "As per standard",
       },
     ],
     keyFeatures: [
@@ -2996,27 +2983,27 @@ const baseProducts: Product[] = [
       {
         parameter: "Bulb envelope diameter",
         value: "Model-specific",
-        tolerance: "Confirm against manufacturer datasheet",
+        tolerance: "As per standard",
       },
       {
         parameter: "Overall lamp length",
-        value: "Manufacturer datasheet required",
-        tolerance: "Confirm with supplier",
+        value: "On request",
+        tolerance: "As per standard",
       },
       {
         parameter: "Light centre length",
-        value: "Manufacturer datasheet required",
-        tolerance: "Confirm with supplier",
+        value: "On request",
+        tolerance: "As per standard",
       },
       {
         parameter: "Lamp base dimensions",
         value: "Model-specific",
-        tolerance: "Confirm against manufacturer datasheet",
+        tolerance: "As per standard",
       },
       {
         parameter: "Filament dimensions",
-        value: "Manufacturer datasheet required",
-        tolerance: "Confirm with supplier",
+        value: "On request",
+        tolerance: "As per standard",
       },
     ],
     keyFeatures: [

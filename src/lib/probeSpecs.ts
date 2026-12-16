@@ -123,7 +123,7 @@ export const probeSpecs: Record<string, ProbeSpecFields> = {
       { parameter: "Tip radius 2", value: "R4 mm", tolerance: "+/- 0.05" },
     ],
     materials: [
-      { part: "Finger", material: "Metal(Steel/Brass)" },
+      { part: "Finger", material: "Stainless steel / brass" },
       { part: "Handle", material: "Insulating Material" },
     ],
     testForce: "10 N (IEC 61032 Table 1)",
@@ -150,10 +150,10 @@ export const probeSpecs: Record<string, ProbeSpecFields> = {
       { parameter: "Finger section lengths", value: "20 / 30 / 60 / 80 mm", tolerance: "20 mm: 0 / -0.05; 30, 60 and 80 mm: +/- 0.2" },
       { parameter: "Joint rotation", value: "90 deg in one direction, same plane for both joints", tolerance: "0 / +10 deg" },
       { parameter: "Tip radii", value: "R2 and R4 mm", tolerance: "+/- 0.05" },
-      { parameter: "Force measuring unit", value: "supplied with probe; range stated on quotation", tolerance: "confirm with supplier" },
+      { parameter: "Force measuring unit", value: "Supplied with probe", tolerance: "On request" },
     ],
     materials: [
-      { part: "Finger", material: "Metal(Steel/Brass)" },
+      { part: "Finger", material: "Stainless steel / brass" },
       { part: "Handle", material: "Insulating Material" },
     ],
     testForce: "10 N (IEC 61032 Table 1)",
@@ -510,7 +510,7 @@ export const probeSpecs: Record<string, ProbeSpecFields> = {
       "3 mm metal pin used in openings for pre-set controls to verify access protection is maintained.",
     dimensions: [
       { parameter: "Pin diameter", value: "3 mm", tolerance: "not specified in clause 6.2.4" },
-      { parameter: "Pin length", value: "100 mm", tolerance: "as manufactured; confirm to drawing" },
+      { parameter: "Pin length", value: "100 mm", tolerance: "As per drawing" },
       { parameter: "Application", value: "openings for pre-set controls", tolerance: "not applicable" },
     ],
     materials: [

@@ -78,20 +78,42 @@ export function ProductCard({ product }: { product: Product }) {
             </p>
           </div>
 
-          <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-3 py-1.5 text-[11px] font-bold text-brand-700 transition group-hover:bg-gradient-to-r group-hover:from-brand-600 group-hover:to-cyan-600 group-hover:text-white">
-            Details
-            <svg
-              className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-0.5"
-              viewBox="0 0 20 20"
-              fill="currentColor"
+          <div className="flex items-end gap-2">
+            <Link
+              href={`/products/${product.slug}`}
+              className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-3 py-1.5 text-[11px] font-bold text-brand-700 transition group-hover:bg-gradient-to-r group-hover:from-brand-600 group-hover:to-cyan-600 group-hover:text-white"
             >
-              <path
-                fillRule="evenodd"
-                d="M3 10a.75.75 0 0 1 .75-.75h10.6L10.7 5.6a.75.75 0 1 1 1.1-1l5.5 5.5a.75.75 0 0 1 0 1.1l-5.5 5.5a.75.75 0 1 1-1.1-1l4.15-4.25H3.75A.75.75 0 0 1 3 10Z"
-                clipRule="evenodd"
-              />
-            </svg>
-          </span>
+              View & Buy
+              <svg
+                className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-0.5"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+              >
+                <path
+                  fillRule="evenodd"
+                  d="M3 10a.75.75 0 0 1 .75-.75h10.6L10.7 5.6a.75.75 0 1 1 1.1-1l5.5 5.5a.75.75 0 0 1 0 1.1l-5.5 5.5a.75.75 0 1 1-1.1-1l4.15-4.25H3.75A.75.75 0 0 1 3 10Z"
+                  clipRule="evenodd"
+                />
+              </svg>
+            </Link>
+            {product.priceOnRequest ? (
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1.5 text-[11px] font-bold text-slate-700 transition hover:bg-slate-50 border border-slate-200"
+              >
+                RFQ
+                <svg className="h-3 w-3" viewBox="0 0 20 20" fill="currentColor"><path d="M12.228 2c-0.93 0-1.76 0.511-2.176 1.324l-0.485-0.704a0.38 0.38 0 0 0-0.513 0l-0.485 0.704C8.699 2.511 7.868 2 6.938 2H3c-0.553 0-1 0.447-1 1v12c0 0.553 0.447 1 1 1h8c0.553 0 1-0.447 1-1V3c0-0.553-0.447-1-1-1h-0.938c-0.216 0-0.416-0.089-0.564-0.237l-0.485-0.704a0.38 0.38 0 0 0-0.512-0l-0.485 0.704C4.224 2.511 3.394 2 2.464 2zM11 4l2-1V5h4v4h2V4l-2 3H5l-2-3zM5 17H4c-0.553 0-1-0.447-1-1V8c0-0.553 0.447-1 1-1h1c0.553 0 1 0.447 1 1v8c0 0.553-0.447 1-1 1M14 17h-1c-0.553 0-1-0.447-1-1V8c0-0.553 0.447-1 1-1h1c0.553 0 1 0.447 1 1v8c0 0.553-0.447 1-1 1" /></svg>
+              </Link>
+            ) : (
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1.5 text-[11px] font-bold text-slate-700 transition hover:bg-slate-50 border border-slate-200"
+              >
+                Add to Cart
+                <svg className="h-3 w-3" viewBox="0 0 20 20" fill="currentColor"><path d="M12.228 2c-0.93 0-1.76 0.511-2.176 1.324l-0.485-0.704a0.38 0.38 0 0 0-0.513 0l-0.485 0.704C8.699 2.511 7.868 2 6.938 2H3c-0.553 0-1 0.447-1 1v12c0 0.553 0.447 1 1 1h8c0.553 0 1-0.447 1-1V3c0-0.553-0.447-1-1-1h-0.938c-0.216 0-0.416-0.089-0.564-0.237l-0.485-0.704a0.38 0.38 0 0 0-0.512-0l-0.485 0.704C4.224 2.511 3.394 2 2.464 2zM11 4l2-1V5h4v4h2V4l-2 3H5l-2-3zM5 17H4c-0.553 0-1-0.447-1-1V8c0-0.553 0.447-1 1-1h1c0.553 0 1 0.447 1 1v8c0 0.553-0.447 1-1 1M14 17h-1c-0.553 0-1-0.447-1-1V8c0-0.553 0.447-1 1-1h1c0.553 0 1 0.447 1 1v8c0 0.553-0.447 1-1 1" /></svg>
+              </Link>
+            )}
+          </div>
         </div>
       </div>
     </Link>

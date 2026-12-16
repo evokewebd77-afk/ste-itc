@@ -84,7 +84,7 @@ export function optimizedBannerUrl(src: string): string {
 export const categoryImages: Record<string, { src: string; alt: string }> = {
   "test-probes-and-test-pins": {
     src: "https://res.cloudinary.com/didtfhfme/image/upload/v1791786934/iec-60529-and-61032-ip-2x-test-finger-test-probe-500x500-330x409_qnykvj.jpg",
-    alt: "Stainless steel IP2X articulated test finger with insulated material",
+    alt: "Stainless steel IP2X articulated test finger with insulated handle",
   },
   "emi-shielding-material": {
     src: "https://res.cloudinary.com/didtfhfme/image/upload/v1791782545/aluminium-tape-330x409_yzi5xx.jpg",
@@ -134,7 +134,7 @@ const imageAltOverrides: Record<string, string> = {
   "white-ip-2x-test-finger-test-probe-b-as-per-iec-60529-and-61032":
     "IP2X Test Probe B: white jointed test finger with two 90 degree joints and a round stop face",
   "white-stainless-steel-ip3x-test-probe-c-as-per-iec-60529-and-61032":
-    "IP3X Test Probe C: stainless steel 2.5 mm rod with a 35 mm stop sphere and insulated material",
+    "IP3X Test Probe C: stainless steel 2.5 mm rod with a 35 mm stop sphere and insulated handle",
   "ip4x-test-probe-d-as-per-iec-60529-and-61032":
     "IP4X Test Probe D: 1 mm stainless steel test wire with a 35 mm stop sphere",
   "test-probe-11-as-per-iec-61032":
@@ -144,7 +144,7 @@ const imageAltOverrides: Record<string, string> = {
   "test-probe-13-short-test-pin-as-per-iec-61032":
     "Test Probe 13: short conical steel pin on a brown insulating handle with a 25 mm guard",
   "test-probe-14-as-per-iec-61032":
-    "Test Probe 14: flat 3 mm by 1 mm steel test bar with an insulated material",
+    "Test Probe 14: flat 3 mm by 1 mm steel test bar with an insulated handle",
   "test-probe-17-as-per-iec-61032":
     "Test Probe 17: 0.5 mm test wire mounted in an insulating handle",
   "test-probe-31-as-per-iec-61032":
@@ -154,7 +154,7 @@ const imageAltOverrides: Record<string, string> = {
   "test-probe-41-as-per-iec-61032":
     "Test Probe 41: IEC 61032 Probe 41, Ø30, for hot and glowing parts access testing",
   "test-probe-43-as-per-iec-61032":
-    "Test Probe 43: flat steel test bar with a white insulated material",
+    "Test Probe 43: flat steel test bar with a white insulating handle",
   "3-mm-test-pin-iec-61010-1-cl-6-2-4":
     "IEC 61010-1 test pin with a 3 mm diameter",
   "4-mm-x-100-mm-test-pin-iec-61010-1-cl-6-2-3":

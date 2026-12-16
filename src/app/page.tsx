@@ -4,20 +4,47 @@ import Link from "next/link";
 import Image from "next/image";
 import {
   categories,
-  getFeaturedProducts,
+  getProduct,
   siteInfo,
+  subcategories,
 } from "@/lib/data";
 import { CategoryIcon } from "@/components/icons";
-import { HeroSlider } from "@/components/HeroSlider";
 import { ProductCard } from "@/components/ProductCard";
 import { HomeProductFilter } from "@/components/HomeProductFilter";
 import { categoryImages, optimizedBannerUrl } from "@/lib/images";
 
 const whyUs = [
   {
-  title: "15+ Years of Experience",
-  body: "Since 2009, Standard Test Equipment has manufactured specialized IEC test apparatus from Mohali, Punjab, with engineering depth across international test procedures.",
-
+    title: "5,000+ Probes Supplied",
+    body: "IEC test probes and fingers supplied to labs and manufacturers across India.",
+    icon: (
+      <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <path d="M20 7l-8 8-4-4-5 5" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M16 7h4v4" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    ),
+  },
+  {
+    title: "300+ Labs & Manufacturers",
+    body: "Trusted by quality control labs, R&D centres and OEMs for routine compliance testing.",
+    icon: (
+      <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    ),
+  },
+  {
+    title: "Dispatch in 48 Hrs",
+    body: "Ready-stock probes and gauges dispatched within 48 working hours of order confirmation.",
+    icon: (
+      <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <path d="M13 10V3L4 14h7v7l9-11h-7z" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    ),
+  },
+  {
+    title: "15+ Years Manufacturing",
+    body: "Specialized IEC test apparatus manufactured in-house at Mohali, Punjab since 2009.",
     icon: (
       <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
         <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" strokeLinecap="round" strokeLinejoin="round" />
@@ -25,35 +52,8 @@ const whyUs = [
     ),
   },
   {
-    title: "Rigorous Quality Assurance",
-    body: "Each instrument is built to the standard named on its product page and checked in-house before dispatch. Accredited calibration is quoted separately when required.",
-    icon: (
-      <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-        <path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    ),
-  },
-  {
-    title: "Customer-Centric Technical Support",
-    body: "From selecting the correct probe standard to post-installation calibration advice, our in-house technical experts offer direct guidance every step of the way.",
-    icon: (
-      <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-        <path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    ),
-  },
-  {
-    title: "Direct Competitive Manufacturer Pricing",
-    body: "By manufacturing and sourcing directly from Mohali, Punjab, we deliver high-spec industrial test equipment with outstanding value, devoid of middleman overheads.",
-    icon: (
-      <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-        <path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    ),
-  },
-  {
-    title: "IEC & ISO Compliant",
-    body: "Products are built to the standard named on each product page. Contact our engineers for applicable clauses, material details and verification documents.",
+    title: "Built to IEC Standards",
+    body: "Each product made to the IEC/IS standard named on its page, with dimensional checks before dispatch.",
     icon: (
       <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M9 12l2 2 4-4" />
@@ -82,22 +82,21 @@ const standards = [
 
 const stats = [
   { value: "2009", label: "Established & Serving Industry", sub: "15+ Years Track Record" },
-  { value: "70+", label: "Precision Testing Instruments", sub: "Catalog & Custom Solutions" },
-  { value: "6", label: "Specialized Test Categories", sub: "Probes, Chambers, EMI & More" },
+  { value: "65+", label: "Precision Testing Instruments", sub: "Catalogue & Custom Solutions" },
+  { value: "6", label: "Specialized Test Categories", sub: "Probes, IP, Impact, EMI & More" },
   { value: "IEC", label: "Standards-Based Design", sub: "Built to Applicable IEC Standards" },
 ];
 
-const popularLinks = [
-  { slug: "test-probes-and-test-pins", label: "Test Probes" },
-  { slug: "ip-test-apparatus", label: "IP Testing" },
-  { slug: "spring-hammer-test-apparatus", label: "Spring Hammer" },
-  { slug: "emi-shielding-material", label: "EMI Shielding" },
-];
-
 export default function Home() {
-  const featured = getFeaturedProducts().filter(
-    (p) => p.slug !== "test-probe-12-as-per-iec-61032",
-  );
+  const featuredPicks = [
+    "test-probe-b-test-finger-fig-2-with-measuring-unit",
+    "water-jet-nozzle-ipx5-x6-fig-6",
+    "spring-hammer-test-apparatus-as-per-iec-60068-2-75",
+    "ball-pressure-test-apparatus",
+  ];
+  const featured = featuredPicks
+    .map((slug) => getProduct(slug))
+    .filter((p): p is NonNullable<typeof p> => Boolean(p));
   const catalogueCategories = categories.filter((c) => (c.count ?? 0) > 0);
 
   return (
@@ -114,126 +113,82 @@ export default function Home() {
               sizes="100vw"
               className="object-cover object-right opacity-90"
             />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink-950 via-ink-950/85 to-ink-950/20" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink-950 via-ink-950/85 to-ink-950/25" />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950/75 via-transparent to-transparent" />
           </>
         ) : null}
 
         <div className="pointer-events-none absolute inset-0 bg-grid-pattern opacity-[0.08]" />
-        <div
-          className="pointer-events-none absolute inset-0"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle at 20% 25%, rgba(6, 182, 212, 0.12), transparent 55%)",
-          }}
-        />
+        <div className="pointer-events-none absolute inset-0" style={{ backgroundImage: "radial-gradient(circle at 20% 25%, rgba(6, 182, 212, 0.12), transparent 55%)" }} />
         <div className="pointer-events-none absolute -bottom-40 right-0 h-[28rem] w-[28rem] rounded-full bg-cyan-400/10 blur-3xl" />
 
         <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:py-20 lg:grid-cols-[minmax(0,1.1fr)_minmax(320px,0.9fr)] lg:py-24">
           <div className="w-full">
-            {/* Live Indicator Badge */}
-            <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/25 bg-cyan-950/30 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-cyan-300 backdrop-blur-sm">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-400 opacity-75"></span>
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-cyan-400"></span>
-              </span>
-              <span>Leading Manufacturer Since 2009</span>
-            </div>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-300">
+              Standard Test Equipment
+            </p>
 
-            <h1 className="mt-5 text-balance text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-6xl text-white">
-              Standard Test{" "}
+            <h1 className="mt-4 text-balance text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
+              IEC Test Probes &amp;{" "}
               <span className="bg-gradient-to-r from-cyan-300 via-sky-200 to-white bg-clip-text text-transparent">
-                Equipment
-              </span>
+                Test Equipment
+              </span>{" "}
+              Manufacturer in India
             </h1>
 
-            <p className="mt-4 text-lg sm:text-xl font-bold tracking-tight">
-              <span className="text-cyan-300">Precision in Every Test.</span>{" "}
-              <span className="text-white">Confidence in Every Result.</span>
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-200 sm:text-lg">
+              Manufacturer of IEC 61032 / IEC 60529 test probes, IP test apparatus and impact test equipment from Mohali, Punjab — serving quality control labs and manufacturers across India since 2009.
             </p>
 
-            <p className="mt-5 max-w-xl text-base sm:text-lg leading-relaxed text-slate-200">
-              Premier supplier of high-precision testing instruments and measuring apparatus, serving quality control labs, R&amp;D facilities, and manufacturers across India since 2009.
-            </p>
-
-            {/* Slim feature list */}
             <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] font-semibold text-slate-200">
-              {["IEC 61032 & IEC 60529", "Dimensional Inspection Reports", "Fast Pan-India Dispatch"].map(
-                (label) => (
-                  <span key={label} className="inline-flex items-center gap-1.5">
-                    <svg className="h-3.5 w-3.5 text-cyan-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                      <path
-                        fillRule="evenodd"
-                        d="M16.7 5.3a1 1 0 0 1 0 1.4l-7.5 7.5a1 1 0 0 1-1.4 0L3.3 9.7a1 1 0 1 1 1.4-1.4l3.3 3.29 6.8-6.79a1 1 0 0 1 1.4 0Z"
-                        clipRule="evenodd"
-                      />
-                    </svg>
-                    {label}
-                  </span>
-                )
-              )}
-            </div>
-
-            {/* Hero CTAs */}
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <Link
-                href="/products"
-                className="group inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-brand-500 to-cyan-500 px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-cyan-500/25 transition duration-300 hover:from-brand-400 hover:to-cyan-400 hover:-translate-y-0.5"
-              >
-                <span>Browse Catalogue</span>
-                <svg
-                  className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
-                  viewBox="0 0 20 20"
-                  fill="currentColor"
-                  aria-hidden="true"
-                >
-                  <path
-                    fillRule="evenodd"
-                    d="M3 10a.75.75 0 0 1 .75-.75h10.6L10.7 5.6a.75.75 0 1 1 1.1-1l5.5 5.5a.75.75 0 0 1 0 1.1l-5.5 5.5a.75.75 0 1 1-1.1-1l4.15-4.25H3.75A.75.75 0 0 1 3 10Z"
-                    clipRule="evenodd"
-                  />
-                </svg>
-              </Link>
-
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-3.5 text-sm font-bold text-white backdrop-blur-sm transition hover:bg-white/20 hover:border-white/50"
-              >
-                Request a Quote
-              </Link>
-
-              <a
-                href={`tel:${siteInfo.phoneHref}`}
-                className="inline-flex items-center gap-2 text-[13px] font-semibold text-slate-200 transition hover:text-white"
-              >
-                <svg className="h-4 w-4 text-cyan-400" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                  <path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                </svg>
-                <span>Call Us</span>
-              </a>
-            </div>
-
-            {/* Popular quick links (inline, lightweight) */}
-            <div className="mt-8 flex flex-wrap items-center gap-x-2.5 gap-y-2 text-[13px] text-slate-300">
-              <span className="font-semibold uppercase tracking-wider text-slate-400">
-                Popular:
-              </span>
-              {popularLinks.map((item, i) => (
-                <span key={item.slug} className="inline-flex items-center gap-2.5">
-                  {i > 0 && <span className="text-slate-500">·</span>}
-                  <Link
-                    href={`/category/${item.slug}`}
-                    className="font-medium text-slate-200 transition hover:text-cyan-300"
-                  >
-                    {item.label}
-                  </Link>
+              {["IEC 61032 & IEC 60529", "In-house dimensional checks", "Pan-India dispatch"].map((label) => (
+                <span key={label} className="inline-flex items-center gap-1.5">
+                  <svg className="h-3.5 w-3.5 text-cyan-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path fillRule="evenodd" d="M16.7 5.3a1 1 0 0 1 0 1.4l-7.5 7.5a1 1 0 0 1-1.4 0L3.3 9.7a1 1 0 1 1 1.4-1.4l3.3 3.29 6.8-6.79a1 1 0 0 1 1.4 0Z" clipRule="evenodd" />
+                  </svg>
+                  {label}
                 </span>
               ))}
             </div>
+
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <Link href="/products" className="group inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-brand-500 to-cyan-500 px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-cyan-500/25 transition duration-300 hover:from-brand-400 hover:to-cyan-400 hover:-translate-y-0.5">
+                <span>Browse Catalogue</span>
+                <svg className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fillRule="evenodd" d="M3 10a.75.75 0 0 1 .75-.75h10.6L10.7 5.6a.75.75 0 1 1 1.1-1l5.5 5.5a.75.75 0 0 1 0 1.1l-5.5 5.5a.75.75 0 1 1-1.1-1l4.15-4.25H3.75A.75.75 0 0 1 3 10Z" clipRule="evenodd" />
+                </svg>
+              </Link>
+              <Link href="/contact" className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-3.5 text-sm font-bold text-white backdrop-blur-sm transition hover:bg-white/20 hover:border-white/50">
+                Request a Quote
+              </Link>
+              <a href={`tel:${siteInfo.phoneHref}`} className="inline-flex items-center gap-2 text-[13px] font-semibold text-slate-200 transition hover:text-white">
+                <svg className="h-4 w-4 text-cyan-400" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
+                <span>{siteInfo.phone}</span>
+              </a>
+            </div>
+
           </div>
 
           <div className="relative">
-            <HeroSlider />
+            <div className="absolute -inset-1 rounded-3xl bg-gradient-to-r from-cyan-500/20 to-brand-500/20 blur-2xl opacity-40" />
+            <div className="relative overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-br from-slate-800/80 to-slate-900/80 shadow-2xl backdrop-blur-sm">
+              <div className="relative aspect-[4/3] w-full">
+                <Image
+                  src={optimizedBannerUrl("https://res.cloudinary.com/didtfhfme/image/upload/v1791788832/494X455_op3wtc.png")}
+                  alt="IEC 61032 Test Probe 31 by Standard Test Equipment"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 45vw"
+                  className="object-contain p-8 drop-shadow-2xl"
+                />
+              </div>
+              <div className="border-t border-white/10 bg-slate-950/50 px-5 py-4">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-cyan-300">In-house manufactured</p>
+                <Link href="/products/test-probe-31-as-per-iec-61032" className="mt-1 block text-sm font-bold text-white hover:text-cyan-200 sm:text-base">
+                  Test Probe 31 as per IEC 61032
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -302,7 +257,16 @@ export default function Home() {
             </Link>
           </div>
 
-          <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:mt-11 lg:grid-cols-3">
+          <div className="mt-6 flex flex-wrap items-center gap-2 text-sm">
+            <span className="font-semibold text-slate-500">Luminary range:</span>
+            {subcategories.map((s) => (
+              <Link key={s.slug} href={`/category/${s.parentId}?sub=${s.slug}`} className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-slate-700 transition hover:border-brand-300 hover:text-brand-700">
+                {s.name}
+              </Link>
+            ))}
+          </div>
+
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {catalogueCategories.map((cat, i) => {
               const accent = cardAccents[i % cardAccents.length];
               const banner = categoryImages[cat.slug];

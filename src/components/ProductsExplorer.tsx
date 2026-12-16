@@ -14,6 +14,9 @@ type SortKey = "default" | "name-asc" | "name-desc" | "price-asc" | "price-desc"
 export function ProductsExplorer() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("all");
+  const [standard, setStandard] = useState("all");
+  const [priceRange, setPriceRange] = useState("all");
+  const [inStock, setInStock] = useState(false);
   const [sort, setSort] = useState<SortKey>("default");
 
   useEffect(() => {
@@ -24,11 +27,48 @@ export function ProductsExplorer() {
     return () => window.clearTimeout(timer);
   }, []);
 
+  const standardOptions = [
+    { value: "all", label: "All Standards" },
+    { value: "IEC 60529", label: "IEC 60529" },
+    { value: "IEC 61032", label: "IEC 61032" },
+    { value: "IEC 61010-1", label: "IEC 61010-1" },
+    { value: "IEC 60068-2-75", label: "IEC 60068-2-75" },
+    { value: "IEC 60601", label: "IEC 60601" },
+  ];
+
+  const productStandard = (p: { standard?: string; specs?: { label: string; value: string }[] }) =>
+    p.standard ?? p.specs?.find((s) => s.label === "Standard")?.value;
+
   const filtered = useMemo(() => {
     let list = category === "all" ? getProductsInCatalogueOrder() : products;
 
     if (category !== "all") {
       list = getProductsByCategory(category);
+    }
+
+    if (standard !== "all") {
+      list = list.filter((p) => {
+        const s = productStandard(p);
+        return Boolean(s && s.toLowerCase().includes(standard.toLowerCase()));
+      });
+    }
+
+    if (inStock) {
+      list = list.filter((p) => !p.priceOnRequest && p.price > 0);
+    }
+
+    if (priceRange !== "all") {
+      if (priceRange === "request") {
+        list = list.filter((p) => p.priceOnRequest);
+      } else {
+        const [low, high] = priceRange.split("-").map(Number);
+        list = list.filter((p) => {
+          if (p.priceOnRequest) return false;
+          const price = p.price;
+          if (priceRange === "100000-max") return price > 100000;
+          return price > low && price <= high;
+        });
+      }
     }
 
     const q = query.trim().toLowerCase();
@@ -48,17 +88,25 @@ export function ProductsExplorer() {
         list = [...list].sort((a, b) => b.name.localeCompare(a.name));
         break;
       case "price-asc":
-        list = [...list].sort((a, b) => a.price - b.price);
+        list = [...list].sort((a, b) => {
+          const pa = a.priceOnRequest ? Infinity : a.price;
+          const pb = b.priceOnRequest ? Infinity : b.price;
+          return pa - pb;
+        });
         break;
       case "price-desc":
-        list = [...list].sort((a, b) => b.price - a.price);
+        list = [...list].sort((a, b) => {
+          const pa = a.priceOnRequest ? 0 : a.price;
+          const pb = b.priceOnRequest ? 0 : b.price;
+          return pb - pa;
+        });
         break;
       default:
         break;
     }
 
     return list;
-  }, [query, category, sort]);
+  }, [query, category, standard, priceRange, inStock, sort]);
 
   const hasFilters = query.trim() !== "" || category !== "all" || sort !== "default";
 
@@ -116,6 +164,57 @@ export function ProductsExplorer() {
                 </option>
               ))}
             </select>
+          </div>
+
+          {/* Standard Selector */}
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+              Standard
+            </label>
+            <select
+              value={standard}
+              onChange={(e) => setStandard(e.target.value)}
+              className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-2.5 text-sm text-slate-800 outline-none transition focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-100"
+            >
+              {standardOptions.map((o) => (
+                <option key={o.value} value={o.value}>
+                  {o.label}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {/* Price Range Selector */}
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+              Price Range
+            </label>
+            <select
+              value={priceRange}
+              onChange={(e) => setPriceRange(e.target.value)}
+              className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-2.5 text-sm text-slate-800 outline-none transition focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-100"
+            >
+              <option value="all">All Prices</option>
+              <option value="0-5000">₹0 – ₹5,000</option>
+              <option value="5000-25000">₹5,001 – ₹25,000</option>
+              <option value="25000-100000">₹25,001 – ₹100,000</option>
+              <option value="100000-max">₹100,001+</option>
+              <option value="request">Price on Request</option>
+            </select>
+          </div>
+
+          {/* In Stock Toggle */}
+          <div className="flex items-center gap-2">
+            <input
+              id="in-stock"
+              type="checkbox"
+              checked={inStock}
+              onChange={(e) => setInStock(e.target.checked)}
+              className="rounded border-slate-200 bg-slate-50 text-brand-600 focus:ring-0 focus:ring-offset-0"
+            />
+            <label htmlFor="in-stock" className="text-xs font-bold uppercase tracking-wider text-slate-700 cursor-pointer">
+              In Stock
+            </label>
           </div>
 
           {/* Sort Selector */}

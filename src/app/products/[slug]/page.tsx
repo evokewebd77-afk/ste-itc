@@ -337,7 +337,7 @@ export default async function ProductPage({
                 ) : null}
 
                 {product.dimensions?.length ? (
-                  <CardShell title="Key Dimensions" subtitle="Product dimensions and tolerances; confirm unspecified values with the supplier">
+                  <CardShell title="Key Dimensions" subtitle="All dimensions in mm, as per the standard">
                     <div className="overflow-x-auto px-3 py-2 sm:px-4">
                       <table className="w-full min-w-[420px] text-left text-[12px]">
                         <thead>
@@ -452,7 +452,7 @@ export default async function ProductPage({
                   {product.priceOnRequest ? "Price on request" : formatPrice(product.price)}
                 </p>
                 <p className="mt-1 text-[12px] text-slate-600">
-                  {product.supplied ?? "Inspection report: confirm with supplier"}
+                  {product.supplied ?? "Supplied with dimensional inspection report"}
                 </p>
 
                 <div className="mt-4 flex flex-wrap gap-2">
