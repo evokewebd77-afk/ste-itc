@@ -20,7 +20,7 @@ import { InfoCard } from "@/components/InfoCard";
 import { JsonLd } from "@/components/JsonLd";
 import { PhotoPending } from "@/components/PhotoPending";
 import { lightboxImageUrl, optimizedImageUrl, productImageAlt } from "@/lib/images";
-import { sharedProbeNote } from "@/lib/probeSpecs";
+import { notMentionedInStandard, probeMaterialNote } from "@/lib/probeSpecs";
 import {
   absoluteImageUrl,
   pageMetadata,
@@ -200,6 +200,10 @@ export default async function ProductPage({
 
   const keyFeatures = product.keyFeatures ?? [];
   const whatItDoes = product.whatItDoes ?? [];
+  const materialNote = probeMaterialNote(product.standard);
+  const hasTestConditions = Boolean(
+    product.testForce || product.usedIn?.length || product.supplied,
+  );
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -376,34 +380,42 @@ export default async function ProductPage({
                   </CardShell>
                 ) : null}
 
-                {product.materials?.length ? (
-                  <CardShell title="Materials & Finish">
-                    <div className="overflow-x-auto px-3 py-2 sm:px-4">
-                      <table className="w-full min-w-[320px] text-left text-[12px]">
-                        <thead>
-                          <tr className="border-b border-slate-200 text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                            <th className="py-2 pr-3">Part</th>
-                            <th className="py-2">Material</th>
-                          </tr>
-                        </thead>
-                        <tbody className="divide-y divide-slate-100">
-                          {product.materials.map((row) => (
-                            <tr key={row.part}>
-                              <td className="py-2.5 pr-3 font-medium text-slate-600">{row.part}</td>
-                              <td className="py-2.5 font-bold text-slate-900">{row.material}</td>
+                <CardShell title="Materials & Finish">
+                  {product.materials?.length ? (
+                    <>
+                      <div className="overflow-x-auto px-3 py-2 sm:px-4">
+                        <table className="w-full min-w-[320px] text-left text-[12px]">
+                          <thead>
+                            <tr className="border-b border-slate-200 text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                              <th className="py-2 pr-3">Part</th>
+                              <th className="py-2">Material</th>
                             </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
-                    <p className="border-t border-slate-100 px-4 py-3 text-[12px] leading-relaxed text-slate-600 sm:px-5">
-                      {sharedProbeNote}
+                          </thead>
+                          <tbody className="divide-y divide-slate-100">
+                            {product.materials.map((row) => (
+                              <tr key={row.part}>
+                                <td className="py-2.5 pr-3 font-medium text-slate-600">{row.part}</td>
+                                <td className="py-2.5 font-bold text-slate-900">{row.material}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                      {materialNote ? (
+                        <p className="border-t border-slate-100 px-4 py-3 text-[12px] leading-relaxed text-slate-600 sm:px-5">
+                          {materialNote}
+                        </p>
+                      ) : null}
+                    </>
+                  ) : (
+                    <p className="px-4 py-4 text-[13px] text-slate-600 sm:px-5">
+                      {notMentionedInStandard}
                     </p>
-                  </CardShell>
-                ) : null}
+                  )}
+                </CardShell>
 
-                {product.testForce || product.usedIn?.length || product.supplied ? (
-                  <InfoCard title="Test Conditions & Supply">
+                <InfoCard title="Test Conditions & Supply">
+                  {hasTestConditions ? (
                     <div className="space-y-3 text-[13px] leading-relaxed text-slate-700">
                       {product.testForce ? (
                         <p>
@@ -430,8 +442,12 @@ export default async function ProductPage({
                         </p>
                       ) : null}
                     </div>
-                  </InfoCard>
-                ) : null}
+                  ) : (
+                    <p className="text-[13px] leading-relaxed text-slate-700">
+                      {notMentionedInStandard}
+                    </p>
+                  )}
+                </InfoCard>
               </>
             ) : null}
 

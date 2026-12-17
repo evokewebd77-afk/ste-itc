@@ -3058,7 +3058,8 @@ export const productImages: Record<string, string> = {
     "https://res.cloudinary.com/didtfhfme/image/upload/v1795668302/unnamed_hxgcib.jpg",
   "wedge-tool-iec-60601-2-52":
     "https://res.cloudinary.com/didtfhfme/image/upload/v1795668352/unnamed_e9rsv6.jpg",
-  "standard-test-lamp-100w-24v": "/standard-test-lamp-100w-24v.png",
+  "standard-test-lamp-100w-24v": "/lamp.webp",
+  "test-hook-fig-7-as-per-iec-60601": "/TEST HOOK.webp",
   "dielectric-strength-tester-as-per-iec-62368":
     "https://res.cloudinary.com/didtfhfme/image/upload/v1795668603/mail.google_eiz3ip.jpg",
   "test-probe-13-short-test-pin-as-per-iec-61032": "/test-probe-13.jpg",

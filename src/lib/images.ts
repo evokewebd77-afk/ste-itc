@@ -47,6 +47,7 @@ const productCardFits: Record<string, string> = {
   "test-probe-2-sphere-12-5-mm-fig-6": "object-contain",
   "conduit-gauge-for-plastic-pipe-iec-61386-23": "object-contain",
   "standard-test-lamp-100w-24v": "object-contain",
+  "test-hook-fig-7-as-per-iec-60601": "object-contain",
   "ip1x-test-probe-a-50-mm-sphere-as-per-iec-60529-and-61032":
     "object-contain",
   "flow-meter-iec-60529": "object-contain",

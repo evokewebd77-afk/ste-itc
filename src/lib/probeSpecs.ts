@@ -23,6 +23,12 @@ export type ProbeSpecFields = {
 export const sharedProbeNote =
   "IEC 61032 clause 7.2: metal surfaces have Ra <= 1.6 um, and parts that touch the test sample have a hardness of at least 50 HRC. Clause 7.1 describes means of measuring force.";
 
+export const notMentionedInStandard = "Not mentioned in standard";
+
+export function probeMaterialNote(standard?: string): string | undefined {
+  return standard?.includes("IEC 61032") ? sharedProbeNote : undefined;
+}
+
 const inspectionReport =
   "Dimensional inspection report (not an accredited calibration certificate)";
 
@@ -33,6 +39,76 @@ const iec61032Use = (figure: string, test: string): ProbeUse => ({
 });
 
 export const probeSpecs: Record<string, ProbeSpecFields> = {
+  "wedge-probe-fig-ee-1-as-per-iec-60950-1": {
+    standard: "IEC 60950-1 / IS 13252 (Part 1)",
+    figure: "Fig. EE.1 & Fig. EE.2",
+    probeCode: "Wedge Probe",
+    definition:
+      "Hinged wedge probe used to check that feed openings in household and home/office document shredders do not allow contact with hazardous moving parts.",
+    dimensions: [
+      { parameter: "Overall length", value: "300 mm", tolerance: "±0.3 mm" },
+      { parameter: "Probe width", value: "50 mm", tolerance: "±0.3 mm" },
+      { parameter: "Tip section lengths", value: "30 / 60 / 100 mm", tolerance: "±0.3 mm" },
+      { parameter: "Thickness at 0 mm from tip", value: "2 mm", tolerance: "±0.13 mm" },
+      { parameter: "Thickness at 12 mm from tip", value: "4 mm", tolerance: "±0.13 mm" },
+      { parameter: "Thickness at 180 mm from tip", value: "24 mm", tolerance: "±0.13 mm" },
+    ],
+    materials: [
+      { part: "Probe and handle", material: notMentionedInStandard },
+    ],
+    testForce:
+      "Not exceeding 45 N for strip-cut shredders and 90 N for cross-cut shredders (clause EE.5); the mass of the wedge probe is included in the applied force.",
+    usedIn: [
+      {
+        standard: "IEC 60950-1",
+        clause: "Annex EE, EE.5",
+        test: "wedge probe access test on document shredder feed openings",
+      },
+      {
+        standard: "IS 13252 (Part 1)",
+        clause: "Annex EE, EE.5",
+        test: "wedge probe access test on document shredder feed openings",
+      },
+    ],
+    supplied: inspectionReport,
+  },
+  "conduit-gauge-for-plastic-pipe-iec-61386-23": {
+    standard: "IEC 61386-23",
+    figure: "Fig. 102",
+    probeCode: "Conduit Gauge",
+    definition:
+      "Gauge for checking the minimum inside diameter of a flexible plastic conduit system after the flexing, impact and resistance to heat tests.",
+    dimensions: [
+      {
+        parameter: "Gauge diameter (D)",
+        value: "80% of declared minimum conduit inside diameter",
+        tolerance: "+0.05 / 0 mm",
+      },
+      { parameter: "Overall length", value: "2D", tolerance: "±0.2 mm" },
+      { parameter: "Central cylindrical section length", value: "0.2D", tolerance: "±0.2 mm" },
+      { parameter: "Tapered section length (each side)", value: "0.9D", tolerance: "±0.2 mm" },
+      { parameter: "Taper angle", value: "15°", tolerance: "±5°" },
+      { parameter: "Permissible wear", value: "0.01 mm", tolerance: "Maximum" },
+    ],
+    materials: [
+      { part: "Gauge", material: "Steel, hardened and polished; edges slightly rounded" },
+    ],
+    testForce:
+      "No applied force: the gauge is passed through the conduit under its own weight and without any initial speed (IEC 61386-23 clauses 10.5.105 and 12.2.4).",
+    usedIn: [
+      {
+        standard: "IEC 61386-23",
+        clause: "10.5.105",
+        test: "gauge check of minimum inside diameter after the flexing test",
+      },
+      {
+        standard: "IEC 61386-23",
+        clause: "12.2.4 / 12.3",
+        test: "gauge check of minimum inside diameter after impact and resistance to heat tests",
+      },
+    ],
+    supplied: inspectionReport,
+  },
   "b22-not-go-gauge-finished-lamps-iec-60061-3": {
     standard: "IEC 60061-3",
     figure: "Applicable gauge sheet",
@@ -203,7 +279,7 @@ export const probeSpecs: Record<string, ProbeSpecFields> = {
       { parameter: "Handle diameter", value: "10 mm", tolerance: "As per standard" },
       { parameter: "Handle length", value: "approximately 100 mm", tolerance: "As per standard" },
     ],
-    materials: [],
+    materials: [{ part: "Probe", material: notMentionedInStandard }],
     testForce: "1 N (IEC 61032 Table 1)",
     usedIn: [
       iec61032Use("Fig. 4", "Test Probe D"),
@@ -415,7 +491,7 @@ export const probeSpecs: Record<string, ProbeSpecFields> = {
       { parameter: "Shaft length", value: "80 mm", tolerance: "+/- 0.2" },
       { parameter: "Overall length", value: "150 mm", tolerance: "+/- 0.2" },
     ],
-    materials: [{ part: "Probe", material: "Material not specified by IEC 61032 Fig. 14" }],
+    materials: [{ part: "Probe", material: notMentionedInStandard }],
     testForce: "50 N (IEC 61032 Table 1)",
     usedIn: [iec61032Use("Fig. 14", "Test Probe 31, food waste disposal grinder access test")],
     supplied: inspectionReport,
@@ -452,7 +528,7 @@ export const probeSpecs: Record<string, ProbeSpecFields> = {
       { parameter: "Conical tip length", value: "21.5 mm", tolerance: "0 / -0.05" },
     ],
     materials: [
-      { part: "Body", material: "Material not specified by IEC 61032 Fig. 16" },
+      { part: "Body", material: notMentionedInStandard },
       { part: "Rod and conical tip", material: "Metal" },
     ],
     testForce: "Without appreciable force",

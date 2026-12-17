@@ -5,7 +5,7 @@ import {
   siteInfo,
   type Product,
 } from "@/lib/data";
-import { sharedProbeNote } from "@/lib/probeSpecs";
+import { notMentionedInStandard, probeMaterialNote } from "@/lib/probeSpecs";
 
 type PdfLine = { text: string; size: number; bold: boolean; gap: number };
 
@@ -200,19 +200,31 @@ export function buildProductDatasheetPdf(
     );
   }
 
-  if (product.materials?.length) {
+  const hasProbeFields = Boolean(
+    product.dimensions?.length || product.materials?.length,
+  );
+
+  if (hasProbeFields) {
     section("Materials and finish");
-    product.materials.forEach((material) => row(material.part, material.material));
-    add(sharedProbeNote, 9, false, 2);
+    if (product.materials?.length) {
+      product.materials.forEach((material) => row(material.part, material.material));
+      const materialNote = probeMaterialNote(product.standard);
+      if (materialNote) add(materialNote, 9, false, 2);
+    } else {
+      add(notMentionedInStandard, 9, false, 2);
+    }
   }
 
-  if (product.testForce || product.usedIn?.length || product.supplied) {
+  if (hasProbeFields) {
     section("Test conditions and supply");
     if (product.testForce) row("Test force", product.testForce);
     product.usedIn?.forEach((use) =>
       row(`${use.standard} ${use.clause}`, use.test),
     );
     if (product.supplied) row("Supplied with", product.supplied);
+    if (!product.testForce && !product.usedIn?.length && !product.supplied) {
+      add(notMentionedInStandard, 9, false, 2);
+    }
   }
 
   if (product.keyFeatures?.length) {
