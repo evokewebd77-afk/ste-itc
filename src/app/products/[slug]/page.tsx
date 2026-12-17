@@ -98,7 +98,7 @@ function CardShell({
 }) {
   return (
     <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-      <div className="border-b border-slate-100 bg-gradient-to-r from-brand-50 via-white to-white px-5 py-4">
+      <div className="border-b border-slate-100 bg-gradient-to-r from-brand-50 via-white to-white px-4 py-3 sm:px-5 sm:py-4">
         <h2 className="text-xs font-extrabold uppercase tracking-[0.12em] text-slate-800">
           {title}
         </h2>
@@ -245,13 +245,13 @@ export default async function ProductPage({
         </div>
       </div>
 
-      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-        <div className="grid gap-8 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-10">
-          <div className="lg:sticky lg:top-24 lg:self-start">
+      <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 sm:py-8 lg:px-8">
+        <div className="grid grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-10">
+          <div className="min-w-0 lg:sticky lg:top-24 lg:self-start">
             <div className="relative rounded-3xl bg-gradient-to-br from-brand-200 via-cyan-100 to-slate-200 p-1 shadow-lg shadow-brand-500/10">
               <div
                 className={`relative flex items-center justify-center overflow-hidden rounded-[1.35rem] border border-white bg-white ${
-                  isIp3xProbeC ? "aspect-[1200/554]" : "aspect-square"
+                  isIp3xProbeC ? "aspect-[1200/554]" : "aspect-[4/3] sm:aspect-square"
                 }`}
               >
                 <div className="absolute inset-0 bg-radial-glow opacity-50" />
@@ -290,8 +290,8 @@ export default async function ProductPage({
             </div>
           </div>
 
-          <div className="flex flex-col gap-5">
-            <div className="relative overflow-hidden rounded-3xl border border-slate-200/80 bg-white/85 p-5 shadow-sm backdrop-blur sm:p-6">
+          <div className="flex min-w-0 flex-col gap-4 sm:gap-5">
+            <div className="relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white/85 p-4 shadow-sm backdrop-blur sm:rounded-3xl sm:p-6">
               <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brand-600 via-cyan-500 to-brand-200" />
               {category ? (
                 <Link
@@ -303,7 +303,7 @@ export default async function ProductPage({
                 </Link>
               ) : null}
 
-              <h1 className="mt-4 text-2xl font-extrabold leading-snug tracking-tight text-slate-900 sm:text-3xl">
+              <h1 className="mt-4 break-words text-xl font-extrabold leading-snug tracking-tight text-slate-900 sm:text-3xl">
                 {product.name}
               </h1>
 
@@ -393,7 +393,7 @@ export default async function ProductPage({
                         </tbody>
                       </table>
                     </div>
-                    <p className="border-t border-slate-100 px-5 py-3 text-[12px] leading-relaxed text-slate-600">
+                    <p className="border-t border-slate-100 px-4 py-3 text-[12px] leading-relaxed text-slate-600 sm:px-5">
                       {sharedProbeNote}
                     </p>
                   </CardShell>
@@ -453,14 +453,14 @@ export default async function ProductPage({
 
             <div className="relative overflow-hidden rounded-3xl border border-brand-200 bg-gradient-to-br from-brand-50 via-sky-50/70 to-white shadow-md shadow-brand-500/10">
               <div className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-cyan-200/50 blur-3xl" />
-              <div className="relative flex items-baseline justify-between gap-3 border-b border-brand-100/80 px-5 py-3">
+              <div className="relative flex items-baseline justify-between gap-3 border-b border-brand-100/80 px-4 py-3 sm:px-5">
                 <p className="text-[11px] font-extrabold uppercase tracking-wider text-brand-700">
                   Catalogue Price
                 </p>
                 <p className="text-[11px] font-medium text-slate-500">Ex. Tax / GST extra</p>
               </div>
-              <div className="relative px-5 py-4">
-                <p className="text-3xl font-extrabold tracking-tight text-brand-800">
+              <div className="relative px-4 py-4 sm:px-5">
+                <p className="text-2xl font-extrabold tracking-tight text-brand-800 sm:text-3xl">
                   {product.priceOnRequest ? "Price on request" : formatPrice(product.price)}
                 </p>
                 <p className="mt-1 text-[12px] text-slate-600">
@@ -500,7 +500,7 @@ export default async function ProductPage({
           </div>
         </div>
 
-        <div className="mt-10 space-y-8">
+        <div className="mt-8 space-y-6 sm:mt-10 sm:space-y-8">
           {whatItDoes.length > 0 ? (
             <InfoCard title="What It Does">
               <div className="space-y-4">
@@ -533,7 +533,7 @@ export default async function ProductPage({
                 {keyFeatures.map((item) => (
                   <div
                     key={item.title}
-                    className="group rounded-2xl border border-slate-200 bg-gradient-to-br from-white to-slate-50/80 p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-md"
+                    className="group rounded-2xl border border-slate-200 bg-gradient-to-br from-white to-slate-50/80 p-4 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-md sm:p-5"
                   >
                     <div className="flex items-start gap-3">
                       <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600 transition-colors group-hover:bg-brand-600 group-hover:text-white">
@@ -559,7 +559,7 @@ export default async function ProductPage({
           </section>
 
           {related.length > 0 ? (
-            <section className="border-t border-slate-200 pt-8">
+            <section className="border-t border-slate-200 pt-6 sm:pt-8">
               <div className="flex items-end justify-between gap-4">
                 <div>
                   <div className="flex items-center gap-2">

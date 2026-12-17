@@ -58,7 +58,7 @@ export function ProductEnquiryForm({ productName }: { productName: string }) {
               name="name"
               type="text"
               placeholder="e.g. Rajesh Kumar"
-              className="mt-1 block w-full rounded-lg border border-slate-200 bg-slate-50/60 px-3 py-2 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-100"
+              className="mt-1 block w-full rounded-lg border border-slate-200 bg-slate-50/60 px-3 py-2 text-base text-slate-900 outline-none sm:text-sm transition placeholder:text-slate-400 focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-100"
             />
           </label>
 
@@ -69,7 +69,7 @@ export function ProductEnquiryForm({ productName }: { productName: string }) {
               name="email"
               type="email"
               placeholder="e.g. rajesh@company.com"
-              className="mt-1 block w-full rounded-lg border border-slate-200 bg-slate-50/60 px-3 py-2 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-100"
+              className="mt-1 block w-full rounded-lg border border-slate-200 bg-slate-50/60 px-3 py-2 text-base text-slate-900 outline-none sm:text-sm transition placeholder:text-slate-400 focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-100"
             />
           </label>
         </div>
@@ -81,7 +81,7 @@ export function ProductEnquiryForm({ productName }: { productName: string }) {
               name="phone"
               type="tel"
               placeholder="e.g. +91 98765 43210"
-              className="mt-1 block w-full rounded-lg border border-slate-200 bg-slate-50/60 px-3 py-2 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-100"
+              className="mt-1 block w-full rounded-lg border border-slate-200 bg-slate-50/60 px-3 py-2 text-base text-slate-900 outline-none sm:text-sm transition placeholder:text-slate-400 focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-100"
             />
           </label>
 
@@ -91,7 +91,7 @@ export function ProductEnquiryForm({ productName }: { productName: string }) {
               name="quantity"
               type="text"
               placeholder="e.g. 2 Units"
-              className="mt-1 block w-full rounded-lg border border-slate-200 bg-slate-50/60 px-3 py-2 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-100"
+              className="mt-1 block w-full rounded-lg border border-slate-200 bg-slate-50/60 px-3 py-2 text-base text-slate-900 outline-none sm:text-sm transition placeholder:text-slate-400 focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-100"
             />
           </label>
         </div>
@@ -103,7 +103,7 @@ export function ProductEnquiryForm({ productName }: { productName: string }) {
             name="message"
             rows={3}
             placeholder="Describe your test specification, IEC standard requirements, or any customisation needed..."
-            className="mt-1 block w-full resize-y rounded-lg border border-slate-200 bg-slate-50/60 px-3 py-2 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-100"
+            className="mt-1 block w-full resize-y rounded-lg border border-slate-200 bg-slate-50/60 px-3 py-2 text-base text-slate-900 outline-none sm:text-sm transition placeholder:text-slate-400 focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-100"
           />
         </label>
 
