@@ -6,6 +6,8 @@ export type ProbeDimension = {
 
 export type ProbeMaterial = { part: string; material: string };
 
+export type ProbeTestCondition = { parameter: string; value: string };
+
 export type ProbeUse = { standard: string; clause: string; test: string };
 
 export type ProbeSpecFields = {
@@ -15,7 +17,8 @@ export type ProbeSpecFields = {
   definition: string;
   dimensions: ProbeDimension[];
   materials: ProbeMaterial[];
-  testForce: string;
+  testConditions?: ProbeTestCondition[];
+  testForce?: string;
   usedIn: ProbeUse[];
   supplied: string;
 };
@@ -39,6 +42,54 @@ const iec61032Use = (figure: string, test: string): ProbeUse => ({
 });
 
 export const probeSpecs: Record<string, ProbeSpecFields> = {
+  "water-jet-nozzle-ipx5-x6-fig-6": {
+    standard: "IEC 60529, Clauses 14.2.5 and 14.2.6, Figure 6",
+    figure: "Fig. 6",
+    probeCode: "Water Jet Nozzle",
+    definition:
+      "Water jet nozzle built to Figure 6 of IEC 60529 for IPX5 and IPX6 jet tests, supplied with interchangeable IPX5 and IPX6 tips.",
+    dimensions: [
+      { parameter: "Internal chamber diameter", value: "23 mm", tolerance: "As per standard" },
+      { parameter: "Inlet bore diameter", value: "16 mm", tolerance: "As per standard" },
+      { parameter: "Outlet bore section length", value: "8 mm", tolerance: "As per standard" },
+      { parameter: "Internal chamber length", value: "20 mm", tolerance: "As per standard" },
+      { parameter: "Tapered transition length", value: "13 mm", tolerance: "As per standard" },
+      { parameter: "Outlet flare length", value: "4 mm", tolerance: "As per standard" },
+      { parameter: "Outlet flare angle", value: "60°", tolerance: "As per standard" },
+      { parameter: "Inlet transition length", value: "5 mm", tolerance: "As per standard" },
+    ],
+    materials: [
+      { part: "Nozzle material", material: "Stainless steel" },
+      { part: "Surface finish", material: "Smooth, precision-machined finish" },
+      { part: "Internal finish", material: "Smooth, burr-free water passage" },
+      { part: "Corrosion resistance", material: "Corrosion-resistant construction" },
+      { part: "Nozzle configuration", material: "Interchangeable IPX5 and IPX6 tips" },
+    ],
+    testConditions: [
+      { parameter: "IPX5 water flow rate", value: "12.5 L/min ± 5%" },
+      { parameter: "IPX6 water flow rate", value: "100 L/min ± 5%" },
+      { parameter: "Testing distance", value: "2.5–3 m" },
+      { parameter: "Test duration", value: "1 min/m², minimum 3 minutes" },
+      { parameter: "Water pressure", value: "Adjustable to achieve required flow rate" },
+      { parameter: "IPX5 jet core diameter", value: "Approx. 40 mm at 2.5 m" },
+      { parameter: "IPX6 jet core diameter", value: "Approx. 120 mm at 2.5 m" },
+      { parameter: "Water supply", value: "Fresh water" },
+      { parameter: "Testing direction", value: "All practicable directions" },
+    ],
+    usedIn: [
+      {
+        standard: "IEC 60529",
+        clause: "14.2.5",
+        test: "IPX5 water jet test with 6.3 mm nozzle",
+      },
+      {
+        standard: "IEC 60529",
+        clause: "14.2.6",
+        test: "IPX6 water jet test with 12.5 mm nozzle",
+      },
+    ],
+    supplied: inspectionReport,
+  },
   "wedge-probe-fig-ee-1-as-per-iec-60950-1": {
     standard: "IEC 60950-1 / IS 13252 (Part 1)",
     figure: "Fig. EE.1 & Fig. EE.2",

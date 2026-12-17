@@ -217,12 +217,20 @@ export function buildProductDatasheetPdf(
 
   if (hasProbeFields) {
     section("Test conditions and supply");
+    product.testConditions?.forEach((condition) =>
+      row(condition.parameter, condition.value),
+    );
     if (product.testForce) row("Test force", product.testForce);
     product.usedIn?.forEach((use) =>
       row(`${use.standard} ${use.clause}`, use.test),
     );
     if (product.supplied) row("Supplied with", product.supplied);
-    if (!product.testForce && !product.usedIn?.length && !product.supplied) {
+    if (
+      !product.testForce &&
+      !product.testConditions?.length &&
+      !product.usedIn?.length &&
+      !product.supplied
+    ) {
       add(notMentionedInStandard, 9, false, 2);
     }
   }

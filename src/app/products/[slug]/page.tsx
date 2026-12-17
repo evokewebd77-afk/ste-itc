@@ -128,10 +128,6 @@ function summarySpecs(product: Product): { label: string; value: string }[] {
     }
   };
 
-  for (const material of product.materials ?? []) {
-    addRow(`Material: ${material.part}`, material.material);
-  }
-
   if (product.standard && !rows.some((row) => /standard/i.test(row.label))) {
     addRow("Standard", product.standard);
   }
@@ -202,7 +198,10 @@ export default async function ProductPage({
   const whatItDoes = product.whatItDoes ?? [];
   const materialNote = probeMaterialNote(product.standard);
   const hasTestConditions = Boolean(
-    product.testForce || product.usedIn?.length || product.supplied,
+    product.testForce ||
+      product.testConditions?.length ||
+      product.usedIn?.length ||
+      product.supplied,
   );
 
   const jsonLd = {
@@ -417,6 +416,26 @@ export default async function ProductPage({
                 <InfoCard title="Test Conditions & Supply">
                   {hasTestConditions ? (
                     <div className="space-y-3 text-[13px] leading-relaxed text-slate-700">
+                      {product.testConditions?.length ? (
+                        <div className="overflow-x-auto">
+                          <table className="w-full min-w-[320px] text-left text-[12px]">
+                            <thead>
+                              <tr className="border-b border-slate-200 text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                                <th className="py-2 pr-3">Parameter</th>
+                                <th className="py-2">Specification</th>
+                              </tr>
+                            </thead>
+                            <tbody className="divide-y divide-slate-100">
+                              {product.testConditions.map((row) => (
+                                <tr key={row.parameter}>
+                                  <td className="py-2.5 pr-3 font-medium text-slate-600">{row.parameter}</td>
+                                  <td className="py-2.5 font-bold text-slate-900">{row.value}</td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      ) : null}
                       {product.testForce ? (
                         <p>
                           <span className="font-bold text-slate-900">Test force: </span>

@@ -24,6 +24,7 @@ export type ProductSpecFields = {
   definition?: string;
   dimensions?: { parameter: string; value: string; tolerance: string }[];
   materials?: { part: string; material: string }[];
+  testConditions?: { parameter: string; value: string }[];
   testForce?: string;
   usedIn?: { standard: string; clause: string; test: string }[];
   supplied?: string;
@@ -1828,11 +1829,11 @@ const baseProducts: Product[] = [
     price: 135000,
     categorySlug: "ip-test-apparatus",
     description:
-      "Stainless steel turn table for laboratory IP testing with 15 kg load capacity, suitable for all IP degree tests.",
+      "Stainless steel turn table for laboratory IP testing with 30 kg load capacity, suitable for all IP degree tests.",
     specs: [
       { label: "Material", value: "Stainless steel" },
       { label: "Application", value: "IP testing" },
-      { label: "Load capacity", value: "15 kg" },
+      { label: "Load capacity", value: "30 kg" },
       { label: "Table diameter", value: "On request" },
       { label: "Rotation speed", value: "On request" },
     ],
@@ -1859,8 +1860,8 @@ const baseProducts: Product[] = [
         text: "Turns the enclosure under test so water sprays, drips and dust jets reach every face without the operator repositioning the sample by hand.",
       },
       {
-        title: "15 kg Load Capacity",
-        text: "Stainless steel table rated to 15 kg, covering the majority of enclosures, luminaires and consumer electronics tested for IP degrees.",
+        title: "30 kg Load Capacity",
+        text: "Stainless steel table rated to 30 kg, covering the majority of enclosures, luminaires and consumer electronics tested for IP degrees.",
       },
       {
         title: "Suitable for All IP Degrees",
@@ -2058,11 +2059,8 @@ const baseProducts: Product[] = [
     description:
       "Water jet nozzle built to Figure 6 of IEC 60529 for IPX5 and IPX6 jet tests. The nozzle delivers the specified jet stream at the standard distance and flow rate to verify that water projected against the enclosure does not cause harmful ingress.",
     specs: [
-      { label: "Standard", value: "IEC 60529 Fig. 6, cl. 14.2.5 and 14.2.6" },
+      { label: "Standard", value: "IEC 60529, Clauses 14.2.5 and 14.2.6, Figure 6" },
       { label: "Tests", value: "IPX5 and IPX6" },
-      { label: "IPX5 flow", value: "12.5 L/min through 6.3 mm nozzle" },
-      { label: "IPX6 flow", value: "100 L/min through 12.5 mm nozzle" },
-      { label: "Nozzle-to-sample distance", value: "2.5 to 3 m" },
       { label: "Flow meter", value: "Optional accessory; available separately" },
     ],
     dimensions: [
