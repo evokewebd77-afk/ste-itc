@@ -339,6 +339,12 @@ export default async function ProductPage({
                         Probe {product.probeCode}
                       </span>
                     </div>
+                    {product.testForce ? (
+                      <p className="mt-3 text-[13px] leading-relaxed text-slate-700">
+                        <span className="font-bold text-slate-900">Test force: </span>
+                        {product.testForce}
+                      </p>
+                    ) : null}
                   </InfoCard>
                 ) : null}
 

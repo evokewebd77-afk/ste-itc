@@ -674,7 +674,7 @@ const baseProducts: Product[] = [
     price: 18000,
     categorySlug: "test-probes-and-test-pins",
     description:
-      "The IP2X Test Finger (Test Probe B) is the articulated test finger specified in IEC 60529 and IEC 61032 for the second IP digit, built from stainless steel or brass with two joints that mirror a human finger, a contact indicator and a white insulating handle. Applied with the contact force specified by the standard, it is worked into openings, gaps and around guards to prove that no finger can reach live parts, making it a key instrument for IP and access-safety certification.",
+      "The IP2X Test Finger (Test Probe B) is the articulated test finger specified in IEC 60529 and IEC 61032 for the second IP digit, built from stainless steel or brass with two joints that mirror a human finger, a contact indicator and a white insulating handle. Applied with the 10 N test force specified in IEC 61032 Table 1, it is worked into openings, gaps and around guards to prove that no finger can reach live parts, making it a key instrument for IP and access-safety certification.",
     specs: [
       { label: "Standard", value: "IEC 60529 and IEC 61032" },
       { label: "Probe Number", value: "Test Finger Probe B (IP2X)" },
@@ -691,7 +691,7 @@ const baseProducts: Product[] = [
       },
       {
         title: "Force Control",
-        text: "Applied with the standard's specified contact force so the jointed finger behaves consistently and results are reproducible.",
+        text: "Applied with the 10 N test force specified in IEC 61032 Table 1 so the jointed finger behaves consistently and results are reproducible.",
       },
     ],
     whatItDoes: [
@@ -3046,7 +3046,7 @@ export const getProductCode = (product: Product): string =>
 export const productImages: Record<string, string> = {
   "test-probe-b-test-finger-fig-2-with-measuring-unit": "/image.png",
   "test-probe-1-sphere-50mm-fig-5": "/test probe1.webp.jpg",
-  "test-probe-2-sphere-12-5-mm-fig-6": "/probe2.webp.jpg",
+  "test-probe-2-sphere-12-5-mm-fig-6": "/ball.webp",
   "cone-tool-iec-60601-2-52": "/conetool.webp",
   "test-probe-18-small-finger-probe-dia-8-6mm": "/test.webp",
   "test-probe-19-small-finger-probe-dia-5-6mm": "/Test Prob 19.webp",

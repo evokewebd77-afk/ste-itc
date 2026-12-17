@@ -176,6 +176,7 @@ export function buildProductDatasheetPdf(
     row("Standard", product.standard ?? "Not stated");
     row("Figure", product.figure ?? "Not stated");
     row("Probe code", product.probeCode ?? "Not stated");
+    if (product.testForce) row("Test force", product.testForce);
     add(product.definition, 10, false, 2);
   }
 
