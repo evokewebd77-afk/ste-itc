@@ -2058,7 +2058,6 @@ const baseProducts: Product[] = [
     description:
       "Water jet nozzle built to Figure 6 of IEC 60529 for IPX5 and IPX6 jet tests. The nozzle delivers the specified jet stream at the standard distance and flow rate to verify that water projected against the enclosure does not cause harmful ingress.",
     specs: [
-      { label: "HSN", value: "8424" },
       { label: "Standard", value: "IEC 60529 Fig. 6, cl. 14.2.5 and 14.2.6" },
       { label: "Tests", value: "IPX5 and IPX6" },
       { label: "IPX5 flow", value: "12.5 L/min through 6.3 mm nozzle" },
@@ -2099,7 +2098,6 @@ const baseProducts: Product[] = [
     description:
       "Electronic turbine flow meter for measuring water delivery during IEC 60529 IPX5/IPX6 water-jet tests. It is an optional accessory for the Water Jet Nozzle IPX5/IPX6 set and can also be quoted and sold individually when required.",
     specs: [
-      { label: "HSN", value: "9026" },
       { label: "Standard", value: "IEC 60529 IPX5/IPX6 water-jet tests" },
       { label: "Meter type", value: "Electronic turbine, digital display" },
       { label: "IPX5 test flow reference", value: "12.5 L/min" },
@@ -2161,7 +2159,6 @@ const baseProducts: Product[] = [
     description:
       "Standard dust powder for sand and dust testing as per IEC 60068-2-68, supplied per kilogram. Used to charge dust test chambers for IP5X/IP6X and related ingress tests.",
     specs: [
-      { label: "HSN", value: "2526 2000" },
       { label: "Standard", value: "IEC 60068-2-68" },
       { label: "Grade", value: "sieved talc dust for ingress testing" },
       { label: "Sieve", value: "75 um" },
@@ -2208,7 +2205,6 @@ const baseProducts: Product[] = [
     description:
       "Spray nozzle for IPX3 and IPX4 water spray testing as per IEC 60529, producing the specified spray pattern for enclosure ingress verification.",
     specs: [
-      { label: "HSN", value: "8424" },
       { label: "Standard", value: "IEC 60529 Fig. 5" },
       { label: "Tests", value: "IPX3 and IPX4" },
       { label: "Flow rate", value: "10 L/min" },
@@ -2301,7 +2297,6 @@ const baseProducts: Product[] = [
     description:
       "Test Probe B (test finger) of Figure 2 of IEC 61032 supplied with a measuring unit. The jointed finger verifies protection against access to hazardous parts, while the measuring unit allows the applied force and access condition to be assessed during the test.",
     specs: [
-      { label: "HSN", value: "8543" },
       { label: "Standard", value: "IEC 61032 Fig. 2" },
       { label: "Probe Number", value: "Test Probe B" },
       { label: "Accessory", value: "Measuring unit" },
@@ -2411,7 +2406,6 @@ const baseProducts: Product[] = [
     description:
       "Test Hook built to Figure 7 of IEC 60601-1, with an overall length of 180 mm, width of 8 mm and thickness of 1 mm. It is used to check whether an opening or guard permits a rigid hook-shaped object to reach or withdraw hazardous parts.",
     specs: [
-      { label: "HSN", value: "9030" },
       { label: "Standard", value: "IEC 60601-1, Fig. 7" },
       { label: "Shape", value: "Rigid hook-shaped test probe" },
     ],
@@ -2560,7 +2554,6 @@ const baseProducts: Product[] = [
     description:
       "B22 not-go gauge for checking the maximum dimensions of B22d caps on finished lamps as specified in IEC 60061-3. The gauge is used to verify that the completed lamp cap does not exceed the applicable limit dimensions.",
     specs: [
-      { label: "HSN", value: "9030" },
       { label: "Standard", value: "IEC 60061-3" },
       { label: "Lamp Cap", value: "B22d" },
       { label: "Gauge Type", value: "Not-Go Gauge" },
@@ -2974,7 +2967,6 @@ const baseProducts: Product[] = [
     description:
       "Standard test lamp source, 100 W / 24 V, for photometric and spectroradiometric calibration and luminaire testing as per LM-79 and related standards.",
     specs: [
-      { label: "HSN", value: "8539" },
       { label: "Power", value: "100 W" },
       { label: "Voltage", value: "24 V" },
       { label: "Application", value: "Standard test lamp source" },

@@ -33,6 +33,8 @@ type Params = { slug: string };
 
 const excludedSpecLabels = new Set([
   "Brand",
+  "HSN",
+  "HSN Code",
   "Packaging Type",
   "Pack Type",
   "Minimum Order Quantity",
@@ -114,6 +116,7 @@ function summarySpecs(product: Product): { label: string; value: string }[] {
     .filter(
       (spec) =>
         !excludedSpecLabels.has(spec.label) &&
+        !/\bhsn(?:\s*code)?\b/i.test(spec.label) &&
         !/\bdimensions?\b/i.test(spec.label),
     )
     .slice(0, 4);

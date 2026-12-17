@@ -181,7 +181,9 @@ export function buildProductDatasheetPdf(
   }
 
   const summarySpecs = (product.specs ?? []).filter(
-    (spec) => !["Brand", "Packaging Type", "Pack Type", "I Deal In"].includes(spec.label),
+    (spec) =>
+      !["Brand", "Packaging Type", "Pack Type", "I Deal In", "HSN", "HSN Code"].includes(spec.label) &&
+      !/\bhsn(?:\s*code)?\b/i.test(spec.label),
   );
   if (summarySpecs.length > 0) {
     section("Specifications");
