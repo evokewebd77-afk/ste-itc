@@ -1964,14 +1964,47 @@ const baseProducts: Product[] = [
     categorySlug: "laboratory-test-apparatus",
     description:
       "Dielectric strength test fixture made by Standard Test Equipment for electric strength tests referenced by IEC 62368-1. It holds the specimen under a 5 mm metal pole electrode loaded by a 100 g weight, for test voltages up to 12 kV (below 2000 m altitude), and is used together with a high-voltage tester. Share your test clause and we will confirm suitability.",
+    standard: "IEC 62368-1:2023, Clause 5.4.9, Figure 29",
     specs: [
-      { label: "Standard", value: "IEC 62368-1" },
       { label: "Application", value: "Laboratory dielectric strength testing" },
       { label: "Electrode diameter", value: "5 +/- 0.1 mm" },
-      { label: "Electrode weight", value: "100 +/- 2 g" },
       { label: "Measurement range", value: "20 mm" },
       { label: "Maximum test voltage", value: "up to 12 kV below 2000 m altitude" },
       { label: "Creepage distance", value: "> 35 mm" },
+    ],
+    materials: [
+      { part: "Electrode material", material: "Stainless steel" },
+      { part: "Supporting frame", material: "Rigid metallic construction" },
+      { part: "Base material", material: "Electrical-grade insulating material" },
+      {
+        part: "Electrode surface finish",
+        material: "Smooth, polished and burr-free",
+      },
+      { part: "Electrode edge radius", material: "0.5 mm" },
+      { part: "Electrode movement", material: "Vertically movable upper electrode" },
+    ],
+    testConditions: [
+      { parameter: "Upper metal pin mass", value: "100 ± 5 g" },
+      {
+        parameter: "Test voltage",
+        value:
+          "According to insulation type and applicable voltage requirements of IEC 62368-1",
+      },
+      {
+        parameter: "Test voltage frequency",
+        value: "50/60 Hz AC or DC test voltage",
+      },
+      { parameter: "Type test duration", value: "60 seconds" },
+      {
+        parameter: "Routine test duration",
+        value: "1–4 seconds, where required",
+      },
+      { parameter: "Acceptance criterion", value: "No insulation breakdown" },
+      {
+        parameter: "Scope of supply",
+        value:
+          "Test fixture with electrodes, insulating base and voltage connection terminals",
+      },
     ],
     dimensions: [
       {
