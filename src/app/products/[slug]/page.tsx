@@ -135,12 +135,15 @@ function summarySpecs(product: Product): { label: string; value: string }[] {
   if (product.testForce) addRow("Test force", product.testForce);
   if (product.supplied) addRow("Supply", product.supplied);
 
-  for (const feature of product.keyFeatures ?? []) {
-    addRow(feature.title, feature.text);
-  }
+  const hasDetailedSections = Boolean(product.dimensions?.length || product.materials?.length);
+  if (!hasDetailedSections) {
+    for (const feature of product.keyFeatures ?? []) {
+      addRow(feature.title, feature.text);
+    }
 
-  for (const detail of product.whatItDoes ?? []) {
-    addRow(detail.title, detail.text);
+    for (const detail of product.whatItDoes ?? []) {
+      addRow(detail.title, detail.text);
+    }
   }
 
   return rows;

@@ -1825,17 +1825,39 @@ const baseProducts: Product[] = [
   },
   {
     slug: "turn-table-for-ip-testing-for-laboratory",
-    name: "Turn Table for IP Testing, For Laboratory",
+    name: "Turntable for IP Testing as per IEC 60529",
     price: 135000,
     categorySlug: "ip-test-apparatus",
     description:
       "Stainless steel turn table for laboratory IP testing with 30 kg load capacity, suitable for all IP degree tests.",
+    standard: "IEC 60529",
     specs: [
-      { label: "Material", value: "Stainless steel" },
-      { label: "Application", value: "IP testing" },
       { label: "Load capacity", value: "30 kg" },
       { label: "Table diameter", value: "On request" },
-      { label: "Rotation speed", value: "On request" },
+    ],
+    materials: [
+      { part: "Platform material", material: "Stainless steel" },
+      {
+        part: "Supporting frame",
+        material: "Stainless steel or powder-coated mild steel",
+      },
+      { part: "Surface finish", material: "Smooth, corrosion-resistant finish" },
+      { part: "Drive mechanism", material: "Motorized rotary mechanism" },
+      { part: "Construction", material: "Suitable for wet testing environments" },
+    ],
+    testConditions: [
+      { parameter: "IPX1 rotational speed", value: "1 RPM" },
+      {
+        parameter: "IPX9 rotational speed",
+        value: "5 ± 1 RPM (small enclosures)",
+      },
+      { parameter: "IPX1 specimen eccentricity", value: "Approx. 100 mm" },
+      {
+        parameter: "IPX5/IPX6 rotational speed",
+        value: "Not specified by IEC 60529",
+      },
+      { parameter: "Rotation", value: "Continuous 360° rotation" },
+      { parameter: "Power supply", value: "As per motor specifications" },
     ],
     dimensions: [
       {
