@@ -161,7 +161,7 @@ const imageAltOverrides: Record<string, string> = {
   "4-mm-x-100-mm-test-pin-iec-61010-1-cl-6-2-3":
     "IEC 61010-1 test pin with a 4 mm diameter and 100 mm length",
   "flow-meter-iec-60529":
-    "Electronic turbine flow meter with a digital display and threaded inline connections",
+    "Electronic flow meter with a digital display and threaded inline connections",
   "ip-x3-x4-spray-nozzle-iec-60529":
     "IP X3/X4 spray nozzle for IEC 60529 water spray testing",
   "ball-pressure-test-apparatus":

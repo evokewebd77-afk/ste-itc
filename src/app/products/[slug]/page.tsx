@@ -81,7 +81,7 @@ function SpecRows({ rows }: { rows: { label: string; value: string }[] }) {
           key={row.label}
           className="grid grid-cols-[1fr_1.5fr] gap-3 rounded-lg px-2 py-3 text-[13px] transition-colors even:bg-slate-50/70 hover:bg-brand-50/70 sm:px-3"
         >
-          <dt className="font-medium text-slate-500">{row.label}</dt>
+          <dt className="font-medium text-slate-900">{row.label}</dt>
           <dd className="break-words font-semibold text-slate-900">{row.value}</dd>
         </div>
       ))}
@@ -101,7 +101,7 @@ function CardShell({
   return (
     <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
       <div className="border-b border-slate-100 bg-gradient-to-r from-brand-50 via-white to-white px-4 py-3 sm:px-5 sm:py-4">
-        <h2 className="text-xs font-extrabold uppercase tracking-[0.12em] text-slate-800">
+        <h2 className="text-xs font-extrabold uppercase tracking-[0.12em] text-brand-800">
           {title}
         </h2>
         {subtitle ? <p className="mt-0.5 text-[11px] text-slate-500">{subtitle}</p> : null}
@@ -132,7 +132,6 @@ function summarySpecs(product: Product): { label: string; value: string }[] {
     addRow("Standard", product.standard);
   }
   if (product.figure) addRow("Figure", product.figure);
-  if (product.testForce) addRow("Test force", product.testForce);
   if (product.supplied) addRow("Supply", product.supplied);
 
   const hasDetailedSections = Boolean(product.dimensions?.length || product.materials?.length);
@@ -348,12 +347,6 @@ export default async function ProductPage({
                         Probe {product.probeCode}
                       </span>
                     </div>
-                    {product.testForce ? (
-                      <p className="mt-3 text-[13px] leading-relaxed text-slate-700">
-                        <span className="font-bold text-slate-900">Test force: </span>
-                        {product.testForce}
-                      </p>
-                    ) : null}
                   </InfoCard>
                 ) : null}
 
@@ -371,7 +364,7 @@ export default async function ProductPage({
                         <tbody className="divide-y divide-slate-100">
                           {product.dimensions.map((row) => (
                             <tr key={row.parameter} className="align-top">
-                              <td className="py-2.5 pr-3 font-medium text-slate-600">{row.parameter}</td>
+                              <td className="py-2.5 pr-3 font-medium text-slate-900">{row.parameter}</td>
                               <td className="py-2.5 pr-3 font-bold text-slate-900">{row.value}</td>
                               <td className="py-2.5 text-slate-600">{row.tolerance}</td>
                             </tr>
@@ -396,7 +389,7 @@ export default async function ProductPage({
                           <tbody className="divide-y divide-slate-100">
                             {product.materials.map((row) => (
                               <tr key={row.part}>
-                                <td className="py-2.5 pr-3 font-medium text-slate-600">{row.part}</td>
+                                <td className="py-2.5 pr-3 font-medium text-slate-900">{row.part}</td>
                                 <td className="py-2.5 font-bold text-slate-900">{row.material}</td>
                               </tr>
                             ))}
@@ -431,7 +424,7 @@ export default async function ProductPage({
                             <tbody className="divide-y divide-slate-100">
                               {product.testConditions.map((row) => (
                                 <tr key={row.parameter}>
-                                  <td className="py-2.5 pr-3 font-medium text-slate-600">{row.parameter}</td>
+                                  <td className="py-2.5 pr-3 font-medium text-slate-900">{row.parameter}</td>
                                   <td className="py-2.5 font-bold text-slate-900">{row.value}</td>
                                 </tr>
                               ))}
@@ -447,7 +440,7 @@ export default async function ProductPage({
                       ) : null}
                       {product.usedIn?.length ? (
                         <div>
-                          <p className="font-bold text-slate-900">Used in:</p>
+                          <p className="font-bold text-slate-900">Used as:</p>
                           <ul className="mt-1 space-y-1">
                             {product.usedIn.map((use) => (
                               <li key={`${use.standard}-${use.clause}`}>

@@ -52,6 +52,18 @@ const priceOnRequestSlugs = new Set([
   "spindle-of-50mm-radius-and-u-block-for-25mm",
 ]);
 
+const hiddenProductSlugs = new Set([
+  "rain-test-chamber-ip-x1-x2-as-per-iec-60529",
+  "salt-spray-test-chamber",
+  "spillage-tester-as-per-iec-60335-1",
+  "gl-spectis-1-0",
+  "gl-spectis-8-0-spectroradiometer",
+  "spindle-of-50mm-radius-and-u-block-for-25mm",
+  "weld-bend-jig",
+  "black-mounting-tape",
+  "black-mu-ferro-sd-shielding-foil",
+]);
+
 const categoryCodePrefixes: Record<string, string> = {
   "test-probes-and-test-pins": "TP",
   "emi-shielding-material": "EMI",
@@ -262,7 +274,7 @@ const baseProducts: Product[] = [
     description:
       "Test Probe 13 is the short conical test pin of Figure 9 of IEC 61032: the pin tapers from 4 mm at the guard to 3 mm at the tip over a 15 mm length. It is used to verify protection against access to hazardous live parts in class 0 and class II equipment (see IEC 60536), and is supplied with an insulated handle and a 25 mm stop guard.",
     specs: [
-      { label: "Standard", value: "IEC 61032 (Fig. 9)" },
+      { label: "Standard", value: "IEC 61032" },
       { label: "Probe Number", value: "13" },
       { label: "Type", value: "Short conical test pin" },
     ],
@@ -375,7 +387,7 @@ const baseProducts: Product[] = [
     description:
       "Test Probe 11 is the rigid unjointed test finger of IEC 61032 Figure 7, 12 mm in diameter and 80 mm long with a 50 mm baffle. IEC 61032 Table 1 specifies 50 N; IEC 61010-1 clause 6.2.2 uses the rigid test finger at 10 N. It verifies protection against access to hazardous parts and checks the mechanical strength of enclosure openings and internal barriers.",
     specs: [
-      { label: "Standard", value: "IEC 61032 (Fig. 7)" },
+      { label: "Standard", value: "IEC 61032" },
       { label: "Probe Number", value: "11" },
       { label: "Type", value: "Unjointed test finger" },
     ],
@@ -413,7 +425,7 @@ const baseProducts: Product[] = [
     description:
       "Test Probe 12 is the long test pin of IEC 61032 Figure 8 — a 4 mm diameter cylindrical pin, 50 mm long, with a 25 mm stop baffle. It is intended for equipment, verifying that hazardous live or mechanical parts cannot be touched accidentally by a tool such as a screwdriver or similar pointed object in normal use. The pin is supplied with an insulated handle and dimensional inspection report.",
     specs: [
-      { label: "Standard", value: "IEC 61032 (Fig. 8)" },
+      { label: "Standard", value: "IEC 61032" },
       { label: "Probe Number", value: "12" },
       { label: "Type", value: "Long test pin" },
     ],
@@ -451,7 +463,7 @@ const baseProducts: Product[] = [
     description:
       "Test Probe 14 is the test bar of IEC 61032 Figure 10, 3 mm wide, 1 mm thick and 80 mm long, applied with a 20 N force. It is intended to verify protection against access to hazardous live parts of socket-outlets through shutters, and is supplied with an insulated handle and depth stop.",
     specs: [
-      { label: "Standard", value: "IEC 61032 (Fig. 10)" },
+      { label: "Standard", value: "IEC 61032" },
       { label: "Probe Number", value: "14" },
       { label: "Type", value: "Test bar" },
     ],
@@ -488,7 +500,7 @@ const baseProducts: Product[] = [
     description:
       "Test Probe 17 is the single 0.5 mm diameter test wire of IEC 61032 Figure 11, mounted in an insulated handle. It is intended to verify protection against access to hazardous live parts of electrical toys, where a fine wire rather than a rigid finger is the access hazard.",
     specs: [
-      { label: "Standard", value: "IEC 61032 (Fig. 11)" },
+      { label: "Standard", value: "IEC 61032" },
       { label: "Probe Number", value: "17" },
     ],
     keyFeatures: [
@@ -524,7 +536,7 @@ const baseProducts: Product[] = [
     description:
       "Test Probe 31 is the truncated-cone access probe in Figure 14 of IEC 61032: a cone tapering from Ø110 mm to Ø60 mm on a Ø25 mm × 80 mm rod, 150 mm overall. IEC 61032 Table 1 specifies a 50 N test force. The probe checks protection against access to the grinding system of food waste disposal units; IEC 61032 does not specify the probe material.",
     specs: [
-      { label: "Standard", value: "IEC 61032 (Fig. 14)" },
+      { label: "Standard", value: "IEC 61032" },
       { label: "Probe Number", value: "31" },
       { label: "IEC 61032 Figure 14 Material", value: "Not specified" },
       { label: "Probe Dimension Tolerance", value: "+/- 0.2 mm (Figure 14 dimensions)" },
@@ -566,7 +578,7 @@ const baseProducts: Product[] = [
     description:
       "Test Probe 32 is the Ø25 mm rod shown in Figure 15 of IEC 61032, used to verify that fan guards prevent access to hazardous moving parts. IEC 61032 does not define the rod length or a handle; any handle supplied is a Standard Test Equipment addition.",
     specs: [
-      { label: "Standard", value: "IEC 61032 (Fig. 15)" },
+      { label: "Standard", value: "IEC 61032" },
       { label: "Probe Number", value: "32" },
       { label: "Handle", value: "STE addition; not specified by IEC 61032" },
     ],
@@ -603,7 +615,7 @@ const baseProducts: Product[] = [
     description:
       "Test Probe 41 is the Ø30 mm probe shown in Figure 16 of IEC 61032, in the group for protection against access to hazardous hot or glowing parts. It is applied without appreciable force to verify protection against access to glowing heating elements.",
     specs: [
-      { label: "Standard", value: "IEC 61032 (Fig. 16)" },
+      { label: "Standard", value: "IEC 61032" },
       { label: "Probe Number", value: "41" },
       { label: "Type", value: "Probe Ø30 mm" },
     ],
@@ -640,7 +652,7 @@ const baseProducts: Product[] = [
     description:
       "Test Probe 43 is the test bar shown in Figure 17 of IEC 61032, used to verify protection of fixed and portable visibly glowing radiant heaters. It is supplied with an insulated handle and boxed for safe storage.",
     specs: [
-      { label: "Standard", value: "IEC 61032 (Fig. 17)" },
+      { label: "Standard", value: "IEC 61032" },
       { label: "Probe Number", value: "43" },
       { label: "Type", value: "Test bar" },
     ],
@@ -1581,6 +1593,27 @@ const baseProducts: Product[] = [
         tolerance: "As per standard",
       },
     ],
+    materials: [
+      {
+        part: "Striking element (hammer head, shaft and cocking knob)",
+        material: "Polyamide, 85 to 100 HRR (ISO 2039-2)",
+      },
+      {
+        part: "Body",
+        material: "Rigid housing with striking-element guide and release mechanism",
+      },
+    ],
+    testConditions: [
+      { parameter: "Impact energy tolerance", value: "±10% (Table 1)" },
+      { parameter: "Striking element mass", value: "250 g (200 g historic) (cl. 6.1)" },
+      { parameter: "Number of impacts", value: "3 per location unless otherwise specified" },
+      { parameter: "Release force", value: "Not exceeding 10 N" },
+      { parameter: "Energy release point", value: "Approximately 1 mm before the impact plane" },
+      { parameter: "Free travel after impact plane", value: "8 mm to 12 mm" },
+      { parameter: "Mounting", value: "Rigid plane support; displacement not exceeding 0.1 mm when struck" },
+      { parameter: "Impact direction", value: "Perpendicular to the tested surface unless otherwise specified" },
+      { parameter: "Gravity correction", value: "ΔE = 10 × m × d × sin α when used other than horizontally" },
+    ],
     keyFeatures: [
       {
         title: "Graded Impact Energies",
@@ -1634,6 +1667,27 @@ const baseProducts: Product[] = [
         value: "10 mm",
         tolerance: "As per standard",
       },
+    ],
+    materials: [
+      {
+        part: "Striking element (hammer head, shaft and cocking knob)",
+        material: "Polyamide, 85 to 100 HRR (ISO 2039-2)",
+      },
+      {
+        part: "Body",
+        material: "Rigid housing with striking-element guide and release mechanism",
+      },
+    ],
+    testConditions: [
+      { parameter: "Impact energy tolerance", value: "±10% (Table 1)" },
+      { parameter: "Striking element mass", value: "250 g (200 g historic) (cl. 6.1)" },
+      { parameter: "Number of impacts", value: "3 per location unless otherwise specified" },
+      { parameter: "Release force", value: "Not exceeding 10 N" },
+      { parameter: "Energy release point", value: "Approximately 1 mm before the impact plane" },
+      { parameter: "Free travel after impact plane", value: "8 mm to 12 mm" },
+      { parameter: "Mounting", value: "Rigid plane support; displacement not exceeding 0.1 mm when struck" },
+      { parameter: "Impact direction", value: "Perpendicular to the tested surface unless otherwise specified" },
+      { parameter: "Gravity correction", value: "ΔE = 10 × m × d × sin α when used other than horizontally" },
     ],
     keyFeatures: [
       {
@@ -1742,6 +1796,18 @@ const baseProducts: Product[] = [
         tolerance: "On request",
       },
     ],
+    materials: [
+      { part: "Chamber body", material: "Stainless steel" },
+      { part: "Viewing window", material: "Toughened glass" },
+      { part: "Door sealing", material: "Rubber gasket" },
+      { part: "Specimen platform", material: "Stainless steel" },
+      { part: "Surface finish", material: "Corrosion-resistant finish" },
+    ],
+    testConditions: [
+      { parameter: "Test duration", value: "8 h" },
+      { parameter: "Pressure differential", value: "Up to 2 kPa (partial vacuum)" },
+      { parameter: "Dust circulation", value: "Continuous during test" },
+    ],
     keyFeatures: [
       {
         title: "IP 5X / IP 6X Dust Testing",
@@ -1776,7 +1842,6 @@ const baseProducts: Product[] = [
       "Stainless steel immersion water tank for IPX7 and IPX8 water ingress testing as per IEC 60529.",
     specs: [
       { label: "Standard", value: "IEC 60529 cl. 14.2.7" },
-      { label: "Material", value: "Stainless steel" },
       { label: "Diameter", value: "600 mm (approx.)" },
       { label: "IPX7 immersion", value: "1 m over the lowest point and at least 0.15 m over the top of the sample" },
       { label: "Largest sample", value: "Up to the 600 mm tank opening" },
@@ -1797,6 +1862,18 @@ const baseProducts: Product[] = [
         value: "Model-specific",
         tolerance: "As per standard",
       },
+    ],
+    materials: [
+      { part: "Tank body", material: "Stainless steel" },
+      { part: "Specimen holder", material: "Stainless steel" },
+      { part: "Base frame", material: "Stainless steel" },
+      { part: "Surface finish", material: "Corrosion-resistant finish" },
+    ],
+    testConditions: [
+      { parameter: "IPX7 duration", value: "30 min" },
+      { parameter: "IPX8 immersion depth", value: "By agreement; more severe than IPX7" },
+      { parameter: "IPX8 duration", value: "As specified by the manufacturer" },
+      { parameter: "Water supply", value: "Clean fresh water" },
     ],
     keyFeatures: [
       {
@@ -1911,13 +1988,9 @@ const baseProducts: Product[] = [
     description:
       "Ball pressure test apparatus made of stainless steel for verification of heat resistance of materials as per IEC 60695-10-2.",
     specs: [
-      { label: "Standard", value: "IEC 60695-10-2" },
+      { label: "Standard", value: "IEC 60695-10-2:2014, Clauses 5, 8 and 9" },
       { label: "Used in", value: "IEC 61010-1 cl. 10.5.3" },
       { label: "Ball diameter", value: "5 mm" },
-      { label: "Load", value: "20 N" },
-      { label: "Exposure", value: "1 h at test temperature" },
-      { label: "Pass criterion", value: "impression <= 2 mm" },
-      { label: "Material", value: "Stainless steel" },
     ],
     dimensions: [
       {
@@ -1930,6 +2003,25 @@ const baseProducts: Product[] = [
         value: "100 mm (PTL reference design)",
         tolerance: "On request",
       },
+    ],
+    materials: [
+      { part: "Ball material", material: "Hardened bearing-grade steel as per ISO 3290-1" },
+      { part: "Loading assembly", material: "Stainless steel construction (recommended)" },
+      { part: "Ball surface finish", material: "Smooth, precision-finished spherical surface" },
+      { part: "Specimen support", material: "Rigid, heat-resistant metallic support" },
+      { part: "Support surface finish", material: "Smooth and flat" },
+    ],
+    testConditions: [
+      { parameter: "Applied force", value: "20 ± 0.2 N" },
+      {
+        parameter: "Test temperature",
+        value: "As per applicable product standard; typically 75°C or 125°C minimum",
+      },
+      { parameter: "Test duration", value: "60 minutes (+2/−0 min)" },
+      { parameter: "Cooling water temperature", value: "20 ± 5°C" },
+      { parameter: "Cooling duration", value: "6 ± 2 minutes" },
+      { parameter: "Maximum permissible indentation", value: "2 mm" },
+      { parameter: "Heating arrangement", value: "External temperature-controlled oven" },
     ],
     latest: true,
     keyFeatures: [
@@ -2114,7 +2206,7 @@ const baseProducts: Product[] = [
     description:
       "Water jet nozzle built to Figure 6 of IEC 60529 for IPX5 and IPX6 jet tests. The nozzle delivers the specified jet stream at the standard distance and flow rate to verify that water projected against the enclosure does not cause harmful ingress.",
     specs: [
-      { label: "Standard", value: "IEC 60529, Clauses 14.2.5 and 14.2.6, Figure 6" },
+      { label: "Standard", value: "IEC 60529, Clauses 14.2.5 and 14.2.6" },
       { label: "Tests", value: "IPX5 and IPX6" },
       { label: "Flow meter", value: "Optional accessory; available separately" },
     ],
@@ -2145,14 +2237,14 @@ const baseProducts: Product[] = [
   },
   {
     slug: "flow-meter-iec-60529",
-    name: "Electronic Turbine Flow Meter for Water Jet Nozzle IPX5/IPX6",
+    name: "Electronic Flow Meter for Water Jet Nozzle IPX5/IPX6",
     price: 14000,
     categorySlug: "ip-test-apparatus",
     description:
-      "Electronic turbine flow meter for measuring water delivery during IEC 60529 IPX5/IPX6 water-jet tests. It is an optional accessory for the Water Jet Nozzle IPX5/IPX6 set and can also be quoted and sold individually when required.",
+      "Electronic flow meter for measuring water delivery during IEC 60529 IPX5/IPX6 water-jet tests. It is an optional accessory for the Water Jet Nozzle IPX5/IPX6 set and can also be quoted and sold individually when required.",
     specs: [
       { label: "Standard", value: "IEC 60529 IPX5/IPX6 water-jet tests" },
-      { label: "Meter type", value: "Electronic turbine, digital display" },
+      { label: "Meter type", value: "Electronic, digital display" },
       { label: "IPX5 test flow reference", value: "12.5 L/min" },
       { label: "IPX6 test flow reference", value: "100 L/min" },
       { label: "Supply", value: "Optional with nozzle set or available individually" },
@@ -2178,6 +2270,19 @@ const baseProducts: Product[] = [
         value: "On request",
         tolerance: "As per standard",
       },
+    ],
+    materials: [
+      { part: "Meter body", material: "Stainless steel" },
+      { part: "Seals", material: "Water-resistant sealing" },
+      { part: "Display", material: "Digital LCD display" },
+      { part: "Connections", material: "Threaded inline fittings" },
+      { part: "Surface finish", material: "Corrosion-resistant finish" },
+    ],
+    testConditions: [
+      { parameter: "Test medium", value: "Water" },
+      { parameter: "Installation", value: "Inline in the supply line ahead of the nozzle" },
+      { parameter: "Flow readout", value: "Continuous digital display during the test" },
+      { parameter: "Flow measurement range", value: "As per meter specification" },
     ],
     keyFeatures: [
       {
@@ -2229,6 +2334,13 @@ const baseProducts: Product[] = [
         tolerance: "IEC 60529 reference",
       },
     ],
+    materials: [
+      { part: "Dust medium", material: "Talcum powder" },
+    ],
+    testConditions: [
+      { parameter: "Dust concentration", value: "2 kg/m³ for IP5X/IP6X tests" },
+      { parameter: "Test duration", value: "As specified by the applicable test standard" },
+    ],
     keyFeatures: [
       {
         title: "Supplied per Kilogram",
@@ -2258,7 +2370,7 @@ const baseProducts: Product[] = [
     description:
       "Spray nozzle for IPX3 and IPX4 water spray testing as per IEC 60529, producing the specified spray pattern for enclosure ingress verification.",
     specs: [
-      { label: "Standard", value: "IEC 60529 Fig. 5" },
+      { label: "Standard", value: "IEC 60529" },
       { label: "Tests", value: "IPX3 and IPX4" },
       { label: "Flow rate", value: "10 L/min" },
       { label: "Spray pattern", value: "oscillating sector per IEC 60529 Fig. 5" },
@@ -2270,6 +2382,18 @@ const baseProducts: Product[] = [
       { parameter: "Connection tube diameter", value: "15 mm", tolerance: "As per standard" },
       { parameter: "Shield angle", value: "30°", tolerance: "As per standard" },
       { parameter: "Angular hole spacing", value: "6° 30′", tolerance: "As per standard" },
+    ],
+    materials: [
+      { part: "Nozzle head", material: "Stainless steel" },
+      { part: "Spray plate", material: "Stainless steel" },
+      { part: "Connection tube", material: "Stainless steel" },
+      { part: "Surface finish", material: "Corrosion-resistant finish" },
+      { part: "Spray holes", material: "Precision-machined spray holes" },
+    ],
+    testConditions: [
+      { parameter: "Test duration", value: "1 min/m², minimum 5 min" },
+      { parameter: "Water supply", value: "Fresh water" },
+      { parameter: "Testing direction", value: "All practicable directions" },
     ],
     keyFeatures: [
       {
@@ -2350,7 +2474,7 @@ const baseProducts: Product[] = [
     description:
       "Test Probe B (test finger) of Figure 2 of IEC 61032 supplied with a measuring unit. The jointed finger verifies protection against access to hazardous parts, while the measuring unit allows the applied force and access condition to be assessed during the test.",
     specs: [
-      { label: "Standard", value: "IEC 61032 Fig. 2" },
+      { label: "Standard", value: "IEC 61032" },
       { label: "Probe Number", value: "Test Probe B" },
       { label: "Accessory", value: "Measuring unit" },
     ],
@@ -2391,7 +2515,7 @@ const baseProducts: Product[] = [
     description:
       "Test Probe 1 is the 50 mm rigid sphere of Figure 5 of IEC 61032. It is the test object for protection of equipment against ingress of solid foreign objects of 50 mm diameter and greater (first IP code digit 1 of IEC 60529). It is not the same as Test Probe A, which checks access to hazardous parts by the back of a hand.",
     specs: [
-      { label: "Standard", value: "IEC 61032 Fig. 5" },
+      { label: "Standard", value: "IEC 61032" },
       { label: "Probe Number", value: "Test Probe 1" },
     ],
     keyFeatures: [
@@ -2427,7 +2551,7 @@ const baseProducts: Product[] = [
     description:
       "Handle-less rigid 12.5 mm sphere object probe of IEC 61032 Figure 6. It verifies protection of equipment against ingress of solid foreign objects 12.5 mm in diameter or greater; it is not an access probe for persons.",
     specs: [
-      { label: "Standard", value: "IEC 61032 (Fig. 6)" },
+      { label: "Standard", value: "IEC 61032" },
       { label: "Probe Number", value: "Test Probe 2" },
     ],
     keyFeatures: [
@@ -2459,7 +2583,7 @@ const baseProducts: Product[] = [
     description:
       "Test Hook built to Figure 7 of IEC 60601-1, with an overall length of 180 mm, width of 8 mm and thickness of 1 mm. It is used to check whether an opening or guard permits a rigid hook-shaped object to reach or withdraw hazardous parts.",
     specs: [
-      { label: "Standard", value: "IEC 60601-1, Fig. 7" },
+      { label: "Standard", value: "IEC 60601-1" },
       { label: "Shape", value: "Rigid hook-shaped test probe" },
     ],
     keyFeatures: [
@@ -2535,7 +2659,7 @@ const baseProducts: Product[] = [
     description:
       "Test Probe 18 of Figure 12 of IEC 61032 is an 8.6 mm small-finger probe for assessing protection against access by children over 36 months and under 14 years.",
     specs: [
-      { label: "Standard", value: "IEC 61032 Fig. 12" },
+      { label: "Standard", value: "IEC 61032" },
       { label: "Probe Number", value: "Test Probe 18" },
     ],
     keyFeatures: [
@@ -2571,7 +2695,7 @@ const baseProducts: Product[] = [
     description:
       "Test Probe 19 of Figure 13 of IEC 61032 is a 5.6 mm small-finger probe for assessing protection against access by children 36 months or under.",
     specs: [
-      { label: "Standard", value: "IEC 61032 Fig. 13" },
+      { label: "Standard", value: "IEC 61032" },
       { label: "Probe Number", value: "Test Probe 19" },
     ],
     keyFeatures: [
@@ -3074,12 +3198,14 @@ const baseProducts: Product[] = [
   },
 ];
 
-export const products: Product[] = baseProducts.map((product) => ({
-  ...product,
-  ...(probeSpecs[product.slug] ?? {}),
-  code: productCodeFor(product, baseProducts),
-  priceOnRequest: priceOnRequestSlugs.has(product.slug),
-}));
+export const products: Product[] = baseProducts
+  .filter((product) => !hiddenProductSlugs.has(product.slug))
+  .map((product) => ({
+    ...product,
+    ...(probeSpecs[product.slug] ?? {}),
+    code: productCodeFor(product, baseProducts),
+    priceOnRequest: priceOnRequestSlugs.has(product.slug),
+  }));
 
 categories.forEach((c) => {
   c.count = products.filter((p) => p.categorySlug === c.slug).length;
@@ -3112,7 +3238,7 @@ export const productImages: Record<string, string> = {
   "wedge-tool-iec-60601-2-52":
     "https://res.cloudinary.com/didtfhfme/image/upload/v1795668352/unnamed_e9rsv6.jpg",
   "standard-test-lamp-100w-24v": "/lamp.webp",
-  "test-hook-fig-7-as-per-iec-60601": "/TEST HOOK.webp",
+  "test-hook-fig-7-as-per-iec-60601": "/test-hook-iec-60601-1-fig-7.jpeg",
   "dielectric-strength-tester-as-per-iec-62368":
     "https://res.cloudinary.com/didtfhfme/image/upload/v1795668603/mail.google_eiz3ip.jpg",
   "test-probe-13-short-test-pin-as-per-iec-61032": "/test-probe-13.jpg",

@@ -224,6 +224,9 @@ export const probeSpecs: Record<string, ProbeSpecFields> = {
       { part: "Sphere", material: "Metal" },
       { part: "Handle and guard", material: "Insulating Material" },
     ],
+    testConditions: [
+      { parameter: "Test duration", value: "1 min (IEC 60529 cl. 12.2)" },
+    ],
     testForce: "50 N (IEC 61032 Table 1)",
     usedIn: [
       iec61032Use("Fig. 1", "Test Probe A, access by the back of the hand"),
@@ -252,6 +255,9 @@ export const probeSpecs: Record<string, ProbeSpecFields> = {
     materials: [
       { part: "Finger", material: "Stainless steel / brass" },
       { part: "Handle", material: "Insulating Material" },
+    ],
+    testConditions: [
+      { parameter: "Test duration", value: "1 min (IEC 60529 cl. 12.2)" },
     ],
     testForce: "10 N (IEC 61032 Table 1)",
     usedIn: [
@@ -283,6 +289,9 @@ export const probeSpecs: Record<string, ProbeSpecFields> = {
       { part: "Finger", material: "Stainless steel / brass" },
       { part: "Handle", material: "Insulating Material" },
     ],
+    testConditions: [
+      { parameter: "Test duration", value: "1 min (IEC 60529 cl. 12.2)" },
+    ],
     testForce: "10 N (IEC 61032 Table 1)",
     usedIn: [
       iec61032Use("Fig. 2", "Test Probe B with applied-force measurement"),
@@ -310,6 +319,9 @@ export const probeSpecs: Record<string, ProbeSpecFields> = {
       { part: "Handle and Stop Sphere", material: "Insulating Material" },
       { part: "Rod", material: "Stainless Steel" },
     ],
+    testConditions: [
+      { parameter: "Test duration", value: "1 min (IEC 60529 cl. 12.2)" },
+    ],
     testForce: "3 N (IEC 61032 Table 1)",
     usedIn: [
       iec61032Use("Fig. 3", "Test Probe C"),
@@ -330,7 +342,13 @@ export const probeSpecs: Record<string, ProbeSpecFields> = {
       { parameter: "Handle diameter", value: "10 mm", tolerance: "As per standard" },
       { parameter: "Handle length", value: "approximately 100 mm", tolerance: "As per standard" },
     ],
-    materials: [{ part: "Probe", material: notMentionedInStandard }],
+    materials: [
+      { part: "Wire", material: "Stainless steel" },
+      { part: "Handle and stop sphere", material: "Insulating Material" },
+    ],
+    testConditions: [
+      { parameter: "Test duration", value: "1 min (IEC 60529 cl. 12.2)" },
+    ],
     testForce: "1 N (IEC 61032 Table 1)",
     usedIn: [
       iec61032Use("Fig. 4", "Test Probe D"),
@@ -349,6 +367,9 @@ export const probeSpecs: Record<string, ProbeSpecFields> = {
       { parameter: "Construction", value: "rigid sphere, no handle", tolerance: "not applicable" },
     ],
     materials: [{ part: "Sphere", material: "Rigid metal" }],
+    testConditions: [
+      { parameter: "Test duration", value: "As specified in the applicable product standard" },
+    ],
     testForce: "50 N (IEC 61032 Table 1)",
     usedIn: [
       iec61032Use("Fig. 5", "Test Probe 1, object probe for ingress of solid foreign objects 50 mm or greater"),
@@ -367,6 +388,9 @@ export const probeSpecs: Record<string, ProbeSpecFields> = {
       { parameter: "Construction", value: "rigid sphere, no handle", tolerance: "not applicable" },
     ],
     materials: [{ part: "Sphere", material: "Rigid Metal" }],
+    testConditions: [
+      { parameter: "Test duration", value: "As specified in the applicable product standard" },
+    ],
     testForce: "30 N (IEC 61032 Table 1)",
     usedIn: [
       iec61032Use("Fig. 6", "Test Probe 2, 12.5 mm object probe for ingress protection"),

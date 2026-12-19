@@ -34,7 +34,6 @@ const standardGroups = [
       "ip4x-test-probe-d-as-per-iec-60529-and-61032",
       "test-probe-1-sphere-50mm-fig-5",
       "test-probe-2-sphere-12-5-mm-fig-6",
-      "rain-test-chamber-ip-x1-x2-as-per-iec-60529",
       "sand-and-dust-chamber-as-per-iec-60529",
       "stainless-steel-ipx7-ipx8-immersion-water-tank-as-per-iec-60529",
       "water-jet-nozzle-ipx5-x6-fig-6",
@@ -62,11 +61,6 @@ const standardGroups = [
       "dielectric-strength-tester-as-per-iec-62368",
       "wedge-probe-fig-ee-1-as-per-iec-60950-1",
     ],
-  },
-  {
-    code: "IEC 60335-1",
-    title: "Household and similar electrical appliances - cl. 15.2 spillage",
-    slugs: ["spillage-tester-as-per-iec-60335-1"],
   },
 ];
 
