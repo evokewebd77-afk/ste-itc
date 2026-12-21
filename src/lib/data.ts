@@ -1911,6 +1911,8 @@ const baseProducts: Product[] = [
     specs: [
       { label: "Load capacity", value: "30 kg" },
       { label: "Table diameter", value: "On request" },
+      { label: "IPX2 tilt", value: "15 deg from vertical" },
+      { label: "Tilt angle", value: "15°" },
     ],
     materials: [
       { part: "Platform material", material: "Stainless steel" },
@@ -1995,12 +1997,12 @@ const baseProducts: Product[] = [
     dimensions: [
       {
         parameter: "Specimen support diameter",
-        value: "50 mm (PTL reference design)",
+        value: "50 mm",
         tolerance: "On request",
       },
       {
         parameter: "Specimen support height",
-        value: "100 mm (PTL reference design)",
+        value: "100 mm",
         tolerance: "On request",
       },
     ],
@@ -3237,7 +3239,7 @@ export const productImages: Record<string, string> = {
     "https://res.cloudinary.com/didtfhfme/image/upload/v1795668302/unnamed_hxgcib.jpg",
   "wedge-tool-iec-60601-2-52":
     "https://res.cloudinary.com/didtfhfme/image/upload/v1795668352/unnamed_e9rsv6.jpg",
-  "standard-test-lamp-100w-24v": "/lamp.webp",
+  "standard-test-lamp-100w-24v": "/standard-test-lamp-100w-24v.png",
   "test-hook-fig-7-as-per-iec-60601": "/test-hook-iec-60601-1-fig-7.jpeg",
   "dielectric-strength-tester-as-per-iec-62368":
     "https://res.cloudinary.com/didtfhfme/image/upload/v1795668603/mail.google_eiz3ip.jpg",
