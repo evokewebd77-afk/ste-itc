@@ -3150,6 +3150,21 @@ const baseProducts: Product[] = [
       { label: "Voltage", value: "24 V" },
       { label: "Application", value: "Standard test lamp source" },
     ],
+    materials: [
+      { part: "Light source", material: "Tungsten-halogen filament*" },
+      { part: "Lamp envelope", material: "Transparent heat-resistant glass*" },
+      { part: "Lamp base", material: "Metallic screw-type base" },
+      { part: "Insulation", material: "Heat-resistant insulating material" },
+      { part: "Electrical contacts", material: "Conductive metal contacts" },
+    ],
+    testConditions: [
+      { parameter: "Rated power", value: "100 W" },
+      { parameter: "Rated voltage", value: "24 V" },
+      { parameter: "Nominal operating current", value: "Approximately 4.17 A" },
+      { parameter: "Power supply", value: "Compatible stabilized 24 V power supply" },
+      { parameter: "Operating conditions", value: "Stable electrical input and controlled laboratory conditions" },
+      { parameter: "Stabilization time", value: "As per applicable test procedure" },
+    ],
     dimensions: [
       {
         parameter: "Bulb envelope diameter",
