@@ -2765,6 +2765,93 @@ const baseProducts: Product[] = [
     ],
   },
   {
+    slug: "b22-go-gauge-finished-lamps-iec-60061-3",
+    name: "B22 Go Gauge for Finished Lamps as per IEC 60061-3",
+    price: 15000,
+    categorySlug: "test-probes-and-test-pins",
+    description:
+      "B22 go gauge for checking the minimum dimensions of B22d caps on finished lamps as specified in IEC 60061-3. The gauge is used to verify that the completed lamp cap meets the applicable minimum limit dimensions.",
+    specs: [
+      { label: "Standard", value: "IEC 60061-3" },
+      { label: "Lamp Cap", value: "B22d" },
+      { label: "Gauge Type", value: "Go Gauge" },
+      { label: "Application", value: "Finished lamps" },
+      { label: "Test Purpose", value: "Minimum dimension check" },
+    ],
+    keyFeatures: [
+      {
+        title: "B22 Go Gauge",
+        text: "Go gauge for B22d caps on finished lamps, manufactured to the applicable dimensions of the IEC 60061-3 gauge sheet.",
+      },
+      {
+        title: "Limit Check",
+        text: "Confirms that the finished lamp cap meets the minimum limit dimensions specified by the standard.",
+      },
+      {
+        title: "Controlled Acceptance",
+        text: "Suitable for routine dimensional verification in lamp-cap manufacturing and incoming inspection.",
+      },
+    ],
+    whatItDoes: [
+      {
+        title: "Cap Dimension Check",
+        text: "The gauge is offered to the B22d cap of a finished lamp in the manner required by the applicable IEC 60061-3 gauge sheet.",
+      },
+      {
+        title: "Pass / Fail",
+        text: "If the go gauge does not fully accept the finished lamp cap, the cap is outside the permitted minimum limits and the lamp fails the dimensional check.",
+      },
+    ],
+    materials: [
+      {
+        part: "Material",
+        material: "Hardened tool steel",
+      },
+      {
+        part: "Surface Finish",
+        material: "Precision-ground and polished",
+      },
+      {
+        part: "Construction",
+        material: "Solid metal construction",
+      },
+      {
+        part: "Wear Resistance",
+        material: "High wear resistance",
+      },
+      {
+        part: "Surface Quality",
+        material: "Smooth and burr-free gauging surfaces",
+      },
+      {
+        part: "Dimensional Accuracy",
+        material: "As per applicable IEC 60061-3 gauge drawing",
+      },
+    ],
+    testConditions: [
+      {
+        parameter: "Test Type",
+        value: "Dimensional and interchangeability verification",
+      },
+      {
+        parameter: "Test Specimen",
+        value: "Finished lamps with B22d caps",
+      },
+      {
+        parameter: "Test Method",
+        value: "Mechanical Go gauge inspection",
+      },
+      {
+        parameter: "Operating Conditions",
+        value: "Clean and dry laboratory environment",
+      },
+      {
+        parameter: "Acceptance Criteria",
+        value: "Lamp cap satisfies the insertion and positioning requirements specified in IEC 60061-3",
+      },
+    ],
+  },
+  {
     slug: "conduit-gauge-for-plastic-pipe-iec-61386-23",
     name: "Conduit Gauge for Flexible Plastic Conduit as per IEC 61386-23",
     price: 8000,
@@ -3244,6 +3331,8 @@ export const productImages: Record<string, string> = {
   "test-probe-14-as-per-iec-61032": "/test-probe-14.jpg",
   "b22-not-go-gauge-finished-lamps-iec-60061-3":
     "/gauge.webp.jpg",
+  "b22-go-gauge-finished-lamps-iec-60061-3":
+    "/GAUGE.jpg",
   "wedge-probe-fig-ee-1-as-per-iec-60950-1":
     "https://res.cloudinary.com/didtfhfme/image/upload/v1795667543/unnamed_qthttp.jpg",
   "dust-powder-per-kg-iec-60068-2-68":
