@@ -54,7 +54,7 @@ const productCardFits: Record<string, string> = {
 };
 
 export function productCardImageClass(slug: string): string {
-  return productCardFits[slug] ?? "object-cover";
+  return productCardFits[slug] ?? "object-contain p-2";
 }
 
 export function optimizedImageUrl(src: string, slug?: string): string {

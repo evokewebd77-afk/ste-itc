@@ -26,7 +26,7 @@ export function ProductCard({ product }: { product: Product }) {
       className="group relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-brand-300 hover:shadow-xl hover:shadow-brand-500/15"
     >
       {/* Visual Product Box */}
-      <div className="relative flex h-44 items-center justify-center overflow-hidden border-x border-t border-slate-200 bg-gradient-to-br from-slate-50 to-slate-100">
+      <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden border-x border-t border-slate-200 bg-gradient-to-br from-slate-50 to-slate-100 sm:aspect-auto sm:h-44">
         {image ? (
           <>
             <Image
@@ -36,7 +36,7 @@ export function ProductCard({ product }: { product: Product }) {
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
               className={productCardImageClass(product.slug)}
             />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950/20 via-transparent to-transparent" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950/10 via-transparent to-transparent" />
           </>
         ) : (
           <PhotoPending compact />

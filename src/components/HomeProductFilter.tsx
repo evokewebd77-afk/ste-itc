@@ -130,14 +130,14 @@ export function HomeProductFilter() {
           </div>
 
           {/* Sort Selector */}
-          <div className="flex items-center gap-2 self-end sm:self-auto">
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-600 hidden sm:inline">
+          <div className="flex w-full items-center gap-2 sm:w-auto">
+            <span className="shrink-0 text-xs font-bold uppercase tracking-wider text-slate-600">
               Sort:
             </span>
             <select
               value={sortOption}
               onChange={(e) => setSortOption(e.target.value as SortOption)}
-              className="rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-xs font-semibold text-slate-700 outline-none transition focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-100"
+              className="w-full min-w-0 rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-xs font-semibold text-slate-700 outline-none transition focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-100 sm:w-auto"
             >
               <option value="featured">Featured First</option>
               <option value="price-asc">Price: Low to High</option>
@@ -147,10 +147,10 @@ export function HomeProductFilter() {
           </div>
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-2 text-[13px]">
+        <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-2 text-[13px]">
           <span className="font-semibold uppercase tracking-wider text-slate-500">Popular:</span>
           {popular.map((item, i) => (
-            <span key={item.slug} className="inline-flex items-center gap-2.5">
+            <span key={item.slug} className="inline-flex items-center gap-2">
               {i > 0 && <span className="text-slate-400">·</span>}
               <button type="button" onClick={() => handleCategoryChange(item.slug)} className={`font-medium transition ${selectedCategory === item.slug ? "text-brand-700 underline" : "text-slate-600 hover:text-brand-700"}`}>
                 {item.label}
@@ -176,14 +176,14 @@ export function HomeProductFilter() {
             )}
           </div>
 
-          <div className="flex flex-wrap gap-2 pt-1">
+          <div className="flex gap-2 overflow-x-auto pb-1 pt-1 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden sm:flex-wrap sm:overflow-visible">
             {/* All Products Pill */}
             <button
               type="button"
               onClick={() => handleCategoryChange("all")}
-              className={`rounded-full px-4 py-2 text-xs font-bold transition-all duration-200 ${
+              className={`shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-xs font-bold transition-all duration-200 ${
                 selectedCategory === "all"
-                  ? "bg-brand-600 text-white shadow-sm shadow-brand-600/30 scale-102"
+                  ? "bg-brand-600 text-white shadow-sm shadow-brand-600/30"
                   : "bg-slate-100 text-slate-700 hover:bg-slate-200"
               }`}
             >
@@ -198,9 +198,9 @@ export function HomeProductFilter() {
                   key={cat.slug}
                   type="button"
                   onClick={() => handleCategoryChange(cat.slug)}
-                  className={`flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold transition-all duration-200 ${
+                  className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-semibold transition-all duration-200 ${
                     isSelected
-                      ? "bg-brand-600 text-white shadow-sm shadow-brand-600/30 scale-102"
+                      ? "bg-brand-600 text-white shadow-sm shadow-brand-600/30"
                       : "bg-slate-100 text-slate-700 hover:bg-brand-50 hover:text-brand-700"
                   }`}
                 >
