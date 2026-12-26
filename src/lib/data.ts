@@ -52,6 +52,7 @@ const priceOnRequestSlugs = new Set([
   "spindle-of-50mm-radius-and-u-block-for-25mm",
   "conductive-non-woven-fabric",
   "silver-aluminum-foil",
+  "sand-and-dust-chamber-as-per-iec-60529",
 ]);
 
 const hiddenProductSlugs = new Set([
