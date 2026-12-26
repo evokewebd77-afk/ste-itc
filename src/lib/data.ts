@@ -50,6 +50,8 @@ const priceOnRequestSlugs = new Set([
   "salt-spray-test-chamber",
   "weld-bend-jig",
   "spindle-of-50mm-radius-and-u-block-for-25mm",
+  "conductive-non-woven-fabric",
+  "silver-aluminum-foil",
 ]);
 
 const hiddenProductSlugs = new Set([
@@ -3308,7 +3310,11 @@ export const products: Product[] = baseProducts
     ...product,
     ...(probeSpecs[product.slug] ?? {}),
     code: productCodeFor(product, baseProducts),
-    priceOnRequest: priceOnRequestSlugs.has(product.slug),
+    priceOnRequest:
+      priceOnRequestSlugs.has(product.slug) ||
+      product.slug.includes("gl-") ||
+      product.slug.startsWith("gl") ||
+      product.slug.includes("tape"),
   }));
 
 categories.forEach((c) => {
@@ -3323,8 +3329,8 @@ export const productImages: Record<string, string> = {
   "test-probe-1-sphere-50mm-fig-5": "/test probe1.webp.jpg",
   "test-probe-2-sphere-12-5-mm-fig-6": "/ball.webp",
   "cone-tool-iec-60601-2-52": "/conetool.webp",
-  "test-probe-18-small-finger-probe-dia-8-6mm": "/test.webp",
-  "test-probe-19-small-finger-probe-dia-5-6mm": "/Test Prob 19.webp",
+  "test-probe-18-small-finger-probe-dia-8-6mm": "/test-probe-18-small-finger-probe-8-6mm.jpg",
+  "test-probe-19-small-finger-probe-dia-5-6mm": "/test-probe-19-small-finger-probe-5-6mm.jpg",
   "ball-pressure-test-apparatus": "/ball-pressure-test-apparatus.jpg",
   "3-mm-test-pin-iec-61010-1-cl-6-2-4": "/mm3.jpeg",
   "4-mm-x-100-mm-test-pin-iec-61010-1-cl-6-2-3": "/4mm.jpeg",
@@ -3510,6 +3516,34 @@ export function getProductsInCatalogueOrder(): Product[] {
     (product) => product.slug === "conduit-gauge-for-plastic-pipe-iec-61386-23",
   );
   orderedProducts.splice(targetConduitIndex + 1, 0, ...movedProducts);
+
+  const conduitIndexFinal = orderedProducts.findIndex(
+    (product) => product.slug === "conduit-gauge-for-plastic-pipe-iec-61386-23",
+  );
+  const lampIndexFinal = orderedProducts.findIndex(
+    (product) => product.slug === "standard-test-lamp-100w-24v",
+  );
+  if (conduitIndexFinal >= 0 && lampIndexFinal >= 0 && lampIndexFinal !== conduitIndexFinal + 1) {
+    const [lampProduct] = orderedProducts.splice(lampIndexFinal, 1);
+    const conduitIndexAfterMove = orderedProducts.findIndex(
+      (product) => product.slug === "conduit-gauge-for-plastic-pipe-iec-61386-23",
+    );
+    orderedProducts.splice(conduitIndexAfterMove + 1, 0, lampProduct);
+  }
+
+  const sphere2000Index = orderedProducts.findIndex(
+    (product) => product.slug === "gl-optic-sphere-2000",
+  );
+  const sandDustIndex = orderedProducts.findIndex(
+    (product) => product.slug === "sand-and-dust-chamber-as-per-iec-60529",
+  );
+  if (sphere2000Index >= 0 && sandDustIndex >= 0 && sandDustIndex !== sphere2000Index + 1) {
+    const [sandDust] = orderedProducts.splice(sandDustIndex, 1);
+    const sphere2000AfterMove = orderedProducts.findIndex(
+      (product) => product.slug === "gl-optic-sphere-2000",
+    );
+    orderedProducts.splice(sphere2000AfterMove + 1, 0, sandDust);
+  }
 
   return orderedProducts;
 }
