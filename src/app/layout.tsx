@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/Header";
@@ -28,6 +29,9 @@ export const metadata: Metadata = {
     imageAlt: "Standard Test Equipment logo",
   }),
   metadataBase: new URL(SITE_URL),
+  verification: {
+    google: "ZBbRm1TcgnVj89NcxKudQKX7zTXplQLDokQhXWnznRs",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -63,6 +67,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main className="flex-1">{children}</main>
         <Footer />
         <FloatingActions />
+        <Script
+          id="gtm-loader"
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-TK7HT4T3"
+          strategy="afterInteractive"
+        />
+        <Script id="gtm-init" strategy="afterInteractive">
+          {
+            "window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());"
+          }
+        </Script>
       </body>
     </html>
   );

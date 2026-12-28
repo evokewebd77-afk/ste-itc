@@ -87,7 +87,10 @@ export function ProductCard({ product }: { product: Product }) {
           </div>
 
           <div className="flex items-end gap-2">
-            <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-3 py-1.5 text-[11px] font-bold text-brand-700 transition group-hover:bg-gradient-to-r group-hover:from-brand-600 group-hover:to-cyan-600 group-hover:text-white">
+            <Link
+              href={`/products/${product.slug}`}
+              className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-3 py-1.5 text-[11px] font-bold text-brand-700 transition group-hover:bg-gradient-to-r group-hover:from-brand-600 group-hover:to-cyan-600 group-hover:text-white"
+            >
               View details
               <svg
                 className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-0.5"
@@ -100,7 +103,7 @@ export function ProductCard({ product }: { product: Product }) {
                   clipRule="evenodd"
                 />
               </svg>
-            </span>
+            </Link>
           </div>
         </div>
       </div>
