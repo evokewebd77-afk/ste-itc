@@ -12,6 +12,7 @@ import {
   productCardImageClass,
   productImageAlt,
 } from "@/lib/images";
+import { standardPageHref } from "@/lib/standardPages";
 
 export function ProductCard({ product }: { product: Product }) {
   const category = getCategory(product.categorySlug);
@@ -19,14 +20,15 @@ export function ProductCard({ product }: { product: Product }) {
   const standard =
     product.standard ??
     product.specs?.find((s) => s.label === "Standard")?.value;
+  const standardHref = standardPageHref(standard);
 
   return (
-    <Link
-      href={`/products/${product.slug}`}
-      className="group relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-brand-300 hover:shadow-xl hover:shadow-brand-500/15"
-    >
+    <div className="group relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-brand-300 hover:shadow-xl hover:shadow-brand-500/15">
       {/* Visual Product Box */}
-      <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden border-x border-t border-slate-200 bg-gradient-to-br from-slate-50 to-slate-100 sm:aspect-auto sm:h-44">
+      <Link
+        href={`/products/${product.slug}`}
+        className="relative flex aspect-[4/3] items-center justify-center overflow-hidden border-x border-t border-slate-200 bg-gradient-to-br from-slate-50 to-slate-100 sm:aspect-auto sm:h-44"
+      >
         {image ? (
           <>
             <Image
@@ -41,7 +43,7 @@ export function ProductCard({ product }: { product: Product }) {
         ) : (
           <PhotoPending compact />
         )}
-      </div>
+      </Link>
 
       {/* Content */}
       <div className="flex flex-1 flex-col p-4">
@@ -50,7 +52,14 @@ export function ProductCard({ product }: { product: Product }) {
           <span className="inline-block max-w-[65%] truncate rounded-full bg-gradient-to-r from-brand-50 to-cyan-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-brand-700 ring-1 ring-brand-200/60">
             {category?.name ?? "Equipment"}
           </span>
-          {standard ? (
+          {standardHref ? (
+            <Link
+              href={standardHref}
+              className="truncate text-[10px] font-semibold uppercase tracking-wider text-brand-700 hover:underline"
+            >
+              {standard}
+            </Link>
+          ) : standard ? (
             <span className="truncate text-[10px] font-semibold uppercase tracking-wider text-slate-400">
               {standard}
             </span>
@@ -59,7 +68,9 @@ export function ProductCard({ product }: { product: Product }) {
 
         {/* Title */}
         <h3 className="line-clamp-2 text-[15px] font-bold leading-snug text-slate-900 transition group-hover:text-brand-600">
-          {product.name}
+          <Link href={`/products/${product.slug}`} className="hover:text-brand-700">
+            {product.name}
+          </Link>
         </h3>
 
         {/* Description */}
@@ -70,9 +81,6 @@ export function ProductCard({ product }: { product: Product }) {
         {/* Price & Action */}
         <div className="mt-auto flex items-end justify-between border-t border-slate-100 pt-3">
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-              Ex Tax
-            </p>
             <p className="text-base font-extrabold text-brand-700 group-hover:text-brand-600">
               {product.priceOnRequest ? "Price on request" : formatPrice(product.price)}
             </p>
@@ -80,7 +88,7 @@ export function ProductCard({ product }: { product: Product }) {
 
           <div className="flex items-end gap-2">
             <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-3 py-1.5 text-[11px] font-bold text-brand-700 transition group-hover:bg-gradient-to-r group-hover:from-brand-600 group-hover:to-cyan-600 group-hover:text-white">
-              View & Buy
+              View details
               <svg
                 className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-0.5"
                 viewBox="0 0 20 20"
@@ -96,6 +104,6 @@ export function ProductCard({ product }: { product: Product }) {
           </div>
         </div>
       </div>
-    </Link>
+    </div>
   );
 }

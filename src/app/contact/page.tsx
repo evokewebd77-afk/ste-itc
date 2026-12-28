@@ -16,7 +16,7 @@ export default function ContactPage() {
   );
 
   return (
-    <PageShell title="Contact &amp; Quotations" crumb="Contact Us">
+    <PageShell title="Contact &amp; Quotations" crumb="Contact Us" path="/contact">
       <div className="grid gap-10 lg:grid-cols-5">
         {/* Contact Info Sidebar */}
         <div className="lg:col-span-2 min-w-0 space-y-6">

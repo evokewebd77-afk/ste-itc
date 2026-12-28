@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ProductsExplorer } from "@/components/ProductsExplorer";
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "All Products Catalogue",
@@ -12,6 +13,7 @@ export const metadata = pageMetadata({
 export default function ProductsPage() {
   return (
     <div className="bg-slate-100 min-h-screen">
+      <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "All Products", path: "/products" }])} />
       {/* Top Breadcrumb Bar */}
       <div className="border-b border-slate-200/80 bg-white">
         <div className="mx-auto max-w-7xl px-4 py-4 sm:py-5">

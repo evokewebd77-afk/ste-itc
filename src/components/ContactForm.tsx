@@ -1,11 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { categories } from "@/lib/data";
-import { submitToAppsScript } from "@/lib/appsScript";
+import { trackEvent } from "@/lib/analytics";
 
 export function ContactForm() {
-  const [sent, setSent] = useState(false);
+  const router = useRouter();
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
@@ -17,19 +19,26 @@ export function ContactForm() {
     const data = new FormData(form);
 
     try {
-      await submitToAppsScript({
-        formType: "Contact Form",
-        name: String(data.get("name") ?? ""),
-        email: String(data.get("email") ?? ""),
-        phone: String(data.get("phone") ?? ""),
-        category: String(data.get("category") ?? ""),
-        message: String(data.get("message") ?? ""),
-        page: window.location.href,
+      const res = await fetch("/api/enquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          formType: "Contact Form",
+          name: String(data.get("name") ?? ""),
+          email: String(data.get("email") ?? ""),
+          phone: String(data.get("phone") ?? ""),
+          category: String(data.get("category") ?? ""),
+          message: String(data.get("message") ?? ""),
+          website: String(data.get("website") ?? ""),
+          page: window.location.href,
+        }),
       });
-      setSent(true);
+      if (!res.ok) throw new Error("Submission failed");
+      trackEvent("generate_lead", { form_type: "Contact Form" });
       form.reset();
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
+      router.push("/thank-you");
+    } catch {
+      setError("Something went wrong. Please try again or call us directly.");
     } finally {
       setSubmitting(false);
     }
@@ -37,6 +46,13 @@ export function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit} className="grid gap-5">
+      <div aria-hidden="true" className="hidden">
+        <label>
+          Website
+          <input name="website" type="text" tabIndex={-1} autoComplete="off" />
+        </label>
+      </div>
+
       <div className="grid gap-5 sm:grid-cols-2">
         <label className="grid min-w-0 gap-1.5 text-[13px] font-bold uppercase tracking-wider text-slate-700">
           Your Full Name *
@@ -44,6 +60,7 @@ export function ContactForm() {
             required
             name="name"
             type="text"
+            autoComplete="name"
             placeholder="e.g. Rajesh Kumar"
             className="w-full min-w-0 rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-500 focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-100"
           />
@@ -55,6 +72,7 @@ export function ContactForm() {
             required
             name="email"
             type="email"
+            autoComplete="email"
             placeholder="e.g. rajesh@company.com"
             className="w-full min-w-0 rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-500 focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-100"
           />
@@ -67,26 +85,38 @@ export function ContactForm() {
           <input
             name="phone"
             type="tel"
+            autoComplete="tel"
             placeholder="e.g. +91 98765 43210"
             className="w-full min-w-0 rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-500 focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-100"
           />
         </label>
 
         <label className="grid min-w-0 gap-1.5 text-[13px] font-bold uppercase tracking-wider text-slate-700">
-          Apparatus of Interest
-          <select
-            name="category"
-            className="w-full min-w-0 rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3 text-sm text-slate-800 outline-none transition focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-100"
-          >
-            <option value="General Testing Inquiry">General Testing Inquiry</option>
-            {categories.map((c) => (
-              <option key={c.slug} value={c.name}>
-                {c.name}
-              </option>
-            ))}
-          </select>
+          Company Name
+          <input
+            name="company"
+            type="text"
+            autoComplete="organization"
+            placeholder="e.g. ABC Testing Lab"
+            className="w-full min-w-0 rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-500 focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-100"
+          />
         </label>
       </div>
+
+      <label className="grid min-w-0 gap-1.5 text-[13px] font-bold uppercase tracking-wider text-slate-700">
+        Apparatus of Interest
+        <select
+          name="category"
+          className="w-full min-w-0 rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3 text-sm text-slate-800 outline-none transition focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-100"
+        >
+          <option value="General Testing Inquiry">General Testing Inquiry</option>
+          {categories.map((c) => (
+            <option key={c.slug} value={c.name}>
+              {c.name}
+            </option>
+          ))}
+        </select>
+      </label>
 
       <label className="grid min-w-0 gap-1.5 text-[13px] font-bold uppercase tracking-wider text-slate-700">
         Testing Requirements &amp; Standards Needed *
@@ -116,14 +146,16 @@ export function ContactForm() {
           </svg>
         </button>
 
-        {sent && (
-          <p className="text-xs font-semibold text-emerald-600">
-            ✓ Thank you! Your enquiry has been received. Our engineers will follow up promptly!
-          </p>
-        )}
-
         {error && <p className="text-xs font-semibold text-red-600">{error}</p>}
       </div>
+
+      <p className="text-[12px] text-slate-500">
+        We use your details only to answer your enquiry. See our{" "}
+        <Link href="/privacy" className="font-semibold text-brand-700 underline">
+          Privacy Policy
+        </Link>
+        .
+      </p>
     </form>
   );
 }

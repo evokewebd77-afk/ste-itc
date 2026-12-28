@@ -11,7 +11,9 @@ import {
 import { CategoryIcon } from "@/components/icons";
 import { ProductCard } from "@/components/ProductCard";
 import { HomeProductFilter } from "@/components/HomeProductFilter";
+import { JsonLd } from "@/components/JsonLd";
 import { categoryImages, optimizedBannerUrl } from "@/lib/images";
+import { SITE_NAME, SITE_URL } from "@/lib/seo";
 
 const whyUs = [
   {
@@ -101,6 +103,15 @@ export default function Home() {
 
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: SITE_NAME,
+          url: SITE_URL,
+          inLanguage: "en-IN",
+        }}
+      />
       {/* Hero Section */}
       <section className="relative isolate overflow-hidden bg-gradient-to-br from-ink-950 via-[#0a1e3f] to-[#073259] text-white">
         {siteInfo.heroBg ? (
@@ -203,9 +214,12 @@ export default function Home() {
           <div className="flex items-center gap-5 sm:gap-8 text-xs font-medium">
             {standards.map((std) => (
               <div key={std.code} className="flex items-center gap-2">
-                <span className="font-bold text-white bg-slate-800 px-2 py-0.5 rounded border border-slate-700">
+                <Link
+                  href={`/standards/${std.code.toLowerCase().replace(/\s+/g, "-")}`}
+                  className="font-bold text-white bg-slate-800 px-2 py-0.5 rounded border border-slate-700 hover:border-cyan-400 hover:text-cyan-200"
+                >
                   {std.code}
-                </span>
+                </Link>
                 <span className="text-slate-200 hidden md:inline">{std.label}</span>
               </div>
             ))}
@@ -260,7 +274,7 @@ export default function Home() {
           <div className="mt-6 flex flex-wrap items-center gap-2 text-sm">
             <span className="font-semibold text-slate-500">Luminary range:</span>
             {subcategories.map((s) => (
-              <Link key={s.slug} href={`/category/${s.parentId}?sub=${s.slug}`} className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-slate-700 transition hover:border-brand-300 hover:text-brand-700">
+              <Link key={s.slug} href={`/category/${s.slug}`} className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-slate-700 transition hover:border-brand-300 hover:text-brand-700">
                 {s.name}
               </Link>
             ))}
@@ -412,7 +426,7 @@ export default function Home() {
               Built on Quality, Backed by Engineering Experience
             </h2>
             <p className="mt-4 text-slate-200 text-sm sm:text-base leading-relaxed max-w-2xl">
-              At Standard Test Equipment, our mission is to empower testing laboratories, quality control facilities, and manufacturers with instruments that guarantee accuracy, repeatability, and safety.
+              At Standard Test Equipment, our mission is to supply testing laboratories, quality control facilities and manufacturers with instruments built to the IEC drawings named on each page. Each probe is measured before dispatch and supplied with an inspection report.
             </p>
           </div>
 

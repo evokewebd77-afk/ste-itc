@@ -21,8 +21,10 @@ import { JsonLd } from "@/components/JsonLd";
 import { PhotoPending } from "@/components/PhotoPending";
 import { lightboxImageUrl, optimizedImageUrl, productImageAlt } from "@/lib/images";
 import { notMentionedInStandard, probeMaterialNote } from "@/lib/probeSpecs";
+import { glOpticMeasuredQuantities } from "@/lib/glOptic";
 import {
   absoluteImageUrl,
+  breadcrumbJsonLd,
   pageMetadata,
   productMetaDescription,
   productSeoTitle,
@@ -112,6 +114,7 @@ function CardShell({
 }
 
 function summarySpecs(product: Product): { label: string; value: string }[] {
+  const isGlOptic = product.subcategorySlug?.startsWith("gl-") ?? false;
   const rows = (product.specs ?? [])
     .filter(
       (spec) =>
@@ -119,7 +122,7 @@ function summarySpecs(product: Product): { label: string; value: string }[] {
         !/\bhsn(?:\s*code)?\b/i.test(spec.label) &&
         !/\bdimensions?\b/i.test(spec.label),
     )
-    .slice(0, 4);
+    .slice(0, isGlOptic ? undefined : 4);
   const labels = new Set(rows.map((row) => row.label));
   const addRow = (label: string, value: string) => {
     if (rows.length < 4 && value && !labels.has(label)) {
@@ -206,6 +209,17 @@ export default async function ProductPage({
       product.supplied,
   );
 
+  const propertyValues = new Map<string, string>();
+  if (product.standard) propertyValues.set("Standard", product.standard);
+  for (const spec of product.specs ?? []) {
+    if (/size|diameter|length|width|height|force|figure|standard/i.test(spec.label)) {
+      propertyValues.set(spec.label, spec.value);
+    }
+  }
+  const additionalProperty = Array.from(propertyValues.entries())
+    .slice(0, 12)
+    .map(([name, value]) => ({ "@type": "PropertyValue", name, value }));
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -214,7 +228,9 @@ export default async function ProductPage({
     description: product.description,
     category: category?.name,
     image: image ? [absoluteImageUrl(optimizedImageUrl(image, product.slug))] : undefined,
-    brand: { "@type": "Brand", name: siteInfo.name },
+    brand: { "@type": "Brand", name: isGlOptic ? "GL Optic" : siteInfo.name },
+    itemCondition: "https://schema.org/NewCondition",
+    additionalProperty,
     offers: product.priceOnRequest
       ? undefined
       : {
@@ -226,9 +242,18 @@ export default async function ProductPage({
         },
   };
 
+  const breadcrumbs = [
+    { name: "Home", path: "/" },
+    { name: "Products", path: "/products" },
+    ...(category
+      ? [{ name: category.name, path: `/category/${category.slug}` }]
+      : []),
+    { name: product.name, path: `/products/${product.slug}` },
+  ];
+
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50">
-      <JsonLd data={jsonLd} />
+      <JsonLd data={[jsonLd, breadcrumbJsonLd(breadcrumbs)]} />
 
       <div className="border-b border-slate-200/80 bg-white/80 backdrop-blur-sm">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -485,13 +510,27 @@ export default async function ProductPage({
               )}
             </CardShell>
 
+            {isGlOptic && (
+              <CardShell title="Measured Quantities" subtitle="Photometric and colorimetric values supported">
+                <ul className="flex flex-wrap gap-2 px-4 py-4 sm:px-5">
+                  {glOpticMeasuredQuantities.map((quantity) => (
+                    <li
+                      key={quantity}
+                      className="rounded-full bg-brand-50 px-3 py-1.5 text-[12px] font-semibold text-brand-800 ring-1 ring-brand-200/60"
+                    >
+                      {quantity}
+                    </li>
+                  ))}
+                </ul>
+              </CardShell>
+            )}
+
             <div className="relative overflow-hidden rounded-3xl border border-brand-200 bg-gradient-to-br from-brand-50 via-sky-50/70 to-white shadow-md shadow-brand-500/10">
               <div className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-cyan-200/50 blur-3xl" />
-              <div className="relative flex items-baseline justify-between gap-3 border-b border-brand-100/80 px-4 py-3 sm:px-5">
+              <div className="relative border-b border-brand-100/80 px-4 py-3 sm:px-5">
                 <p className="text-[11px] font-extrabold uppercase tracking-wider text-brand-700">
                   Catalogue Price
                 </p>
-                <p className="text-[11px] font-medium text-slate-500">Ex. Tax / GST extra</p>
               </div>
               <div className="relative px-4 py-4 sm:px-5">
                 <p className="text-2xl font-extrabold tracking-tight text-brand-800 sm:text-3xl">
@@ -588,7 +627,10 @@ export default async function ProductPage({
 
           <section>
             <div className="mx-auto max-w-3xl">
-              <ProductEnquiryForm productName={product.name} />
+              <ProductEnquiryForm
+                productName={product.name}
+                productCode={getProductCode(product)}
+              />
             </div>
           </section>
 

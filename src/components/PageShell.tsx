@@ -1,16 +1,21 @@
 import Link from "next/link";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbJsonLd } from "@/lib/seo";
 
 export function PageShell({
   title,
   crumb,
+  path,
   children,
 }: {
   title: string;
   crumb: string;
+  path: string;
   children: React.ReactNode;
 }) {
   return (
     <div className="bg-slate-100 min-h-screen">
+      <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: crumb, path }])} />
       {/* Page Header Banner */}
       <div className="relative overflow-hidden bg-gradient-to-r from-ink-950 via-brand-950 to-ink-900 text-white border-b border-slate-800">
         <div className="pointer-events-none absolute inset-0 bg-grid-pattern opacity-20" />

@@ -1,17 +1,18 @@
-export const APPS_SCRIPT_URL =
-  "https://script.google.com/macros/s/AKfycbza8-L5rRRrS6k1tL4YInwpbllfCDCZKL7ZZ5XJXqDCNHgBoSvV-D5h3VvJOSQc0-ne/exec";
-
 export type FormPayload = Record<string, string>;
 
-export async function submitToAppsScript(payload: FormPayload): Promise<void> {
-  if (!APPS_SCRIPT_URL.startsWith("https://script.google.com")) {
-    throw new Error("Apps Script URL is not configured");
+function getAppsScriptUrl(): string {
+  const url = process.env.APPS_SCRIPT_URL ?? "";
+  if (!url.startsWith("https://script.google.com")) {
+    throw new Error("APPS_SCRIPT_URL is not configured");
   }
+  return url;
+}
 
+export async function submitToAppsScript(payload: FormPayload): Promise<void> {
   const body = new URLSearchParams();
   Object.entries(payload).forEach(([key, value]) => body.append(key, value));
 
-  const res = await fetch(APPS_SCRIPT_URL, {
+  const res = await fetch(getAppsScriptUrl(), {
     method: "POST",
     body,
     redirect: "follow",

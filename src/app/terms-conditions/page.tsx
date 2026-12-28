@@ -41,7 +41,7 @@ const sections = [
 
 export default function TermsPage() {
   return (
-    <PageShell title="Terms &amp; Conditions" crumb="Terms &amp; Conditions">
+    <PageShell title="Terms &amp; Conditions" crumb="Terms &amp; Conditions" path="/terms-conditions">
       <div className="rounded-3xl border border-slate-200/90 bg-white p-8 sm:p-10 shadow-xs">
         <article className="space-y-6">
           <p className="leading-relaxed text-slate-700 text-sm sm:text-base">

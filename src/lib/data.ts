@@ -139,7 +139,7 @@ export const categories: Category[] = [
     slug: "emi-shielding-material",
     name: "EMI Shielding Material",
     description:
-      "Conductive tapes, foils and fabrics for EMI/RFI shielding and grounding in electronics enclosures.",
+      "EMI Tape and EMI shielding tapes, conductive foils and fabrics for EMI/RFI shielding and grounding in electronics enclosures.",
     count: 13,
   },
   {
@@ -160,14 +160,14 @@ export const categories: Category[] = [
     slug: "ip-test-apparatus",
     name: "IP Test Apparatus",
     description:
-      "Rain, dust, immersion and jet test equipment for IP code verification as per IEC 60529.",
+      "Dust, immersion and jet test equipment for IP code verification as per IEC 60529.",
     count: 12,
   },
   {
     slug: "laboratory-test-apparatus",
     name: "Laboratory Test Apparatus",
     description:
-      "Laboratory test apparatus for ball pressure, dielectric strength and salt spray corrosion testing as per applicable IEC standards.",
+      "Laboratory test apparatus for ball pressure and dielectric strength testing as per applicable IEC standards.",
     count: 8,
   },
 ];
@@ -1220,6 +1220,15 @@ const baseProducts: Product[] = [
     description:
       "GL Spectis 1.0 Touch spectroradiometer with an integrated touch interface for fast on-site spectral measurements.",
     specs: [
+      { label: "Spectral Range", value: "340–780 nm or 640–1050 nm" },
+      { label: "Detector", value: "CMOS" },
+      { label: "Pixels", value: "256" },
+      { label: "Physical Resolution", value: "about 1.7 nm" },
+      { label: "Optical FWHM", value: "12 nm" },
+      { label: "Integration Time", value: "5 ms–100 s" },
+      { label: "Illuminance", value: "1–200,000 lx" },
+      { label: "Luminous Flux", value: "0.015–150 lm" },
+      { label: "Fibre Connector", value: "SMA905" },
       { label: "Weight", value: "120 gm" },
       { label: "Ambient Temperature", value: "5–35 °C" },
     ],
@@ -1257,12 +1266,24 @@ const baseProducts: Product[] = [
     description:
       "GL Spectis 5.0 Touch high performance spectroradiometer with lithium-ion battery power for portable spectral measurements.",
     specs: [
-      { label: "Weight", value: "1500 gm" },
-      { label: "Power", value: "Lithium-ion battery 4000 mAh" },
+      { label: "Sensor", value: "Back-thinned CCD" },
+      { label: "Pixels", value: "2048" },
+      { label: "Physical Resolution", value: "about 0.5 nm" },
+      { label: "Optical FWHM", value: "2.5–3.5 nm" },
+      { label: "Wavelength Reproducibility", value: "0.5 nm" },
+      { label: "Stray Light", value: "2×10⁻⁴" },
+      { label: "Integration Time", value: "10 ms–60 s" },
+      { label: "A/D Conversion", value: "16 bit" },
+      { label: "Illuminance", value: "0.1–200,000 lx" },
+      { label: "Luminous Flux", value: "0.005–150 lm" },
+      { label: "Size", value: "111 × 210 × 58 mm" },
+      { label: "Interface", value: "USB 2.0" },
       {
         label: "Spectral Range",
         value: "340-850nm / 200-800nm / 380-1050nm / 200-1050nm",
       },
+      { label: "Weight", value: "1500 gm" },
+      { label: "Power", value: "Lithium-ion battery 4000 mAh" },
     ],
     keyFeatures: [
       {
@@ -1417,6 +1438,9 @@ const baseProducts: Product[] = [
       { label: "Weight", value: "60 kg" },
       { label: "Sphere Inside Diameter", value: "1100 mm" },
       { label: "Entrance Aperture Diameter", value: "168 mm" },
+      { label: "Outside Size", value: "1200 × 1125 × 1800 mm" },
+      { label: "Spectral Range", value: "340–1700 nm" },
+      { label: "Auxiliary Light Source", value: "White LED" },
     ],
     keyFeatures: [
       {
@@ -1487,6 +1511,8 @@ const baseProducts: Product[] = [
       { label: "Weight", value: "0.126 kg" },
       { label: "Sphere Inner Diameter", value: "48 mm" },
       { label: "Entrance Aperture Diameter", value: "9 mm" },
+      { label: "Outside Size", value: "52 × 88 × 51 mm" },
+      { label: "Spectral Range", value: "340–1700 nm" },
     ],
     keyFeatures: [
       {
@@ -1909,12 +1935,11 @@ const baseProducts: Product[] = [
     price: 135000,
     categorySlug: "ip-test-apparatus",
     description:
-      "Stainless steel turn table for laboratory IP testing with 30 kg load capacity, suitable for all IP degree tests.",
+      "Stainless steel turn table for laboratory IP testing with 30 kg load capacity, used where IEC 60529 requires a rotating specimen table.",
     standard: "IEC 60529",
     specs: [
       { label: "Load capacity", value: "30 kg" },
       { label: "Table diameter", value: "On request" },
-      { label: "IPX2 tilt", value: "15 deg from vertical" },
       { label: "Tilt angle", value: "15°" },
     ],
     materials: [
@@ -1961,25 +1986,25 @@ const baseProducts: Product[] = [
     keyFeatures: [
       {
         title: "Rotating Specimen Platform",
-        text: "Turns the enclosure under test so water sprays, drips and dust jets reach every face without the operator repositioning the sample by hand.",
+        text: "Turns the enclosure under test during IEC 60529 ingress tests without the operator repositioning the sample by hand.",
       },
       {
         title: "30 kg Load Capacity",
         text: "Stainless steel table rated to 30 kg, covering the majority of enclosures, luminaires and consumer electronics tested for IP degrees.",
       },
       {
-        title: "Suitable for All IP Degrees",
-        text: "Used with rain, spray, dust and jet apparatus across the full IEC 60529 range, one platform serving every ingress test in the lab.",
+        title: "For Rotating IP Test Procedures",
+        text: "Used where the applicable IEC 60529 test clause calls for a rotating specimen table.",
       },
     ],
     whatItDoes: [
       {
-        title: "Uniform Test Exposure",
-        text: "Rotates the specimen at a controlled rate during ingress testing, ensuring each side receives equal exposure so the IP result reflects the whole enclosure, not one face.",
+        title: "Controlled Rotation",
+        text: "Rotates the specimen at the rate specified by the applicable IEC 60529 clause so test exposure is repeatable.",
       },
       {
-        title: "Pass / Fail",
-        text: "By guaranteeing all-round exposure, the turntable removes operator bias; the enclosure then passes or fails on the standard's ingress criteria for the degree claimed.",
+        title: "Supports Ingress Assessment",
+        text: "The enclosure is assessed against the standard's ingress criteria for the degree claimed; the turntable supports the exposure procedure.",
       },
     ],
   },
@@ -2056,7 +2081,7 @@ const baseProducts: Product[] = [
   },
   {
     slug: "dielectric-strength-tester-as-per-iec-62368",
-    name: "Dielectric Strength Test Fixture as per IEC 62368-1",
+    name: "Dielectric Strength Tester Fixture to IEC 62368-1",
     price: 30000,
     categorySlug: "laboratory-test-apparatus",
     description:
@@ -3419,10 +3444,7 @@ export const productImages: Record<string, string> = {
 };
 
 export function formatPrice(price: number): string {
-  return `Rs ${price.toLocaleString("en-IN", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  })}`;
+  return `₹${Math.round(price).toLocaleString("en-IN")} + GST`;
 }
 
 export function getCategory(slug: string): Category | undefined {

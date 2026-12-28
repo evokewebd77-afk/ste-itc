@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { seoEntries } from "@/lib/seoTitles";
 
 export const SITE_URL = "https://www.standardtestequipment.net";
 
@@ -33,7 +34,7 @@ const categoryDescriptions: Record<string, (count: number) => string> = {
   "test-probes-and-test-pins": (count) =>
     `Shop IEC 60529 and IEC 61032 test probes from Mohali, India. Browse ${count} access and object probes for safety and ingress testing. Request a quote.`,
   "emi-shielding-material": (count) =>
-    `Shop EMI shielding tapes, foils and conductive fabrics for electronics enclosures. Browse ${count} items. Contact STE for specifications, pricing and dispatch.`,
+    `Shop EMI Tape, EMI shielding tapes, foils and conductive fabrics for electronics enclosures. Browse ${count} items. Contact STE for specifications, pricing and dispatch.`,
   "testing-apparatus-luminary-test": (count) =>
     `Explore ${count} spectroradiometers, integrating spheres and test lamps for luminaire testing. Contact STE for specifications, pricing and a quote.`,
   "spring-hammer-test-apparatus": (count) =>
@@ -43,9 +44,9 @@ const categoryDescriptions: Record<string, (count: number) => string> = {
   "laboratory-test-apparatus": (count) =>
     `Shop ${count} laboratory test apparatus for dielectric strength, ball pressure and salt spray corrosion testing. Contact STE for specifications and pricing.`,
   "gl-spectis-spectroradiometers": () =>
-    "Browse GL Spectis spectroradiometers for optical and luminaire testing. Contact STE for model specifications, pricing and Pan-India delivery information.",
+    "Compare GL Spectis spectroradiometers for spectral range, sensor, pixels, resolution and weight. Measured quantities include CRI, CCT, TM-30, PAR/PPFD and EML. Contact STE for pricing.",
   "gl-optic-sphere-integrating-sphere": () =>
-    "Explore GL OPTI SPHERE integrating spheres for photometric measurement and luminaire testing. Contact STE for model specifications and pricing.",
+    "Compare GL OPTI SPHERE integrating spheres by inner diameter, aperture, weight, outside size and spectral range for photometric testing. Contact STE for specifications and pricing.",
   "standard-test-lamp-sources": () =>
     "Shop standard test lamp sources for photometric measurement and calibration checks. Contact STE for model specifications, availability and a quote.",
 };
@@ -150,8 +151,9 @@ export function pageMetadata({
   image,
   imageAlt,
 }: PageMetadataOptions): Metadata {
-  const pageTitle = compactText(title, MAX_TITLE_BODY_LENGTH);
-  const fullTitle = `${pageTitle}${TITLE_SUFFIX}`;
+  const entry = seoEntries[path];
+  const fullTitle = entry?.title ?? `${compactText(title, MAX_TITLE_BODY_LENGTH)}${TITLE_SUFFIX}`;
+  const pageDescription = entry?.description ?? description;
   const canonical = `${SITE_URL}${path === "/" ? "" : path}`;
   const ogImage = image
     ? image.startsWith("http")
@@ -162,21 +164,21 @@ export function pageMetadata({
 
   return {
     title: fullTitle,
-    description,
+    description: pageDescription,
     alternates: { canonical },
     openGraph: {
       title: fullTitle,
-      description,
+      description: pageDescription,
       url: canonical,
       siteName: SITE_NAME,
       locale: "en_IN",
       type: "website",
-      images: [{ url: ogImage, width: 1200, height: 1200, alt: imageDescription }],
+      images: [{ url: ogImage, alt: imageDescription }],
     },
     twitter: {
       card: "summary_large_image",
       title: fullTitle,
-      description,
+      description: pageDescription,
       images: [{ url: ogImage, alt: imageDescription }],
     },
     robots: {
@@ -190,4 +192,24 @@ export function pageMetadata({
 export function absoluteImageUrl(image?: string): string | undefined {
   if (!image) return undefined;
   return image.startsWith("http") ? image : `${SITE_URL}${image}`;
+}
+
+export const categoryTitleOverrides: Record<string, string> = {
+  "emi-shielding-material": "EMI Tape & EMI Shielding Material",
+  "test-probes-and-test-pins": "Test Probes & Test Pins",
+};
+
+export type BreadcrumbItem = { name: string; path: string };
+
+export function breadcrumbJsonLd(items: BreadcrumbItem[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: `${SITE_URL}${item.path === "/" ? "" : item.path}`,
+    })),
+  };
 }

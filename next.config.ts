@@ -25,7 +25,28 @@ const nextConfig: NextConfig = {
        },
      },
    },
-   async redirects() {
+    async headers() {
+      return [
+        {
+          source: "/:path*",
+          has: [{ type: "host", value: "^(?:.*\\.)?vercel\\.app$" }],
+          headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+        },
+        {
+          source: "/:path*",
+          headers: [
+            { key: "X-Content-Type-Options", value: "nosniff" },
+            { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+            { key: "X-Frame-Options", value: "SAMEORIGIN" },
+            {
+              key: "Permissions-Policy",
+              value: "camera=(), microphone=(), geolocation=()",
+            },
+          ],
+        },
+      ];
+    },
+    async redirects() {
      return [
        { source: "/products/3mm-long-test-pin-probe-as-per-iec-61010", destination: "/products/3-mm-test-pin-iec-61010-1-cl-6-2-4", permanent: true },
        { source: "/products/4mm-long-test-pin-probe-as-per-iec-61010", destination: "/products/4-mm-x-100-mm-test-pin-iec-61010-1-cl-6-2-3", permanent: true },

@@ -11,8 +11,20 @@ import {
 } from "@/lib/data";
 import { CategoryIcon } from "@/components/icons";
 import { ProductCard } from "@/components/ProductCard";
+import { JsonLd } from "@/components/JsonLd";
+import {
+  glOpticMeasuredQuantities,
+  glOpticSphereComparison,
+  glSpectisComparison,
+} from "@/lib/glOptic";
 import { categoryImages, optimizedBannerUrl } from "@/lib/images";
-import { categoryMetaDescription, pageMetadata } from "@/lib/seo";
+import {
+  breadcrumbJsonLd,
+  categoryMetaDescription,
+  categoryTitleOverrides,
+  pageMetadata,
+  SITE_URL,
+} from "@/lib/seo";
 
 type Params = { slug: string };
 
@@ -38,7 +50,7 @@ export async function generateMetadata({
     ? getProductsByCategory(slug).length
     : getProductsBySubcategory(slug).length;
   return pageMetadata({
-    title: item.name,
+    title: categoryTitleOverrides[slug] ?? item.name,
     description: categoryMetaDescription(slug, item.name, productCount),
     path: `/category/${slug}`,
     image: categoryImages[slug]?.src ?? categoryImages[subcategory?.parentId ?? ""]?.src,
@@ -50,9 +62,9 @@ function Sidebar({ activeSlug }: { activeSlug: string }) {
   return (
     <aside className="lg:sticky lg:top-32 lg:w-72 lg:shrink-0 lg:self-start">
       <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs">
-          <h2 className="text-[13px] font-bold uppercase tracking-wider text-slate-700">
+          <p className="text-[13px] font-bold uppercase tracking-wider text-slate-700">
             Categories Directory
-          </h2>
+          </p>
         <ul className="mt-4 space-y-1.5">
           {categories.map((cat) => {
             const isActive = activeSlug === cat.slug;
@@ -130,17 +142,46 @@ export default async function CategoryPage({
 
   const childSubs = subcategories.filter((s) => s.parentId === slug);
 
-  const title = subcategory ? subcategory.name : category!.name;
+  const title = categoryTitleOverrides[slug] ?? (subcategory ? subcategory.name : category!.name);
   const description = subcategory
-    ? `Products under ${subcategory.name} from Standard Test Equipment, Mohali, India.`
+    ? subcategory.slug === "gl-spectis-spectroradiometers"
+      ? "Compare GL Spectis spectroradiometers by spectral range, sensor, pixels, resolution, weight and use. Supplied by Standard Test Equipment, Mohali, India, with CRI, CCT, TM-30, PAR/PPFD and EML measurement support."
+      : subcategory.slug === "gl-optic-sphere-integrating-sphere"
+        ? "Compare GL OPTI SPHERE integrating spheres by inner diameter, aperture, weight, outside size and spectral range. Supplied by Standard Test Equipment, Mohali, India, for CRI, CCT, TM-30, PAR/PPFD and EML measurements."
+        : `Products under ${subcategory.name} from Standard Test Equipment, Mohali, India.`
     : category!.description;
 
   const heroImage =
     categoryImages[slug] ??
     (subcategory ? categoryImages[subcategory.parentId] : undefined);
 
+  const breadcrumbs = [
+    { name: "Home", path: "/" },
+    ...(parent ? [{ name: parent.name, path: `/category/${parent.slug}` }] : []),
+    { name: title, path: `/category/${slug}` },
+  ];
+
+  const showMeasuredQuantities =
+    slug === "gl-spectis-spectroradiometers" ||
+    slug === "gl-optic-sphere-integrating-sphere";
+
   return (
     <div className="bg-slate-100 min-h-screen">
+      <JsonLd
+        data={[
+          breadcrumbJsonLd(breadcrumbs),
+          {
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            itemListElement: products.map((product, index) => ({
+              "@type": "ListItem",
+              position: index + 1,
+              name: product.name,
+              url: `${SITE_URL}/products/${product.slug}`,
+            })),
+          },
+        ]}
+      />
       {/* Breadcrumb Header */}
       <div className="border-b border-slate-200/80 bg-white">
         <div className="mx-auto max-w-7xl px-4 py-4 sm:py-5">
@@ -192,10 +233,7 @@ export default async function CategoryPage({
                   </div>
                 )}
                 <div>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-brand-700">
-                    IEC-Specified Apparatus Range
-                  </span>
-                  <h1 className="mt-1 text-2xl font-extrabold text-slate-900 sm:text-3xl tracking-tight">
+                  <h1 className="text-2xl font-extrabold text-slate-900 sm:text-3xl tracking-tight">
                     {title}
                   </h1>
                   {description && (
@@ -206,6 +244,115 @@ export default async function CategoryPage({
                 </div>
               </div>
             </div>
+
+            {slug === "gl-spectis-spectroradiometers" && (
+              <section className="mt-6 rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs">
+                <h2 className="text-lg font-extrabold text-slate-900">
+                  GL Spectis Model Comparison
+                </h2>
+                <p className="mt-1 text-[13px] leading-relaxed text-slate-600">
+                  Compare spectral range, sensor, pixels, resolution, weight and use across the GL Spectis range.
+                </p>
+                <div className="mt-4 overflow-x-auto">
+                  <table className="w-full min-w-[900px] text-left text-[12px]">
+                    <thead className="bg-slate-50 text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                      <tr>
+                        <th className="px-3 py-2.5">Model</th>
+                        <th className="px-3 py-2.5">Spectral Range</th>
+                        <th className="px-3 py-2.5">Sensor</th>
+                        <th className="px-3 py-2.5">Pixels</th>
+                        <th className="px-3 py-2.5">Resolution</th>
+                        <th className="px-3 py-2.5">Weight</th>
+                        <th className="px-3 py-2.5">Use</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100">
+                      {glSpectisComparison.map((row) => (
+                        <tr key={row.model} className="align-top">
+                          <td className="px-3 py-2.5 font-bold text-slate-900">
+                            {row.slug ? (
+                              <Link href={`/products/${row.slug}`} className="text-brand-700 hover:underline">
+                                {row.model}
+                              </Link>
+                            ) : (
+                              row.model
+                            )}
+                          </td>
+                          <td className="px-3 py-2.5 text-slate-700">{row.spectralRange}</td>
+                          <td className="px-3 py-2.5 text-slate-700">{row.sensor}</td>
+                          <td className="px-3 py-2.5 text-slate-700">{row.pixels}</td>
+                          <td className="px-3 py-2.5 text-slate-700">{row.resolution}</td>
+                          <td className="px-3 py-2.5 text-slate-700">{row.weight}</td>
+                          <td className="px-3 py-2.5 text-slate-700">{row.use}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            )}
+
+            {slug === "gl-optic-sphere-integrating-sphere" && (
+              <section className="mt-6 rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs">
+                <h2 className="text-lg font-extrabold text-slate-900">
+                  GL OPTI SPHERE Model Comparison
+                </h2>
+                <p className="mt-1 text-[13px] leading-relaxed text-slate-600">
+                  Compare inner diameter, aperture, weight, outside size and spectral range across the five integrating spheres.
+                </p>
+                <div className="mt-4 overflow-x-auto">
+                  <table className="w-full min-w-[820px] text-left text-[12px]">
+                    <thead className="bg-slate-50 text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                      <tr>
+                        <th className="px-3 py-2.5">Model</th>
+                        <th className="px-3 py-2.5">Inner Diameter</th>
+                        <th className="px-3 py-2.5">Aperture</th>
+                        <th className="px-3 py-2.5">Weight</th>
+                        <th className="px-3 py-2.5">Outside Size</th>
+                        <th className="px-3 py-2.5">Spectral Range</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100">
+                      {glOpticSphereComparison.map((row) => (
+                        <tr key={row.slug} className="align-top">
+                          <td className="px-3 py-2.5 font-bold text-slate-900">
+                            <Link href={`/products/${row.slug}`} className="text-brand-700 hover:underline">
+                              {row.model}
+                            </Link>
+                          </td>
+                          <td className="px-3 py-2.5 text-slate-700">{row.innerDiameter}</td>
+                          <td className="px-3 py-2.5 text-slate-700">{row.aperture}</td>
+                          <td className="px-3 py-2.5 text-slate-700">{row.weight}</td>
+                          <td className="px-3 py-2.5 text-slate-700">{row.outsideSize}</td>
+                          <td className="px-3 py-2.5 text-slate-700">{row.spectralRange}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            )}
+
+            {showMeasuredQuantities && (
+              <section className="mt-6 rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs">
+                <h2 className="text-lg font-extrabold text-slate-900">
+                  Measured Quantities
+                </h2>
+                <p className="mt-1 text-[13px] leading-relaxed text-slate-600">
+                  GL Optic spectroradiometers and integrating spheres support measurement of:
+                </p>
+                <ul className="mt-3 flex flex-wrap gap-2">
+                  {glOpticMeasuredQuantities.map((quantity) => (
+                    <li
+                      key={quantity}
+                      className="rounded-full bg-brand-50 px-3 py-1.5 text-[12px] font-semibold text-brand-800 ring-1 ring-brand-200/60"
+                    >
+                      {quantity}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
 
             {/* Subcategory Filter Pills */}
             {childSubs.length > 0 && (

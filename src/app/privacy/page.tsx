@@ -75,13 +75,23 @@ const sections: { heading: string; body: ReactNode }[] = [
     ),
   },
   {
-    heading: "5. Cookies",
+    heading: "5. Cookies and analytics",
     body: (
-      <p>
-        This website does not use advertising or tracking cookies. Our hosting
-        provider may keep standard technical logs (such as IP address and
-        browser type) to keep the site secure and working.
-      </p>
+      <>
+        <p>
+          We use Google Tag Manager to manage Google Analytics 4 on this
+          website. These tools use cookies to measure how visitors use the site
+          (for example, which pages are opened and which enquiry actions are
+          taken) so that we can improve our catalogue and service. We do not
+          use advertising cookies or share analytics data for advertising.
+        </p>
+        <p className="mt-3">
+          You can block or delete cookies in your browser settings, or opt out of
+          Google Analytics using Google&apos;s browser add-on. Our hosting
+          provider may also keep standard technical logs (such as IP address and
+          browser type) to keep the site secure and working.
+        </p>
+      </>
     ),
   },
   {
@@ -137,7 +147,7 @@ const sections: { heading: string; body: ReactNode }[] = [
     body: (
       <p>
         If we change this policy we will post the new version on this page.
-        This policy was last updated in November 2026.
+        This policy was last updated in December 2026.
       </p>
     ),
   },
@@ -145,7 +155,7 @@ const sections: { heading: string; body: ReactNode }[] = [
 
 export default function PrivacyPage() {
   return (
-    <PageShell title="Privacy Policy" crumb="Privacy Policy">
+    <PageShell title="Privacy Policy" crumb="Privacy Policy" path="/privacy">
       <div className="rounded-3xl border border-slate-200/90 bg-white p-8 sm:p-10 shadow-xs">
         <article className="space-y-8 text-slate-700 text-sm sm:text-base">
           {sections.map((section) => (

@@ -7,11 +7,11 @@ import { useState } from "react";
 import { categories, siteInfo } from "@/lib/data";
 
 const shopByStandard = [
-  { label: "IEC 60529", q: "IEC 60529" },
-  { label: "IEC 61032", q: "IEC 61032" },
-  { label: "IEC 61010-1", q: "IEC 61010-1" },
-  { label: "IEC 60068-2-75", q: "IEC 60068-2-75" },
-  { label: "IEC 60601", q: "IEC 60601" },
+  { label: "IEC 60529", href: "/standards/iec-60529" },
+  { label: "IEC 61032", href: "/standards/iec-61032" },
+  { label: "IEC 61010-1", href: "/standards/iec-61010-1" },
+  { label: "IEC 60068-2-75", href: "/standards/iec-60068-2-75" },
+  { label: "IEC 60601", href: "/standards/iec-60601" },
 ];
 
 export function Header() {
@@ -184,7 +184,7 @@ export function Header() {
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-cyan-200">Explore our range</p>
-                      <h4 className="mt-1 text-base font-bold text-white">Shop by category or standard</h4>
+                      <p className="mt-1 text-base font-bold text-white">Shop by category or standard</p>
                     </div>
                     <Link href="/products" className="rounded-lg bg-white/10 px-3 py-2 text-xs font-semibold text-white ring-1 ring-white/25 transition hover:bg-white hover:text-brand-900">
                       View All →
@@ -210,8 +210,8 @@ export function Header() {
                     <p className="px-3.5 pb-1 pt-2 text-[10px] font-bold uppercase tracking-wider text-slate-500">Shop by Standard</p>
                     <ul>
                       {shopByStandard.map((s) => (
-                        <li key={s.q}>
-                          <Link href={`/products?q=${encodeURIComponent(s.q)}`} className="flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-brand-50 hover:text-brand-700">
+                        <li key={s.href}>
+                          <Link href={s.href} className="flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-brand-50 hover:text-brand-700">
                             <span>{s.label}</span>
                             <span className="text-xs text-slate-400">→</span>
                           </Link>
@@ -315,7 +315,7 @@ export function Header() {
               </div>
               <div className="flex flex-wrap gap-2 px-2 pb-3">
                 {shopByStandard.map((s) => (
-                  <Link key={s.q} href={`/products?q=${encodeURIComponent(s.q)}`} onClick={() => setMobileMenuOpen(false)} className="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-brand-50 hover:text-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
+                  <Link key={s.href} href={s.href} onClick={() => setMobileMenuOpen(false)} className="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-brand-50 hover:text-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
                     {s.label}
                   </Link>
                 ))}

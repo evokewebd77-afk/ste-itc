@@ -37,7 +37,7 @@ const reasons = [
 
 export default function AboutPage() {
   return (
-    <PageShell title="About Standard Test Equipment" crumb="About Us">
+    <PageShell title="About Standard Test Equipment" crumb="About Us" path="/about">
       <article className="space-y-12">
         {/* Main Introduction Card */}
         <div className="relative overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-sm">

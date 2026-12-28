@@ -4,8 +4,9 @@ import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { FloatingActions } from "@/components/FloatingActions";
+import { Analytics } from "@/components/Analytics";
 import { JsonLd } from "@/components/JsonLd";
-import { DEFAULT_DESCRIPTION, SITE_URL } from "@/lib/seo";
+import { DEFAULT_DESCRIPTION, pageMetadata, SITE_URL } from "@/lib/seo";
 import { siteInfo } from "@/lib/data";
 
 const geistSans = Geist({
@@ -19,37 +20,14 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.standardtestequipment.net"),
-  title: "IEC Test Probes & Test Equipment Manufacturer, India | STE",
-  description: DEFAULT_DESCRIPTION,
-  alternates: { canonical: "/" },
-  openGraph: {
-    title: "IEC Test Probes & Test Equipment Manufacturer, India | STE",
+  ...pageMetadata({
+    title: "",
     description: DEFAULT_DESCRIPTION,
-    url: SITE_URL,
-    siteName: "Standard Test Equipment",
-    locale: "en_IN",
-    type: "website",
-    images: [
-      {
-        url: "/Logo_y5mqli-removebg-preview.png",
-        width: 1200,
-        height: 1200,
-        alt: "Standard Test Equipment logo",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "IEC Test Probes & Test Equipment Manufacturer, India | STE",
-    description: DEFAULT_DESCRIPTION,
-    images: ["/Logo_y5mqli-removebg-preview.png"],
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: { index: true, follow: true, "max-image-preview": "large" },
-  },
+    path: "/",
+    image: "/Logo_y5mqli-removebg-preview.png",
+    imageAlt: "Standard Test Equipment logo",
+  }),
+  metadataBase: new URL(SITE_URL),
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -65,11 +43,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             "@type": "Organization",
             name: siteInfo.name,
             url: SITE_URL,
+            logo: `${SITE_URL}/logo.webp`,
             email: siteInfo.email,
             telephone: siteInfo.phone,
+            areaServed: "IN",
             address: {
               "@type": "PostalAddress",
-              streetAddress: `${siteInfo.address.line1} ${siteInfo.address.line2}`,
+              streetAddress:
+                "Plot No. 146, Ground Floor, Sector 82, JLPL Industrial Area, Sahibzada Ajit Singh Nagar",
               addressLocality: "Mohali",
               addressRegion: "Punjab",
               postalCode: "160062",
@@ -77,6 +58,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             },
           }}
         />
+        <Analytics />
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />

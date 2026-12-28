@@ -13,10 +13,8 @@ export async function Footer() {
   const year = await getCopyrightYear();
   const information = [
     { href: "/about", label: "About Us" },
-    { href: "/delivery", label: "Delivery Information" },
     { href: "/privacy", label: "Privacy Policy" },
     { href: "/terms-conditions", label: "Terms & Conditions" },
-    { href: "/cancellation-and-refund", label: "Cancellation & Refund" },
   ];
 
   return (
